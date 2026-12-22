@@ -26,3 +26,11 @@ For example, with readings numbered 1 through 15, the predictor sees only readin
 The Week 1 archive yielded **182,833 complete windows from 135 CSVs**. The notebook checks alignment, missing seconds, short segments, segment boundaries, zeros, forecast length and invalid numeric values. Numeric checks cannot detect a mislabeled unit, so confirm Mbps at the source.
 
 This is a format check. Student 3’s Week 1 Flower experiment uses synthetic examples. The count above describes the cleaned archive and says nothing about prediction accuracy or buffering.
+
+All three cells completed in Google Colab. The saved outputs in this notebook come from a local rerun of the same cells. Both runs passed the boundary checks and reported the same result.
+
+```text
+PASS | 135 files | 182,833 windows | 10 in, 5 out
+```
+
+An independent count using the 438 continuous segments in the archive also gave 182,833 windows. Each segment contributed one window for every complete 15-second span.
