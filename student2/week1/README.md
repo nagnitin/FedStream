@@ -1,18 +1,21 @@
-# Student 2 - Week 1
+# Student 2 | Week 1 streaming baselines
 
-My task for this week was to set up Pensieve's video streaming simulator on Colab, play traces with its built-in players and record the stall time.
+[Team index](../../README.md) · [Shared model format](../../together/week1/README.md)
 
-I used two players, buffer based (BB) and MPC. I ran them on Pensieve's sample test traces and on the cleaned Irish 4G traces from Student 1.
+[Open the repository notebook in Colab](https://colab.research.google.com/github/nagnitin/FedStream/blob/main/student2/week1/FedStream_Student2.ipynb) · [View source](FedStream_Student2.ipynb) · [Original Drive notebook](https://colab.research.google.com/drive/1hsBuGdmASliLvZuvOTxbJnDKOxNeSLKs?usp=sharing)
 
-## How to run
+This experiment measures playback stalls under two built-in Pensieve players. The **buffer-based player (BB)** chooses quality using buffered video. **Model predictive control (MPC)** evaluates upcoming quality choices using an estimate of throughput. Both runs use Pensieve’s own logic. The FedStream forecast is outside this comparison.
 
-1. Open `FedStream_Student2.ipynb` in Colab ( https://colab.research.google.com/drive/1hsBuGdmASliLvZuvOTxbJnDKOxNeSLKs?usp=sharing ).
-2. Upload Student 1's `Cleaned_Data.zip`.
-3. Run all cells.
+## Run in Google Colab
+
+1. Open a fresh CPU runtime with internet access. Download the [cleaned Irish 4G ZIP](Cleaned_Data-20261221T195238Z-1-001.zip) and upload it to the Colab Files panel under `/content/`. Keep the ZIP unopened.
+2. Leave exactly one file matching `/content/Cleaned_Data*.zip`. The notebook selects the first match. Choose **Runtime → Run all**.
+3. The setup installs `fissix`, checks out [Pensieve at 1120bb1](https://github.com/hongzimao/pensieve/tree/1120bb173958dc9bc9f2ebff1a8fe688b6f4e93c), converts its Python 2 scripts and applies compatibility fixes. A fresh runtime avoids applying the changes twice.
+4. Review the Irish basic and full runs, then the sample-trace run. Compare the outputs with the [saved results](results/). Download any new files you want to keep before discarding the runtime.
 
 ## Sample traces
 
-Pensieve's Dropbox link for the sample traces is dead. I used the copy of the test set in [Pensieve-PPO](https://github.com/godka/Pensieve-PPO) (`src/test`, commit `a1b2579c`), which is by another author. It has 142 Norway 3G traces. The notebook downloads it.
+The original Dropbox download was unavailable during setup. The notebook downloads 142 Norway 3G traces from the [Pensieve-PPO test directory at a1b2579c](https://github.com/godka/Pensieve-PPO/tree/a1b2579ca325625a23fe7d329a186ef09e32a3f1/src/test).
 
 | Player | Total stall time | Stalls | Stall time per video | Average bitrate |
 | ------ | ---------------- | ------ | -------------------- | --------------- |
@@ -37,7 +40,7 @@ Only bus and train had stalls. MPC removed the bus stalls but picked a lower bit
 
 ## Improved run
 
-All 135 recordings (271 segments of at least 20 seconds).
+The full run uses 271 eligible segments across 135 recordings.
 
 | Player | Stall time | Stall % | Average bitrate |
 | ------ | ---------- | ------- | --------------- |
@@ -62,8 +65,17 @@ On the Irish 4G data, MPC stalled about 20% less than BB with almost the same bi
 - Startup delay is not counted as stall time.
 - Pensieve is old Python 2 code, so the notebook converts it and fixes a few small bugs before running.
 - A zero in the data could also mean the phone was not downloading. The cleaned files can't tell us which.
-- I could not compare the Pensieve-PPO traces with the original Dropbox files.
 
-## Next week
+## How to verify the reported numbers
 
-Change MPC so it can take a bandwidth forecast as input.
+| Run | Per-trace records | Summary |
+| --- | --- | --- |
+| Sample set | [284 rows](results/sample_results.csv) | [Two players](results/sample_summary.csv) |
+| Longest segments | [30 rows](results/basic_results.csv) | [By category](results/basic_summary.csv) |
+| Irish full set | [542 rows](results/all_results.csv) | [Overall](results/summary.csv) and [by category](results/summary_by_category.csv) |
+
+For the sample set, group by player and sum `stall_s` and `stalls`. Divide total stall seconds by 142 to get seconds per video. The sums from the individual records are **232.086 seconds** for BB and **274.400 seconds** for MPC. The sample traces come from a mirror, so the original Dropbox dataset remains unverified.
+
+For the full Irish run, the notebook keeps segments with at least 20 readings and some positive bandwidth. It sums `stall_no_repeat_s` and divides by the sum of `watched_s`, then multiplies by 100. This avoids treating a short segment and a long segment as equally weighted percentages. The player ranking differs between the two datasets, so report the trace set alongside every result.
+
+![Stall percentage by travel category for BB and MPC](results/stall_by_category.png)

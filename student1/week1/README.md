@@ -1,8 +1,16 @@
 # Student 1 | Week 1 — Irish 4G bandwidth traces
 
+[Team index](../../README.md) · [Shared model format](../../together/week1/README.md)
+
 [Open in Colab](https://colab.research.google.com/github/nagnitin/FedStream/blob/main/student1/week1/FedStream_Student1.ipynb) · [View notebook on GitHub](https://github.com/nagnitin/FedStream/blob/main/student1/week1/FedStream_Student1.ipynb) · [Download cleaned traces from Google Drive](https://drive.google.com/drive/folders/1Dbar9C3UvY6enEqqO1xS_83WakoPND99)
 
 The notebook converts 135 Irish 4G recordings into one-second download throughput samples in Mbps. The shared Drive folder contains one CSV per original recording. Folder access requires permission from the project team.
+
+## Choose the right starting point
+
+- **Inspect the finished data.** Download the [repository copy of the cleaned ZIP](../../student2/week1/Cleaned_Data-20261221T195238Z-1-001.zip). The paths inside it follow `Cleaned_Data/<category>/<recording>.csv`.
+- **Rebuild from raw data.** Follow the Colab steps below with the original LTE archive. The output goes to your mounted Drive.
+- **Check model compatibility.** Run the [Together notebook](../../together/week1/model_format.ipynb). It reads the repository copy unless a local checkout is available.
 
 ## Using the cleaned traces
 
@@ -40,3 +48,16 @@ The notebook read the saved CSVs back from Drive and verified the following resu
 | Intervals other than one second within segments | 0 |
 
 The five folders contain 16 bus, 53 car, 31 pedestrian, 15 static and 20 train traces.
+
+## Worked example
+
+Suppose a recording contains 2,000 and 4,000 kbit/s at the same second. Their mean is 3,000 kbit/s, or **3 Mbps**. If the next second alone is missing and the following second has a reading, the missing second receives 3 Mbps. A recorded zero stays zero. Two consecutive missing seconds break continuity, so the next recorded reading starts a new segment.
+
+## Checks before sharing a new export
+
+1. Confirm the three column names and parse timestamps as dates. Within each file and segment, consecutive timestamps should differ by exactly one second.
+2. Confirm throughput is finite and nonnegative. Convert from kbit/s only once. A value of 2,500 kbit/s should appear as 2.5 Mbps.
+3. Compare the five category counts and total rows with the table above. For the Week 1 snapshot, all 135 category and filename pairs on Drive matched the archive.
+4. Keep short segments in the export. The shared window builder skips those shorter than 15 seconds. The streaming simulator uses its own eligibility rules.
+
+If Drive access fails, check the active Google account and the raw archive path. For a read-only review, use the bundled ZIP and the saved notebook outputs. File counts and matching names alone cannot establish that two exports are byte-identical.

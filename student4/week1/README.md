@@ -1,5 +1,7 @@
 # FedStream · Week 1 battery simulation
 
+[Team index](../../README.md) · [Shared model format](../../together/week1/README.md)
+
 **Student 4 · Energy and Efficiency Lead · Bhargab Saikia**
 
 This module tracks how each simulated phone charges, drains and participates in federated learning rounds. Use the command line to generate a repeatable battery history or the desktop app to compare random and battery-aware client selection.
@@ -24,7 +26,37 @@ The terminal shows each phone’s starting and ending battery levels, completed 
 | `--seed` | `42` | Reproduce the initial phone states and random selections |
 | `--csv` | No file | Save the complete history to the specified path |
 
-## Compare selection policies
+## Verify the Week 1 battery model
+
+The required fields are `battery_level` (current percent), `is_charging` (plugged in or unplugged) and `drain_per_round` (training cost in percentage points). The [main implementation](battery_model.py) stores these independently for each phone. The command-line run is sufficient to reproduce the Week 1 battery experiment.
+
+The following checks use a 0.5 pp training cost, a 1.0 pp charger supply and zero background drain. The command-line example above uses a separate 0.05 pp background drain.
+
+| Start | Charging | Selected | Expected status | End |
+| ---: | --- | --- | --- | ---: |
+| 50% | No | Yes | trained | 49.5% |
+| 50% | Yes | Yes | trained | 50.5% |
+| 99.9% | Yes | No | idle | 100% |
+| 0.1% | No | Yes | dropout | 0% |
+
+All four cases passed. The seed-42 command also reproduced all 200 rows of the saved example. To check a fresh run, execute this snippet from the same directory after generating `history.csv`.
+
+```python
+import csv
+from collections import Counter
+
+def read_rows(path):
+    with open(path, newline="", encoding="utf-8-sig") as stream:
+        return list(csv.DictReader(stream))
+
+rows = read_rows("history.csv")
+assert rows == read_rows("sample_battery_history.csv")
+print(Counter(row["status"] for row in rows))
+```
+
+Changing the seed, phone count or round count changes the expected history. For a custom run, check that the number of rows equals phones × rounds and that every ending level is between 0 and 100.
+
+## Compare selection policies (optional)
 
 Keep [visual_simulation.py](visual_simulation.py) beside [battery_model.py](battery_model.py). Run the app on a desktop with Tkinter available.
 
@@ -68,6 +100,18 @@ Each round, the command-line simulator randomly selects up to five phones. It ad
 [Sample battery history](sample_battery_history.csv) contains 200 records across 10 rounds. It includes 50 completed updates, 150 idle records and zero dropouts.
 
 In round 1, phone 3 trained while charging. It started at 79%, received 1.0 pp, spent 0.05 pp on background use and 0.5 pp on training, and finished at **79.45%**. The column `training_cost_pp_if_selected` lists a phone’s configured cost even on idle rows. Count that cost only when the phone attempts training.
+
+## Interpret the history columns
+
+| Columns | How to use them |
+| --- | --- |
+| `round`, `phone_id` | Together identify one state transition. |
+| `charging`, `charger_supply_pp` | Charging flag and energy supplied during that round in percentage points. |
+| `before_pct`, `after_pct` | The previous and updated charge levels. Each phone carries its ending level into its next round. |
+| `idle_drain_pp`, `training_cost_pp_if_selected` | Background consumption and the additional cost of attempting an update. |
+| `status` | Outcome of the battery calculation. A trained row means that the simulation could fund an update. |
+
+The battery simulation and [Flower experiment](../../student3/week1/README.md) run independently. The two runs happen to have 50 completed updates each, but they use different client populations and round counts. Their records cannot be paired by phone ID.
 
 ## Use the model in a training loop
 
