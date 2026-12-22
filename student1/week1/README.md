@@ -69,7 +69,7 @@ For the FedStream prediction task, use the previous 10 seconds of bandwidth to p
 
 1. Confirm the three column names and parse timestamps as dates. Within each file and segment, consecutive timestamps should differ by exactly one second.
 2. Confirm throughput is finite and nonnegative. Convert from kbit/s only once. A value of 2,500 kbit/s should appear as 2.5 Mbps.
-3. Compare the five category counts and total rows with the table above. For the Week 1 snapshot, all 135 category and filename pairs on Drive matched the archive.
+3. Compare the total rows with the verification table and the category counts with the breakdown below it. For the Week 1 snapshot, all 135 category and filename pairs on Drive matched the archive.
 4. Keep short segments in the export. The shared window builder skips those shorter than 15 seconds. The streaming simulator uses its own eligibility rules.
 
 If Drive access fails, check the active Google account and the raw archive path. For a read-only review, use the bundled ZIP and the saved notebook outputs. File counts and matching names alone cannot establish that two exports are byte-identical.

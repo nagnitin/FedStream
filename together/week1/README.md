@@ -11,7 +11,7 @@ If the video player expects a prediction for the next second but receives the av
 | Contribution | How it connects to the agreement |
 | --- | --- |
 | [Student 1](../../student1/week1/README.md) | Provides one reading per second and marks breaks in each recording. |
-| [Student 2](../../student2/week1/README.md) | Defines where a video player could use the five forecasts to select quality. The Week 1 players use their own rules. |
+| [Student 2](../../student2/week1/README.md) | Measures stalls with two existing players. Neither used the five forecasts in Week 1. |
 | [Student 3](../../student3/week1/README.md) | Uses the same ten inputs and five outputs in the simulated training experiment. |
 | [Student 4](../../student4/week1/README.md) | Models whether a phone has enough energy to train. Battery level stays separate from the speed readings. |
 
@@ -39,7 +39,7 @@ Past        [0.003, 0.31, 0.0, 0.0, 0.0, 0.0, 1.757, 4.216, 2.874, 2.516]
 Observed     [1.386, 1.386, 2.382, 2.807, 1.666]
 ```
 
-The final observed speed is 2.516 Mbps. The first future value is 1.386 Mbps. A predictor can use the first line to forecast the second. The target becomes available for scoring once those five seconds have elapsed.
+The last speed available at prediction time is 2.516 Mbps. The first future value is 1.386 Mbps. A predictor can use the first line to forecast the second. The target becomes available for scoring once those five seconds have elapsed.
 
 ## What we can conclude
 

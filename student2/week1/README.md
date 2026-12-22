@@ -39,12 +39,12 @@ Only bus and train had stalls. MPC removed the bus stalls but picked a lower bit
 
 The full run uses 271 eligible segments across 135 recordings.
 
-| Player | Stall time | Stall % | Average bitrate |
+| Player | Stall time | Stall time as % of recorded duration after startup | Average bitrate |
 | ------ | ---------- | ------- | --------------- |
 | BB     | 1439 s     | 0.79    | 3051 kbps       |
 | MPC    | 1156 s     | 0.64    | 3001 kbps       |
 
-The table below shows the percentage of viewing time spent waiting in each setting.
+The percentages in both tables use the recorded network duration after startup as the denominator. A recording can outlast the 192-second video, so these percentages can understate the fraction of a playback session spent waiting. The total stall seconds above are the clearest comparison.
 
 | Category   | BB   | MPC  |
 | ---------- | ---- | ---- |
@@ -52,11 +52,11 @@ The table below shows the percentage of viewing time spent waiting in each setti
 | Train      | 2.28 | 1.83 |
 | Pedestrian | 0.25 | 0.12 |
 | Car        | 0.07 | 0.03 |
-| Static     | 0.00 | 0.00 |
+| Static     | 0.00 | 0.0011 |
 
-On the Irish recordings, MPC reduced total waiting time by about 283 seconds (19.7%) compared with BB. The average video bitrate fell by about 50 kbps. The largest shares of viewing time lost to stalls occurred on buses and trains.
+On the Irish recordings, MPC reduced total waiting time by about 283 seconds (19.7%) compared with BB. The average video bitrate fell by about 50 kbps. The highest ratios occurred on buses and trains. MPC recorded 0.188 seconds of stalls in the stationary category, which rounds to 0.00% at two decimal places.
 
-![Stall percentage by travel category for BB and MPC](results/stall_by_category.png)
+[Original category chart](results/stall_by_category.png) · The chart’s “viewing time” label refers to recorded duration after startup.
 
 ## How to compare the two tests
 
@@ -92,6 +92,6 @@ The players faced different network conditions. We also limited the full Irish r
 
 For the sample set, group by player and sum `stall_s` and `stalls`. Divide total stall seconds by 142 to get seconds per video. The sums from the individual records are **232.086 seconds** for BB and **274.400 seconds** for MPC. The sample traces come from a mirror, so the original Dropbox dataset remains unverified.
 
-For the full Irish run, the notebook keeps segments with at least 20 readings and some positive bandwidth. It sums `stall_no_repeat_s` and divides by the sum of `watched_s`, then multiplies by 100. This avoids treating a short segment and a long segment as equally weighted percentages. The player ranking differs between the two datasets, so report the trace set alongside every result.
+For the full Irish run, the notebook keeps segments with at least 20 readings and some positive bandwidth. It sums `stall_no_repeat_s` and divides by the sum of `watched_s`, then multiplies by 100. Despite its name, `watched_s` equals the recording length minus startup delay, with a minimum of zero. The script does not cap this value at the video duration. This avoids treating a short segment and a long segment as equally weighted percentages. The player ranking differs between the two datasets, so report the trace set alongside every result.
 
 </details>

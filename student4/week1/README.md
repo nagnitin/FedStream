@@ -158,17 +158,4 @@ python battery_model2.py
 python -m doctest -v battery_model2.py
 ```
 
-## Optional energy profiling
-
-[Energy profiler](energy_profiler.py) times a loop that squares integers and uses CodeCarbon to estimate emissions. [Emissions log](emissions.csv) contains example tracking records. The workload is a profiler check, so its results cannot establish the energy cost of a FedStream training round.
-
-**Before running the profiler**, replace `import timer` with `import time` in `energy_profiler.py`. The script calls `time.perf_counter()`.
-
-```bash
-python -m pip install codecarbon
-python energy_profiler.py
-```
-
-For later calibration, use `drain_from_joules(energy_j, capacity_mah, voltage_v)` from the main model. Supply the total energy for one client’s full local round. If the estimate covers one step, multiply it by the number of local steps first. Use energy in joules, not the carbon emissions value in kg CO₂e. Label laptop-derived estimates as simulation inputs until validated on a phone.
-
 </details>

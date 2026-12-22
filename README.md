@@ -24,14 +24,14 @@ We used the Pensieve video simulator to compare two ways of selecting video qual
 
 | Network conditions | BB total time frozen | MPC total time frozen | Observation |
 | --- | ---: | ---: | --- |
-| 142 Norwegian 3G sample recordings | 232.09 s | 274.40 s | MPC froze fewer times, but viewers waited longer in total. |
+| 142 Norwegian 3G sample recordings | 232.09 s | 274.40 s | MPC had 158 stalls versus 204 for BB, but its total stall time was longer. |
 | 271 usable stretches from the Irish 4G recordings | 1,439.02 s | 1,155.87 s | MPC spent about 20% less time frozen, with a slightly lower average video bitrate. |
 
 The results show why we need to measure both the number and duration of interruptions. We excluded the initial wait for playback. For the Norwegian sample set we used a publicly available copy because the original download was unavailable. We could not verify that the two copies were identical.
 
 ### Student 3 tested whether phones could learn together
 
-We used Flower in Google Colab to simulate **10 phones**. Each phone practised on its own generated examples and returned an updated prediction formula. The coordinator gave more weight to phones that trained on more examples. We repeated this process five times, completing **50 local updates**.
+We used Flower in Google Colab to simulate **10 phones**. Each phone trained a simple linear model on its own generated examples and returned an updated prediction formula. The coordinator gave more weight to phones that trained on more examples. We repeated this process five times, completing **50 local updates**.
 
 We measured prediction error in megabits per second (Mbps) using root mean squared error, which gives larger mistakes more weight. Lower values indicate closer predictions.
 
@@ -55,7 +55,7 @@ Our shared notebook found **182,833 valid examples** in the 135 files. Google Co
 
 ## What the results establish
 
-We can now prepare comparable inputs, measure playback interruptions, combine updates from simulated phones and track their battery state. **The effect of FedStream on buffering and battery life remains an open question.** The 20% difference above compares two existing Pensieve players. Neither used the model trained by Student 3.
+We can now prepare comparable inputs, measure playback interruptions, combine updates from simulated phones and track their battery state. **The effect of FedStream on buffering and battery life remains an open question.** The roughly 20% difference above compares two existing Pensieve players. Neither used the model trained by Student 3.
 
 ## Evidence by contribution
 
