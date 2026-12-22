@@ -10,8 +10,6 @@ I used two players, buffer based (BB) and MPC. I ran them on Pensieve's sample t
 2. Upload Student 1's `Cleaned_Data.zip`.
 3. Run all cells.
 
-Student 1's data is not included here.
-
 ## Sample traces
 
 Pensieve's Dropbox link for the sample traces is dead. I used the copy of the test set in [Pensieve-PPO](https://github.com/godka/Pensieve-PPO) (`src/test`, commit `a1b2579c`), which is by another author. It has 142 Norway 3G traces. The notebook downloads it.
