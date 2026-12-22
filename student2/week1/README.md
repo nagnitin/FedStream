@@ -1,17 +1,14 @@
-# Student 2 | Week 1 streaming baselines
+# Student 2 | Measuring video interruptions
 
 [Team index](../../README.md) · [Shared model format](../../together/week1/README.md)
 
-[Open the repository notebook in Colab](https://colab.research.google.com/github/nagnitin/FedStream/blob/main/student2/week1/FedStream_Student2.ipynb) · [View source](FedStream_Student2.ipynb) · [Original Drive notebook](https://colab.research.google.com/drive/1hsBuGdmASliLvZuvOTxbJnDKOxNeSLKs?usp=sharing)
+**Week 1 outcome.** We set up the Pensieve video simulator on Google Colab and measured how long viewers would wait when playback froze. We ran the same network conditions through two built-in players so the team has a comparison for future tests.
 
-This experiment measures playback stalls under two built-in Pensieve players. The **buffer-based player (BB)** chooses quality using buffered video. **Model predictive control (MPC)** evaluates upcoming quality choices using an estimate of throughput. Both runs use Pensieve’s own logic. The FedStream forecast is outside this comparison.
+## What we compared
 
-## Run in Google Colab
+The buffer-based player (BB) chooses video quality using the amount of video already downloaded and ready to play. The model predictive control player (MPC) uses its own estimate of future speed to consider several quality choices. We excluded startup delay and counted only interruptions after playback began.
 
-1. Open a fresh CPU runtime with internet access. Download the [cleaned Irish 4G ZIP](Cleaned_Data-20261221T195238Z-1-001.zip) and upload it to the Colab Files panel under `/content/`. Keep the ZIP unopened.
-2. Leave exactly one file matching `/content/Cleaned_Data*.zip`. The notebook selects the first match. Choose **Runtime → Run all**.
-3. The setup installs `fissix`, checks out [Pensieve at 1120bb1](https://github.com/hongzimao/pensieve/tree/1120bb173958dc9bc9f2ebff1a8fe688b6f4e93c), converts its Python 2 scripts and applies compatibility fixes. A fresh runtime avoids applying the changes twice.
-4. Review the Irish basic and full runs, then the sample-trace run. Compare the outputs with the [saved results](results/). Download any new files you want to keep before discarding the runtime.
+A player can freeze less often and still leave the viewer waiting longer. That happened on the Norwegian sample set. MPC had **46 fewer interruptions**, but the interruptions added up to **42.31 more seconds** than BB.
 
 ## Sample traces
 
@@ -24,9 +21,9 @@ The original Dropbox download was unavailable during setup. The notebook downloa
 
 MPC stalled fewer times than BB, but for longer in total.
 
-## Basic run
+## First Irish 4G test
 
-The three longest segments in each category, 15 traces in total.
+We selected the three longest eligible segments in each category, 15 in total.
 
 | Category   | BB stall time | MPC stall time | BB bitrate (kbps) | MPC bitrate (kbps) |
 | ---------- | ------------- | -------------- | ----------------- | ------------------ |
@@ -38,7 +35,7 @@ The three longest segments in each category, 15 traces in total.
 
 Only bus and train had stalls. MPC removed the bus stalls but picked a lower bitrate there. Almost all of the train stall time comes from one segment (`A_2017.11.24_14.34.43`, segment 8), where both players did about the same.
 
-## Improved run
+## Full Irish 4G test
 
 The full run uses 271 eligible segments across 135 recordings.
 
@@ -47,7 +44,7 @@ The full run uses 271 eligible segments across 135 recordings.
 | BB     | 1439 s     | 0.79    | 3051 kbps       |
 | MPC    | 1156 s     | 0.64    | 3001 kbps       |
 
-Stall % by category:
+The table below shows the percentage of viewing time spent waiting in each setting.
 
 | Category   | BB   | MPC  |
 | ---------- | ---- | ---- |
@@ -57,14 +54,33 @@ Stall % by category:
 | Car        | 0.07 | 0.03 |
 | Static     | 0.00 | 0.00 |
 
-On the Irish 4G data, MPC stalled about 20% less than BB with almost the same bitrate. Most of the stalling is on bus and train.
+On the Irish recordings, MPC reduced total waiting time by about 283 seconds (19.7%) compared with BB. The average video bitrate fell by about 50 kbps. The largest shares of viewing time lost to stalls occurred on buses and trains.
 
-## Things to note
+![Stall percentage by travel category for BB and MPC](results/stall_by_category.png)
 
-- The video is 48 chunks of 4 seconds. If a trace is shorter than the session, Pensieve starts it again from the beginning. Some segments have almost no signal, and repeating them gave stall times of millions of seconds. So in the improved run I only count up to the real end of each segment.
-- Startup delay is not counted as stall time.
+## How to compare the two tests
+
+The players faced different network conditions. We also limited the full Irish run to the recorded duration of each segment so replaying an almost disconnected network could not inflate waiting time. Compare the players within each test. Both players used their existing rules, so these measurements establish a starting point for assessing FedStream.
+
+## Measurement limitations
+
+- The video is 48 chunks of 4 seconds. If a trace is shorter than the session, Pensieve starts it again from the beginning. Some segments have almost no signal, and repeating them gave stall times of millions of seconds. We therefore counted stalls only up to the recorded end in the full Irish run.
+- We counted interruptions only after playback started.
 - Pensieve is old Python 2 code, so the notebook converts it and fixes a few small bugs before running.
 - A zero in the data could also mean the phone was not downloading. The cleaned files can't tell us which.
+
+
+<details>
+<summary>How to reproduce the work and inspect the files</summary>
+
+[Open the repository notebook in Colab](https://colab.research.google.com/github/nagnitin/FedStream/blob/main/student2/week1/FedStream_Student2.ipynb) · [View source](FedStream_Student2.ipynb) · [Original Drive notebook](https://colab.research.google.com/drive/1hsBuGdmASliLvZuvOTxbJnDKOxNeSLKs?usp=sharing)
+
+## Run in Google Colab
+
+1. Open a fresh CPU runtime with internet access. Download the [cleaned Irish 4G ZIP](Cleaned_Data-20261221T195238Z-1-001.zip) and upload it to the Colab Files panel under `/content/`. Keep the ZIP unopened.
+2. Leave exactly one file matching `/content/Cleaned_Data*.zip`. The notebook selects the first match. Choose **Runtime → Run all**.
+3. The setup installs `fissix`, checks out [Pensieve at 1120bb1](https://github.com/hongzimao/pensieve/tree/1120bb173958dc9bc9f2ebff1a8fe688b6f4e93c), converts its Python 2 scripts and applies compatibility fixes. A fresh runtime avoids applying the changes twice.
+4. Review the Irish basic and full runs, then the sample-trace run. Compare the outputs with the [saved results](results/). Download any new files you want to keep before discarding the runtime.
 
 ## How to verify the reported numbers
 
@@ -78,4 +94,4 @@ For the sample set, group by player and sum `stall_s` and `stalls`. Divide total
 
 For the full Irish run, the notebook keeps segments with at least 20 readings and some positive bandwidth. It sums `stall_no_repeat_s` and divides by the sum of `watched_s`, then multiplies by 100. This avoids treating a short segment and a long segment as equally weighted percentages. The player ranking differs between the two datasets, so report the trace set alongside every result.
 
-![Stall percentage by travel category for BB and MPC](results/stall_by_category.png)
+</details>

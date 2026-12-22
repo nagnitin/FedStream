@@ -1,12 +1,57 @@
-# FedStream · Week 1 battery simulation
+# Student 4 | Simulating phone battery use during training
 
 [Team index](../../README.md) · [Shared model format](../../together/week1/README.md)
 
 **Student 4 · Energy and Efficiency Lead · Bhargab Saikia**
 
-This module tracks how each simulated phone charges, drains and participates in federated learning rounds. Use the command line to generate a repeatable battery history or the desktop app to compare random and battery-aware client selection.
+**Week 1 outcome.** We built a model that records the charge left on a phone after each training round. Every phone has its own starting battery level, charging state and training cost. This gives us a way to test what happens when a phone lacks enough energy to finish an update.
 
-The simulator uses synthetic rates. A completed round represents a phone with enough energy to train. The simulation itself runs no machine learning workload.
+## What happened in the simulation
+
+We followed 20 simulated phones for ten rounds. In each round, we randomly selected five phones to train. The others stayed idle but continued to use a small amount of power.
+
+| Outcome | Records | Interpretation |
+| --- | ---: | --- |
+| Training completed | 50 | Every selected phone had enough simulated energy in this run. |
+| Idle | 150 | These phones still used background power and could receive charge. |
+| Dropped out | 0 | No selected phone ran out of charge in this particular run. |
+| **Total** | **200** | One observation per phone per round. |
+
+## Why a phone can train and still gain charge
+
+In round 1, phone 3 trained while charging. It started at 79%, received 1.0 pp, spent 0.05 pp on background use and 0.5 pp on training, and finished at **79.45%**. The column `training_cost_pp_if_selected` lists a phone’s configured cost even on idle rows. Count that cost only when the phone attempts training.
+
+## What happens near an empty battery?
+
+We checked a phone with 0.1% charge and a training cost of 0.5 percentage points. With no charger connected, the model recorded a dropout and stopped at zero. We also checked that a charging phone never exceeds 100%. These cases exercise behaviour that did not occur in the main run.
+
+## How the battery changes
+
+The main model applies these rates in **percentage points (pp) per round**. A decline from 80% to 79.5% costs 0.5 pp.
+
+| Component | Command-line simulation |
+| --- | --- |
+| Initial level | Random integer from 10% to 95% |
+| Charging state | 25% chance of starting plugged in, fixed for the run |
+| Charger supply | +1.0 pp when plugged in |
+| Background drain | −0.05 pp every round, including idle rounds |
+| Training cost | 0.2, 0.3, 0.4 or 0.5 pp assigned to each phone at initialization |
+
+Each round, the command-line simulator randomly selects up to five phones. It adds charger supply, subtracts background drain, then deducts training cost for selected phones. The final level stays between 0% and 100%.
+
+| Status | Meaning |
+| --- | --- |
+| `trained` | The selected phone completed its update. |
+| `idle` | The phone was unselected. Only charging and background drain apply. |
+| `dropout` | The selected phone lacked enough energy to finish. Its remaining charge fell to zero. |
+
+## What the result means for FedStream
+
+The [saved history](sample_battery_history.csv) reproduced all 200 records when we repeated the same settings. The rates are simulated. We did not measure energy on a real phone or run the Flower model inside this test. The 50 completed updates here and the 50 in Student 3’s experiment belong to different simulations.
+
+
+<details>
+<summary>How to reproduce the work and inspect the files</summary>
 
 ## Quick start
 
@@ -75,32 +120,6 @@ Select **Step** for one round or **Play** for continuous simulation. Click a pho
 
 **Try this experiment.** Select an unplugged phone below 40% and advance a few rounds. Under the battery-aware policy it stays idle but still loses background charge. Plug it in and it becomes eligible immediately. Compare completed rounds alongside dropouts because the two policies may attempt different numbers of updates.
 
-## How the battery changes
-
-The main model applies these rates in **percentage points (pp) per round**. A decline from 80% to 79.5% costs 0.5 pp.
-
-| Component | Command-line simulation |
-| --- | --- |
-| Initial level | Random integer from 10% to 95% |
-| Charging state | 25% chance of starting plugged in, fixed for the run |
-| Charger supply | +1.0 pp when plugged in |
-| Background drain | −0.05 pp every round, including idle rounds |
-| Training cost | 0.2, 0.3, 0.4 or 0.5 pp assigned to each phone at initialization |
-
-Each round, the command-line simulator randomly selects up to five phones. It adds charger supply, subtracts background drain, then deducts training cost for selected phones. The final level stays between 0% and 100%.
-
-| Status | Meaning |
-| --- | --- |
-| `trained` | The selected phone completed its update. |
-| `idle` | The phone was unselected. Only charging and background drain apply. |
-| `dropout` | The selected phone lacked enough energy to finish. Its remaining charge fell to zero. |
-
-### Reading the sample history
-
-[Sample battery history](sample_battery_history.csv) contains 200 records across 10 rounds. It includes 50 completed updates, 150 idle records and zero dropouts.
-
-In round 1, phone 3 trained while charging. It started at 79%, received 1.0 pp, spent 0.05 pp on background use and 0.5 pp on training, and finished at **79.45%**. The column `training_cost_pp_if_selected` lists a phone’s configured cost even on idle rows. Count that cost only when the phone attempts training.
-
 ## Interpret the history columns
 
 | Columns | How to use them |
@@ -151,3 +170,5 @@ python energy_profiler.py
 ```
 
 For later calibration, use `drain_from_joules(energy_j, capacity_mah, voltage_v)` from the main model. Supply the total energy for one client’s full local round. If the estimate covers one step, multiply it by the number of local steps first. Use energy in joules, not the carbon emissions value in kg CO₂e. Label laptop-derived estimates as simulation inputs until validated on a phone.
+
+</details>

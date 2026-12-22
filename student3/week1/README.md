@@ -1,12 +1,43 @@
-# Student 3 | Week 1 Flower test
+# Student 3 | Training one prediction model across ten phones
 
 [Team index](../../README.md) · [Shared model format](../../together/week1/README.md)
 
+**Week 1 outcome.** We installed Flower in Google Colab and used it to simulate ten phones learning a common bandwidth prediction model. All ten phones completed five rounds of training. The prediction error fell from **11.031 to 1.852 Mbps** on generated test examples.
+
+## How the phones learned together
+
+Imagine ten students practising the same formula with different worksheets. Each student sends back a revised formula and the number of questions attempted. The teacher combines those revisions and gives everyone the updated formula for another round.
+
+In our experiment, each phone kept its own examples. A coordinator combined the numbers in the revised formulas, giving more influence to phones with more examples. This process is called **federated averaging**. The coordinator received updated model parameters and counts. The simulation kept the original speed readings on each simulated phone.
+
+## What the model predicted
+
+Each example contained 15 consecutive speed readings. The phone used the first ten to predict the next five, then compared its five guesses with the actual values. We chose a simple linear model so we could check each step of training. Across the ten phones we had 1,225 practice examples and 400 separate test examples.
+
+For one test example, the first phone predicted **7.42 Mbps** one second ahead. The actual value was **7.76 Mbps**, so the prediction was about 0.34 Mbps too low. To summarise all 2,000 test values, we used root mean squared error (RMSE). This measurement puts more weight on large mistakes. A lower score is better.
+
+## Results over five rounds
+
+| Round | Phones trained | RMSE (Mbps) |
+| --- | ---: | ---: |
+| Initial zero model | 0 | 11.031 |
+| 1 | 10 | 4.577 |
+| 2 | 10 | 2.458 |
+| 3 | 10 | 1.956 |
+| 4 | 10 | 1.868 |
+| 5 | 10 | 1.852 |
+
+The largest change came in the first round. The error then fell by smaller amounts, including a decrease of 0.016 Mbps in the last round. Each round involved ten local updates followed by one combined update, for **50 local updates and five shared models** after training.
+
+## What this tells us
+
+The experiment shows that ten simulated clients can contribute to the same model and improve on an initial prediction of zero. The training data were synthetic, and all clients ran in one program. The test does not establish performance on the Irish 4G recordings, privacy on physical devices, battery savings or a reduction in video stalls.
+
+
+<details>
+<summary>How to reproduce the work and inspect the files</summary>
+
 [Open the notebook in Colab](https://colab.research.google.com/github/nagnitin/FedStream/blob/main/student3/week1/flower.ipynb) and choose **Runtime → Run all**. The first cell installs Flower 1.26.1. No dataset download or GPU is needed.
-
-## What the phones do
-
-Each of 10 simulated phones learns to predict the next 5 seconds of bandwidth from the past 10 seconds. Each round starts with a shared linear model. Phones train independently for one epoch, then Flower averages their weights in proportion to the number of training examples. The next round starts from that average.
 
 ## Run and inspect the experiment
 
@@ -37,24 +68,7 @@ Each of the five future seconds has a separate linear equation. The model contai
 
 The notebook calls Flower’s `NumPyClient` methods sequentially in one process. The Python loop coordinates the clients. Raw rows stay inside the client methods during training, but a shared process offers no device isolation or formal privacy guarantee.
 
-## Verified results
-
 The Google Colab run and a local Windows CPU rerun produced the same rounded values below. The local environment used Python 3.14, Flower 1.26.1 and NumPy 2.5.5. The notebook's Python cells ran locally with Flower preinstalled. Each phone held 40 separate test windows. Lower root mean squared error (RMSE) is better.
-
-| Round | Phones trained | RMSE (Mbps) |
-| --- | ---: | ---: |
-| Initial zero model | 0 | 11.031 |
-| 1 | 10 | 4.577 |
-| 2 | 10 | 2.458 |
-| 3 | 10 | 1.956 |
-| 4 | 10 | 1.868 |
-| 5 | 10 | 1.852 |
-
-All 50 expected client updates completed. The data are synthetic, and the clients share one process. This test verifies the training loop only. Real mobile bandwidth accuracy, video stalls and battery use remain unmeasured.
-
-## Reading the result
-
-The initial model predicts zero for every horizon. The first round reduced RMSE by 6.454 Mbps, while the last reduced it by 0.016 Mbps. The notebook checks for ten updates in every round, the correct model dimensions and a finite final error lower than the starting error. It does not require the error to fall in every round.
 
 To inspect one prediction after training, run this optional cell in your own copy.
 
@@ -67,3 +81,5 @@ print("Predicted Mbps", (x[0] @ w + 20 * b).round(2))
 ```
 
 Compare values at the same index. Index 0 means one second ahead and index 4 means five seconds ahead. The first target in the verified run was about 7.76 Mbps and the first prediction was about 7.42 Mbps.
+
+</details>
