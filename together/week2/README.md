@@ -1,0 +1,44 @@
+# Together | Week 2 results
+
+[Team report](../../README.md) · [Shared results sheet](results.csv) · [Open the reproduction notebook in Colab](https://colab.research.google.com/github/nagnitin/FedStream/blob/main/together/week2/week2.ipynb)
+
+**The team trained and tested a five-second bandwidth predictor using real Irish 4G recordings.** We used the ten-second input and five-second output agreed in Week 1. The player can now accept an external forecast. We also completed the one-recording-per-phone assignment and measured the predictor’s cost on a laptop.
+
+## Reading the shared sheet
+
+The [results CSV](results.csv) is a single shared table in this repository. GitHub displays it directly. Download the raw file to filter it in Excel or Google Sheets. Each row includes the student number, experiment, metric, value, unit and source file. The source files live in the corresponding student’s Week 2 folder.
+
+| Contribution | Principal finding | Where to verify |
+| --- | --- | --- |
+| [Student 1](../../student1/week2/) | LSTM test RMSE 4.653 Mbps and MAE 2.758 Mbps | [All horizons and baselines](../../student1/week2/errors.csv) |
+| [Student 2](../../student2/week2/) | Changing the forecast from 0.4 to 12 Mbps changed the next selection from 300 to 4,300 kbps | [Three simulator runs](../../student2/week2/control.csv) |
+| [Student 3](../../student3/week2/) | 95 training, 20 validation and 20 test phones | [135 assignments](../../student3/week2/clients.csv) |
+| [Student 4](../../student4/week2/) | 0.458 ms and 3.93 mJ per prediction, 9.938 ms and 87.03 mJ per 256-window training step | [Laptop measurements](../../student4/week2/measurements.csv) |
+
+RMSE emphasizes larger misses. The model improved that score against both baselines. Repeating the last speed had a slightly better MAE. We tested MPC with controlled forecasts only. The energy figures are CPU and RAM estimates based on load because direct power readings were unavailable.
+
+## Reproduce the work
+
+Use a clean checkout and a separate environment from Week 1 Flower. We tested the scripts on Python 3.14 with PyTorch 2.12.1 CPU and NumPy 2.5.1. The isolated laptop benchmark used NumPy 2.5.5 with CodeCarbon 3.3.3. Use the CPU wheel appropriate to your system. Run from the root with assertions enabled.
+
+```bash
+python -m pip install -r together/week2/requirements.txt
+python -m together.week2.verify
+```
+
+The [verification script](verify.py) recreates the private file layout temporarily, checks every file against the archive, independently rebuilds windows and evaluates the saved weights. It checks the MPC input rules, the logged outcomes and the energy and time conversions. It also compares the saved sheet with the [sheet generator](results.py).
+
+To repeat the experiments, use the order below. These commands replace generated files in the checkout. The MPC replay needs internet access and the hardware benchmark should run on a laptop. The [Colab notebook](week2.ipynb) uses the recorded laptop measurements and runs the other steps in a temporary clone.
+
+```bash
+python -m student3.week2.phones
+python -m student1.week2.train
+python -m student2.week2.mpc
+python -m student4.week2.benchmark
+python -m together.week2.results
+python -m together.week2.verify
+```
+
+## Checks performed
+
+We ran the split, training and simulator controls twice. The assignment register, learning history, saved model, example predictions, errors and player results matched byte for byte across both runs on the same system. Repeated hardware measurements naturally varied. The sheet includes both trials and pooled figures. Future software versions and other processors can change results.

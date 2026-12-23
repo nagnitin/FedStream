@@ -1,4 +1,51 @@
-# FedStream | Week 1 progress report
+# FedStream | Weekly progress
+
+[Week 2 results sheet](together/week2/results.csv) · [Reproduce Week 2](together/week2/README.md) · [Week 1 report](#week-1-progress-report)
+
+FedStream asks whether a phone can anticipate a slowdown early enough to prevent a video from freezing, while limiting the data it shares and the battery spent on training.
+
+## Week 2 progress report
+
+**We trained a model on real mobile recordings that predicts the next five seconds of download speed from the previous ten seconds.** It reduced root mean squared error by about 7.9% compared with repeating the latest speed. It still struggled with sudden changes. We also prepared the video player to accept forecasts and measured the laptop cost of making one prediction and one training update.
+
+### How we kept the test fair
+
+[Student 3](student3/week2/README.md) gave each of 135 simulated phones a different Irish 4G recording. All parts of the same recording stayed together. We used 95 phones for training, 20 to choose the model and 20 for the final test. This prevents a model from seeing most of a test example in a neighbouring training window. The combined count of 182,833 windows matches Week 1.
+
+### How well the predictor worked
+
+[Student 1](student1/week2/README.md) trained a long short-term memory network (LSTM) for ten epochs. We kept the version from epoch six because it had the lowest error on the validation recordings. On the 28,387 test windows, the following results cover all five forecast seconds. Lower numbers indicate smaller errors.
+
+| Prediction method | Root mean squared error (Mbps) | Mean absolute error (Mbps) |
+| --- | ---: | ---: |
+| LSTM | **4.653** | 2.758 |
+| Repeat the last reading | 5.049 | **2.748** |
+| Repeat the average of ten readings | 5.267 | 3.019 |
+
+The LSTM did best when we gave large errors more weight. Repeating the latest reading did slightly better on average absolute error. Forecasting further ahead was harder. The LSTM’s root mean squared error rose from 3.468 Mbps at one second to 5.374 Mbps at five seconds.
+
+### Can the video player use a forecast?
+
+[Student 2](student2/week2/README.md) added a forecast input to Pensieve’s model predictive control player. On the same simulated 6 Mbps connection, a low forecast led to a 300 kbps video selection and a high forecast led to 4,300 kbps. These controlled tests confirm that the player responds to the input. We have yet to measure whether the trained LSTM reduces interruptions in playback.
+
+### What the model costs on a laptop
+
+[Student 4](student4/week2/README.md) ran the saved LSTM repeatedly on the laptop CPU. We divided the total loop time and estimated energy by the number of calls across two trials.
+
+| Operation | Calls | Time per call | Estimated CPU and memory energy per call |
+| --- | ---: | ---: | ---: |
+| Predict five values for one input | 65,547 | 0.458 ms | 3.93 mJ |
+| Update weights using 256 examples | 3,019 | 9.938 ms | 87.03 mJ |
+
+CodeCarbon estimated power from CPU load because direct metering was unavailable. We excluded GPU figures after telemetry errors. These preliminary laptop estimates cannot establish phone battery savings.
+
+### Shared deliverables
+
+The [team results sheet](together/week2/results.csv) brings all four experiments together. The [team notebook](together/week2/week2.ipynb) and [verification guide](together/week2/README.md) explain how to check the saved model, examples, split, simulator controls and measurements. All four projects retain their original Week 1 work below.
+
+---
+
+## Week 1 progress report
 
 A passenger watching a video on a train can lose signal before the player has time to lower the video quality. If a phone could anticipate that slowdown, the player could request a smaller video segment while it still has enough video buffered to keep playing.
 

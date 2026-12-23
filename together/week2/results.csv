@@ -1,0 +1,122 @@
+Student,Experiment,Metric,Value,Unit,Source file
+1,LSTM overall,RMSE,4.652544776145723,Mbps,errors.csv
+1,LSTM overall,MAE,2.7576011453526887,Mbps,errors.csv
+1,LSTM +1s,RMSE,3.468318714014648,Mbps,errors.csv
+1,LSTM +1s,MAE,1.9837564948257136,Mbps,errors.csv
+1,LSTM +2s,RMSE,4.2964306415602085,Mbps,errors.csv
+1,LSTM +2s,MAE,2.524572478095819,Mbps,errors.csv
+1,LSTM +3s,RMSE,4.780426810585642,Mbps,errors.csv
+1,LSTM +3s,MAE,2.868454267201605,Mbps,errors.csv
+1,LSTM +4s,RMSE,5.0997717651423535,Mbps,errors.csv
+1,LSTM +4s,MAE,3.0922847654928085,Mbps,errors.csv
+1,LSTM +5s,RMSE,5.374212590005481,Mbps,errors.csv
+1,LSTM +5s,MAE,3.3189377211474977,Mbps,errors.csv
+1,Last value overall,RMSE,5.0490388380869735,Mbps,errors.csv
+1,Last value overall,MAE,2.748356330343327,Mbps,errors.csv
+1,Last value +1s,RMSE,3.6115387957874283,Mbps,errors.csv
+1,Last value +1s,MAE,1.884589827552507,Mbps,errors.csv
+1,Last value +2s,RMSE,4.593504103087712,Mbps,errors.csv
+1,Last value +2s,MAE,2.5278120092562855,Mbps,errors.csv
+1,Last value +3s,RMSE,5.197992588995074,Mbps,errors.csv
+1,Last value +3s,MAE,2.8745553239323445,Mbps,errors.csv
+1,Last value +4s,RMSE,5.599697442472802,Mbps,errors.csv
+1,Last value +4s,MAE,3.124650839201663,Mbps,errors.csv
+1,Last value +5s,RMSE,5.911407203154571,Mbps,errors.csv
+1,Last value +5s,MAE,3.330173651773836,Mbps,errors.csv
+1,Mean of 10 overall,RMSE,5.26699508552215,Mbps,errors.csv
+1,Mean of 10 overall,MAE,3.018502848586666,Mbps,errors.csv
+1,Mean of 10 +1s,RMSE,4.659815569050021,Mbps,errors.csv
+1,Mean of 10 +1s,MAE,2.659342157999555,Mbps,errors.csv
+1,Mean of 10 +2s,RMSE,5.0278165876448515,Mbps,errors.csv
+1,Mean of 10 +2s,MAE,2.8781346733362434,Mbps,errors.csv
+1,Mean of 10 +3s,RMSE,5.3093917370130885,Mbps,errors.csv
+1,Mean of 10 +3s,MAE,3.048669386565968,Mbps,errors.csv
+1,Mean of 10 +4s,RMSE,5.5365390303438184,Mbps,errors.csv
+1,Mean of 10 +4s,MAE,3.190482207005717,Mbps,errors.csv
+1,Mean of 10 +5s,RMSE,5.73327657857454,Mbps,errors.csv
+1,Mean of 10 +5s,MAE,3.315885818025847,Mbps,errors.csv
+1,Epoch 1,Validation RMSE,7.5606689453125,Mbps,learning.csv
+1,Epoch 2,Validation RMSE,7.291521072387695,Mbps,learning.csv
+1,Epoch 3,Validation RMSE,7.1405181884765625,Mbps,learning.csv
+1,Epoch 4,Validation RMSE,7.214034557342529,Mbps,learning.csv
+1,Epoch 5,Validation RMSE,7.05698823928833,Mbps,learning.csv
+1,Epoch 6,Validation RMSE,7.031011581420898,Mbps,learning.csv
+1,Epoch 7,Validation RMSE,7.095625400543213,Mbps,learning.csv
+1,Epoch 8,Validation RMSE,7.167413234710693,Mbps,learning.csv
+1,Epoch 9,Validation RMSE,7.072847366333008,Mbps,learning.csv
+1,Epoch 10,Validation RMSE,7.149851322174072,Mbps,learning.csv
+2,default,decisions,47,chunks,control.csv
+2,default,next_kbps,4300,kbps,control.csv
+2,default,mean_selected_kbps,4300.0,kbps,control.csv
+2,low,forecast_mbps,0.4,Mbps,control.csv
+2,low,decisions,47,chunks,control.csv
+2,low,next_kbps,300,kbps,control.csv
+2,low,mean_selected_kbps,1342.5531914893618,kbps,control.csv
+2,high,forecast_mbps,12.0,Mbps,control.csv
+2,high,decisions,47,chunks,control.csv
+2,high,next_kbps,4300,kbps,control.csv
+2,high,mean_selected_kbps,4300.0,kbps,control.csv
+3,all,phones,135,phones,clients.csv
+3,all,segments,438,segments,clients.csv
+3,all,samples,187258,samples,clients.csv
+3,all,windows,182833,windows,clients.csv
+3,train,phones,95,phones,clients.csv
+3,train,segments,305,segments,clients.csv
+3,train,samples,122898,samples,clients.csv
+3,train,windows,119881,windows,clients.csv
+3,validation,phones,20,phones,clients.csv
+3,validation,segments,63,segments,clients.csv
+3,validation,samples,35226,samples,clients.csv
+3,validation,windows,34565,windows,clients.csv
+3,test,phones,20,phones,clients.csv
+3,test,segments,70,segments,clients.csv
+3,test,samples,29134,samples,clients.csv
+3,test,windows,28387,windows,clients.csv
+4,predict trial 1,batch,1,windows,measurements.csv
+4,predict trial 1,calls,38788,calls,measurements.csv
+4,predict trial 1,elapsed_s,15.000224900000035,s,measurements.csv
+4,predict trial 1,tracker_s,15.375700499999994,s,measurements.csv
+4,predict trial 1,raw_energy_kwh,6.205587989634767e-05,kWh,measurements.csv
+4,predict trial 1,ms_per_call,0.38672333969268935,ms,measurements.csv
+4,predict trial 1,raw_joules_per_call,0.005759543354306785,J,measurements.csv
+4,predict trial 1,cpu_kwh,1.5928143711236532e-05,kWh,measurements.csv
+4,predict trial 1,ram_kwh,2.17296611111111e-05,kWh,measurements.csv
+4,predict trial 1,raw_gpu_kwh,2.4398075074000042e-05,kWh,measurements.csv
+4,predict trial 1,CPU + RAM per call,0.003495104087873866,J,measurements.csv
+4,train trial 1,batch,256,windows,measurements.csv
+4,train trial 1,calls,1386,calls,measurements.csv
+4,train trial 1,elapsed_s,15.00029230000007,s,measurements.csv
+4,train trial 1,tracker_s,15.601270999999997,s,measurements.csv
+4,train trial 1,raw_energy_kwh,5.779128827056384e-05,kWh,measurements.csv
+4,train trial 1,ms_per_call,10.822721717171767,ms,measurements.csv
+4,train trial 1,raw_joules_per_call,0.15010724226120478,J,measurements.csv
+4,train trial 1,cpu_kwh,1.2422086524785594e-05,kWh,measurements.csv
+4,train trial 1,ram_kwh,2.2353627777778232e-05,kWh,measurements.csv
+4,train trial 1,raw_gpu_kwh,2.301557396800001e-05,kWh,measurements.csv
+4,train trial 1,CPU + RAM per call,0.09032653065600994,J,measurements.csv
+4,train trial 2,batch,256,windows,measurements.csv
+4,train trial 2,calls,1633,calls,measurements.csv
+4,train trial 2,elapsed_s,15.003400800000009,s,measurements.csv
+4,train trial 2,tracker_s,15.54454480000004,s,measurements.csv
+4,train trial 2,raw_energy_kwh,6.18727205091714e-05,kWh,measurements.csv
+4,train trial 2,ms_per_call,9.187630618493575,ms,measurements.csv
+4,train trial 2,raw_joules_per_call,0.1364003636454483,J,measurements.csv
+4,train trial 2,cpu_kwh,1.4208059352727497e-05,kWh,measurements.csv
+4,train trial 2,ram_kwh,2.3996864444443922e-05,kWh,measurements.csv
+4,train trial 2,raw_gpu_kwh,2.3667796711999978e-05,kWh,measurements.csv
+4,train trial 2,CPU + RAM per call,0.08422395938139442,J,measurements.csv
+4,predict trial 2,batch,1,windows,measurements.csv
+4,predict trial 2,calls,26759,calls,measurements.csv
+4,predict trial 2,elapsed_s,15.000023599999963,s,measurements.csv
+4,predict trial 2,tracker_s,15.650554399999919,s,measurements.csv
+4,predict trial 2,raw_energy_kwh,6.005090994488121e-05,kWh,measurements.csv
+4,predict trial 2,ms_per_call,0.5605599461863285,ms,measurements.csv
+4,predict trial 2,raw_joules_per_call,0.008078899652512139,J,measurements.csv
+4,predict trial 2,cpu_kwh,1.2229443705992827e-05,kWh,measurements.csv
+4,predict trial 2,ram_kwh,2.1620056388888364e-05,kWh,measurements.csv
+4,predict trial 2,raw_gpu_kwh,2.6201409850000023e-05,kWh,measurements.csv
+4,predict trial 2,CPU + RAM per call,0.004553914583563372,J,measurements.csv
+4,predict pooled,Time per call,0.45769064182952685,ms,measurements.csv
+4,predict pooled,CPU + RAM per call,0.00392735438238247,J,measurements.csv
+4,train pooled,Time per call,9.938288539251433,ms,measurements.csv
+4,train pooled,CPU + RAM per call,0.08702560356377836,J,measurements.csv
