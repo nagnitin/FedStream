@@ -4,7 +4,7 @@ from pathlib import Path
 from time import perf_counter
 
 import torch
-from codecarbon import OfflineEmissionsTracker
+from student4.cpu_tracker import checked_energy, cpu_tracker
 from student1.week2.train import dataset, restore
 
 HERE = Path(__file__).resolve().parent
@@ -27,10 +27,7 @@ def measure(kind, trial, x, y, seconds):
         else:
             model(x[start:start+batch])
 
-    tracker = OfflineEmissionsTracker(
-        project_name="FedStream", country_iso_code="IND", tracking_mode="process",
-        measure_power_secs=1, save_to_file=False, save_to_api=False,
-        log_level="warning", allow_multiple_runs=True)
+    tracker = cpu_tracker("FedStream")
     with torch.set_grad_enabled(training):
         for i in range(50):
             operation(i)
@@ -44,12 +41,10 @@ def measure(kind, trial, x, y, seconds):
             elapsed = perf_counter() - start
         finally:
             tracker.stop()
-    data = tracker.final_emissions_data
-    if data is None or not data.energy_consumed > 0:
-        raise RuntimeError("CodeCarbon did not report usable energy")
+    data = checked_energy(tracker)
     return [kind, trial, batch, n, elapsed, data.duration, data.energy_consumed,
             elapsed * 1000/n, data.energy_consumed * 3600000/n,
-            data.cpu_energy, data.ram_energy, data.gpu_energy, data.cpu_model]
+            data.cpu_energy, data.ram_energy, data.gpu_energy, data.cpu_model, tracker.cpu_method]
 
 
 if __name__ == "__main__":
@@ -65,5 +60,5 @@ if __name__ == "__main__":
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(["operation","trial","batch","calls","elapsed_s","tracker_s",
                          "energy_kwh","ms_per_call","joules_per_call","cpu_kwh",
-                         "ram_kwh","gpu_kwh","cpu"])
+                         "ram_kwh","gpu_kwh","cpu","cpu_method"])
         writer.writerows(rows)

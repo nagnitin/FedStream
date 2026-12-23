@@ -34,10 +34,10 @@ The LSTM did best when we gave large errors more weight. Repeating the latest re
 
 | Operation | Calls | Time per call | Estimated CPU and memory energy per call |
 | --- | ---: | ---: | ---: |
-| Predict five values for one input | 65,547 | 0.458 ms | 3.93 mJ |
-| Update weights using 256 examples | 3,019 | 9.938 ms | 87.03 mJ |
+| Predict five values for one input | 105,655 | 0.284 ms | 3.94 mJ |
+| Update weights using 256 examples | 5,943 | 5.050 ms | 69.87 mJ |
 
-CodeCarbon estimated power from CPU load because direct metering was unavailable. We excluded GPU figures after telemetry errors. These preliminary laptop estimates cannot establish phone battery savings.
+CodeCarbon estimated power from CPU load because direct metering was unavailable. The CPU-only benchmark tracks CPU and RAM with GPU monitoring disabled. These preliminary laptop estimates cannot establish phone battery savings.
 
 ### Shared deliverables
 

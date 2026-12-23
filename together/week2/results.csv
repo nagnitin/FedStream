@@ -73,50 +73,50 @@ Student,Experiment,Metric,Value,Unit,Source file
 3,test,samples,29134,samples,clients.csv
 3,test,windows,28387,windows,clients.csv
 4,predict trial 1,batch,1,windows,measurements.csv
-4,predict trial 1,calls,38788,calls,measurements.csv
-4,predict trial 1,elapsed_s,15.000224900000035,s,measurements.csv
-4,predict trial 1,tracker_s,15.375700499999994,s,measurements.csv
-4,predict trial 1,raw_energy_kwh,6.205587989634767e-05,kWh,measurements.csv
-4,predict trial 1,ms_per_call,0.38672333969268935,ms,measurements.csv
-4,predict trial 1,raw_joules_per_call,0.005759543354306785,J,measurements.csv
-4,predict trial 1,cpu_kwh,1.5928143711236532e-05,kWh,measurements.csv
-4,predict trial 1,ram_kwh,2.17296611111111e-05,kWh,measurements.csv
-4,predict trial 1,raw_gpu_kwh,2.4398075074000042e-05,kWh,measurements.csv
-4,predict trial 1,CPU + RAM per call,0.003495104087873866,J,measurements.csv
+4,predict trial 1,calls,75125,calls,measurements.csv
+4,predict trial 1,elapsed_s,15.000002499999937,s,measurements.csv
+4,predict trial 1,tracker_s,15.156150700000126,s,measurements.csv
+4,predict trial 1,raw_energy_kwh,5.8126646609438883e-05,kWh,measurements.csv
+4,predict trial 1,ms_per_call,0.1996672545757063,ms,measurements.csv
+4,predict trial 1,raw_joules_per_call,0.0027854366428483194,J,measurements.csv
+4,predict trial 1,cpu_kwh,1.650219216499234e-05,kWh,measurements.csv
+4,predict trial 1,ram_kwh,4.1624454444446544e-05,kWh,measurements.csv
+4,predict trial 1,raw_gpu_kwh,0.0,kWh,measurements.csv
+4,predict trial 1,CPU + RAM per call,0.0027854366428483194,J,measurements.csv
 4,train trial 1,batch,256,windows,measurements.csv
-4,train trial 1,calls,1386,calls,measurements.csv
-4,train trial 1,elapsed_s,15.00029230000007,s,measurements.csv
-4,train trial 1,tracker_s,15.601270999999997,s,measurements.csv
-4,train trial 1,raw_energy_kwh,5.779128827056384e-05,kWh,measurements.csv
-4,train trial 1,ms_per_call,10.822721717171767,ms,measurements.csv
-4,train trial 1,raw_joules_per_call,0.15010724226120478,J,measurements.csv
-4,train trial 1,cpu_kwh,1.2422086524785594e-05,kWh,measurements.csv
-4,train trial 1,ram_kwh,2.2353627777778232e-05,kWh,measurements.csv
-4,train trial 1,raw_gpu_kwh,2.301557396800001e-05,kWh,measurements.csv
-4,train trial 1,CPU + RAM per call,0.09032653065600994,J,measurements.csv
+4,train trial 1,calls,3796,calls,measurements.csv
+4,train trial 1,elapsed_s,15.0058125999999,s,measurements.csv
+4,train trial 1,tracker_s,15.009205199999997,s,measurements.csv
+4,train trial 1,raw_energy_kwh,5.805151421134786e-05,kWh,measurements.csv
+4,train trial 1,ms_per_call,3.9530591675447573,ms,measurements.csv
+4,train trial 1,raw_joules_per_call,0.0550541230666102,J,measurements.csv
+4,train trial 1,cpu_kwh,1.6439872544679653e-05,kWh,measurements.csv
+4,train trial 1,ram_kwh,4.1611641666668223e-05,kWh,measurements.csv
+4,train trial 1,raw_gpu_kwh,0.0,kWh,measurements.csv
+4,train trial 1,CPU + RAM per call,0.055054123066610214,J,measurements.csv
 4,train trial 2,batch,256,windows,measurements.csv
-4,train trial 2,calls,1633,calls,measurements.csv
-4,train trial 2,elapsed_s,15.003400800000009,s,measurements.csv
-4,train trial 2,tracker_s,15.54454480000004,s,measurements.csv
-4,train trial 2,raw_energy_kwh,6.18727205091714e-05,kWh,measurements.csv
-4,train trial 2,ms_per_call,9.187630618493575,ms,measurements.csv
-4,train trial 2,raw_joules_per_call,0.1364003636454483,J,measurements.csv
-4,train trial 2,cpu_kwh,1.4208059352727497e-05,kWh,measurements.csv
-4,train trial 2,ram_kwh,2.3996864444443922e-05,kWh,measurements.csv
-4,train trial 2,raw_gpu_kwh,2.3667796711999978e-05,kWh,measurements.csv
-4,train trial 2,CPU + RAM per call,0.08422395938139442,J,measurements.csv
+4,train trial 2,calls,2147,calls,measurements.csv
+4,train trial 2,elapsed_s,15.003676400000131,s,measurements.csv
+4,train trial 2,tracker_s,15.00688190000028,s,measurements.csv
+4,train trial 2,raw_energy_kwh,5.729688130185783e-05,kWh,measurements.csv
+4,train trial 2,ms_per_call,6.9882051234281,ms,measurements.csv
+4,train trial 2,raw_joules_per_call,0.09607301941624974,J,measurements.csv
+4,train trial 2,cpu_kwh,1.5686104357415045e-05,kWh,measurements.csv
+4,train trial 2,ram_kwh,4.161077694444278e-05,kWh,measurements.csv
+4,train trial 2,raw_gpu_kwh,0.0,kWh,measurements.csv
+4,train trial 2,CPU + RAM per call,0.09607301941624974,J,measurements.csv
 4,predict trial 2,batch,1,windows,measurements.csv
-4,predict trial 2,calls,26759,calls,measurements.csv
-4,predict trial 2,elapsed_s,15.000023599999963,s,measurements.csv
-4,predict trial 2,tracker_s,15.650554399999919,s,measurements.csv
-4,predict trial 2,raw_energy_kwh,6.005090994488121e-05,kWh,measurements.csv
-4,predict trial 2,ms_per_call,0.5605599461863285,ms,measurements.csv
-4,predict trial 2,raw_joules_per_call,0.008078899652512139,J,measurements.csv
-4,predict trial 2,cpu_kwh,1.2229443705992827e-05,kWh,measurements.csv
-4,predict trial 2,ram_kwh,2.1620056388888364e-05,kWh,measurements.csv
-4,predict trial 2,raw_gpu_kwh,2.6201409850000023e-05,kWh,measurements.csv
-4,predict trial 2,CPU + RAM per call,0.004553914583563372,J,measurements.csv
-4,predict pooled,Time per call,0.45769064182952685,ms,measurements.csv
-4,predict pooled,CPU + RAM per call,0.00392735438238247,J,measurements.csv
-4,train pooled,Time per call,9.938288539251433,ms,measurements.csv
-4,train pooled,CPU + RAM per call,0.08702560356377836,J,measurements.csv
+4,predict trial 2,calls,30530,calls,measurements.csv
+4,predict trial 2,elapsed_s,15.000216200000068,s,measurements.csv
+4,predict trial 2,tracker_s,15.004923800000142,s,measurements.csv
+4,predict trial 2,raw_energy_kwh,5.7462058934075285e-05,kWh,measurements.csv
+4,predict trial 2,ms_per_call,0.4913270946609914,ms,measurements.csv
+4,predict trial 2,raw_joules_per_call,0.0067757422916040295,J,measurements.csv
+4,predict trial 2,cpu_kwh,1.587039448963146e-05,kWh,measurements.csv
+4,predict trial 2,ram_kwh,4.159166444444382e-05,kWh,measurements.csv
+4,predict trial 2,raw_gpu_kwh,0.0,kWh,measurements.csv
+4,predict trial 2,CPU + RAM per call,0.0067757422916040295,J,measurements.csv
+4,predict pooled,Time per call,0.28394509204486307,ms,measurements.csv
+4,predict pooled,CPU + RAM per call,0.0039384727647215085,J,measurements.csv
+4,train pooled,Time per call,5.049552246340237,ms,measurements.csv
+4,train pooled,CPU + RAM per call,0.06987282918518266,J,measurements.csv

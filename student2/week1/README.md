@@ -95,3 +95,7 @@ For the sample set, group by player and sum `stall_s` and `stalls`. Divide total
 For the full Irish run, the notebook keeps segments with at least 20 readings and some positive bandwidth. It sums `stall_no_repeat_s` and divides by the sum of `watched_s`, then multiplies by 100. Despite its name, `watched_s` equals the recording length minus startup delay, with a minimum of zero. The script does not cap this value at the video duration. This avoids treating a short segment and a long segment as equally weighted percentages. The player ranking differs between the two datasets, so report the trace set alongside every result.
 
 </details>
+
+## Reproducing the sample replay
+
+The original Dropbox link returned an error page. The notebook pins the mirror revision and checks a SHA-256 digest over the 142 sample files before replay. This detects changes to the inputs. It cannot prove that the mirror matches the unavailable original. For offline sample loading, place `Pensieve-PPO-a1b2579ca325625a23fe7d329a186ef09e32a3f1.zip` in the working directory.

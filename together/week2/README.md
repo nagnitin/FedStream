@@ -13,7 +13,7 @@ The [results CSV](results.csv) is a single shared table in this repository. GitH
 | [Student 1](../../student1/week2/) | LSTM test RMSE 4.653 Mbps and MAE 2.758 Mbps | [All horizons and baselines](../../student1/week2/errors.csv) |
 | [Student 2](../../student2/week2/) | Changing the forecast from 0.4 to 12 Mbps changed the next selection from 300 to 4,300 kbps | [Three simulator runs](../../student2/week2/control.csv) |
 | [Student 3](../../student3/week2/) | 95 training, 20 validation and 20 test phones | [135 assignments](../../student3/week2/clients.csv) |
-| [Student 4](../../student4/week2/) | 0.458 ms and 3.93 mJ per prediction, 9.938 ms and 87.03 mJ per 256-window training step | [Laptop measurements](../../student4/week2/measurements.csv) |
+| [Student 4](../../student4/week2/) | 0.284 ms and 3.94 mJ per prediction, 5.050 ms and 69.87 mJ per 256-window training step | [Laptop measurements](../../student4/week2/measurements.csv) |
 
 RMSE emphasizes larger misses. The model improved that score against both baselines. Repeating the last speed had a slightly better MAE. We tested MPC with controlled forecasts only. The energy figures are CPU and RAM estimates based on load because direct power readings were unavailable.
 

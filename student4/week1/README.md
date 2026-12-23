@@ -159,3 +159,7 @@ python -m doctest -v battery_model2.py
 ```
 
 </details>
+
+## Optional laptop profiler
+
+In a separate environment with `codecarbon==3.3.3`, run `python -m student4.week1.energy_profiler` from the repository root. This checks CPU and RAM tracking on a sample workload. The printed method identifies when CodeCarbon estimates CPU power from load. The battery simulation above runs independently of this check.

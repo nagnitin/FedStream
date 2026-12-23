@@ -105,6 +105,7 @@ def check_player():
 
 def check_energy():
     runs = records("student4", "measurements.csv")
+    assert len(runs) == 4
     assert {(r["operation"],r["trial"]) for r in runs} == {(k,t) for k in ("predict","train") for t in ("1","2")}
     for r in runs:
         calls = int(r["calls"])
@@ -112,7 +113,11 @@ def check_energy():
         assert calls > 0 and float(r["elapsed_s"]) >= 15
         assert math.isclose(float(r["elapsed_s"])*1000/calls, float(r["ms_per_call"]))
         assert math.isclose(float(r["energy_kwh"])*3600000/calls, float(r["joules_per_call"]))
-        assert float(r["joules_per_call"]) > 0
+        assert r["cpu_method"].strip() and float(r["gpu_kwh"]) == 0
+        cpu, ram = float(r["cpu_kwh"]), float(r["ram_kwh"])
+        assert cpu > 0 and ram >= 0 and math.isfinite(cpu + ram)
+        assert math.isclose(cpu + ram, float(r["energy_kwh"]))
+        assert math.isfinite(float(r["elapsed_s"]))
     print("PASS: timing and energy calculations in both trials")
 
 
