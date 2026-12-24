@@ -71,3 +71,14 @@ Student 3's [client split](../../../student3/week2/README.md) lets us estimate o
 ## 5. Reproduction and checks
 
 Follow the [team instructions](../README.md). The notebook verifies the published files, reruns training, displays the graphs and rebuilds the shared sheet. It retains the original laptop cost measurements. The [first check](../audit.py) scores checkpoints against independently reconstructed windows, checks forecasts through the MPC adapter and validates trial arithmetic. The [second check](independent.py) refits Ridge with augmented least squares, independently recurses the ARIMA forecasts and recomputes cost metrics from the trial logs. The player control experiment tests its input interface. We did not run a streaming-quality comparison for all 21 methods.
+
+## 6. What the Colab rerun confirmed
+
+All eight code cells of [the verified notebook](https://colab.research.google.com/github/nagnitin/FedStream/blob/8e7478319cbca15b644824d14f17c6d8daa017cd/together/week2/week2.ipynb) ran on a fresh Colab CPU at [commit 8e74783](https://github.com/nagnitin/FedStream/commit/8e7478319cbca15b644824d14f17c6d8daa017cd). The run displayed ten figures and rebuilt 462 rows. Independent calculations reproduced the Ridge and ARIMA test RMSE values of 4.636975 and 4.842341 Mbps and checked 286 efficiency entries.
+
+| Scope | Largest absolute RMSE difference (Mbps) | Largest absolute MAE difference (Mbps) |
+| --- | ---: | ---: |
+| Earlier recurrent search, blends and rules, overall test results | 0.00000042 | 0.00000063 |
+| Five new families, all 30 test rows including individual horizons | 0.002171 | 0.002105 |
+
+The original verifier compared separate training runs as if their validation errors had to match. The TCN validation RMSE differed by 0.003765 Mbps. We retained the strict published-file check, then checked each retrained model against its own saved predictions and logged its difference from the laptop. All selected sizes and epochs matched. The measurements in this report remain the original laptop results. Independent training runs can differ across hardware. A fresh local checkout reproduced the data, checkpoints, graphs and result tables after line-ending normalization.
