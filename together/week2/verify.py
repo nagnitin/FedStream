@@ -128,7 +128,11 @@ if __name__ == "__main__":
     verify_search(*data)
     from .audit import verify_alternatives, verify_cost
     verify_alternatives(*data[:2])
-    verify_cost()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--retrained",action="store_true",
+                        help="Report validation differences against separate laptop timing runs")
+    verify_cost(retrained=parser.parse_args().retrained)
     check_player()
     check_energy()
     from .results import build

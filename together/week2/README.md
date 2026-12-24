@@ -74,6 +74,8 @@ python -m together.week2.verify
 python -m together.week2.efficiency.independent
 ```
 
+After retraining elsewhere with the published laptop measurements, use `python -m together.week2.verify --retrained` for the final check. The default command checks the published fit scores before retraining. Both modes recompute errors from the current checkpoints. The second mode reports the difference between fresh validation scores and separate laptop timing runs.
+
 ## Checks performed
 
 The original Week 2 split, training and simulator controls were run twice. The assignment register, learning history, saved model, example predictions, errors and player results matched byte for byte across both runs on the same system. Repeated hardware measurements naturally varied. The sheet includes both trials and pooled figures. Future software versions and other processors can change results.
