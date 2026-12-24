@@ -2,6 +2,20 @@
 
 [Team report](../../README.md) · [Shared results sheet](../../together/week2/results.csv) · [Reproduction guide](../../together/week2/README.md)
 
+## Week 2 model comparison
+
+We tested **12 settings across LSTM, GRU and a basic RNN**, then combined their predictions in **10 ways**. Within that six-epoch search, the 25% LSTM and 75% GRU blend won on validation data. On the test phones its RMSE was 4.655 Mbps, compared with 4.624 for the standalone search LSTM. The original ten-epoch LSTM remains a separate reference with a different training budget.
+
+**[See every setting, combination, loss curve and real forecast](search/README.md)**
+
+![Training and validation loss on real 4G recordings](search/loss.svg)
+
+![Learning rate and hidden size comparisons](search/tuning.svg)
+
+![Validation and test results for all combinations](search/comparison.svg)
+
+## Original LSTM reference
+
 **Week 2 finding.** We trained a long short-term memory network (LSTM) on real Irish 4G recordings. On 20 recordings the network had never seen during fitting or model selection, its root mean squared error (RMSE) was **4.653 Mbps**. It made fewer large errors in aggregate than either simple comparison rule. Repeating the last reading had a slightly lower mean absolute error (MAE).
 
 ## How we tested it

@@ -12,7 +12,19 @@ FedStream asks whether a phone can anticipate a slowdown early enough to prevent
 
 [Student 3](student3/week2/README.md) gave each of 135 simulated phones a different Irish 4G recording. All parts of the same recording stayed together. We used 95 phones for training, 20 to choose the model and 20 for the final test. This prevents a model from seeing most of a test example in a neighbouring training window. The combined count of 182,833 windows matches Week 1.
 
-### How well the predictor worked
+### Model comparison
+
+We tested **12 settings across LSTM, GRU and a basic RNN**, then combined their predictions in **10 ways**. Within that six-epoch search, the 25% LSTM and 75% GRU blend won on validation data. On the test phones its RMSE was 4.655 Mbps, compared with 4.624 for the standalone search LSTM. The original ten-epoch LSTM remains a separate reference with a different training budget.
+
+**[See every setting, combination, loss curve and real forecast](student1/week2/search/README.md)**
+
+![Training and validation loss on real 4G recordings](student1/week2/search/loss.svg)
+
+![Learning rate and hidden size comparisons](student1/week2/search/tuning.svg)
+
+![Validation and test results for all combinations](student1/week2/search/comparison.svg)
+
+### Original LSTM reference
 
 [Student 1](student1/week2/README.md) trained a long short-term memory network (LSTM) for ten epochs. We kept the version from epoch six because it had the lowest error on the validation recordings. On the 28,387 test windows, the following results cover all five forecast seconds. Lower numbers indicate smaller errors.
 

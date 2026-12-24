@@ -18,6 +18,14 @@ def build():
             add(1, label, key.upper(), r[key+"_mbps"], "Mbps", "errors.csv")
     for r in records("student1", "learning.csv"):
         add(1, "Epoch "+r["epoch"], "Validation RMSE", r["validation_rmse_mbps"], "Mbps", "learning.csv")
+    for r in records("student1", "search/trials.csv"):
+        add(1, r["run"], "Validation RMSE", r["validation_rmse"], "Mbps", "search/trials.csv")
+    for r in records("student1", "search/mixes.csv"):
+        add(1, "Search "+r["model"], "Validation RMSE", r["validation_rmse"], "Mbps", "search/mixes.csv")
+    for r in records("student1", "search/test.csv"):
+        if r["ahead_s"] == "all":
+            for key in ("rmse", "mae"):
+                add(1, "Search "+r["model"], "Test "+key.upper(), r[key+"_mbps"], "Mbps", "search/test.csv")
     for r in records("student2", "control.csv"):
         for key, unit in [("forecast_mbps","Mbps"),("decisions","chunks"),
                           ("next_kbps","kbps"),("mean_selected_kbps","kbps")]:

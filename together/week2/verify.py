@@ -122,7 +122,10 @@ def check_energy():
 
 
 if __name__ == "__main__":
-    check_model(*check_data())
+    from student1.week2.check_search import verify_search
+    data = check_data()
+    check_model(*data)
+    verify_search(*data)
     check_player()
     check_energy()
     from .results import build

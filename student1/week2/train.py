@@ -56,7 +56,7 @@ def main():
     best = float("inf")
     with (HERE / "learning.csv").open("w", newline="") as f:
         log = csv.writer(f, lineterminator="\n")
-        log.writerow(["epoch","validation_rmse_mbps"])
+        log.writerow(["epoch","validation_rmse_mbps","train_mse","validation_mse"])
         for epoch in range(1, 11):
             model.train()
             for idx in torch.randperm(len(x)).split(256):
@@ -65,7 +65,8 @@ def main():
                 loss.backward()
                 opt.step()
             score = (predict(model.eval(), vx) - vy).square().mean().sqrt().item()
-            log.writerow([epoch, score])
+            train_mse = (predict(model, x) - y).double().square().mean().item()
+            log.writerow([epoch, score, train_mse, score**2])
             print(epoch, score, flush=True)
             if score < best:
                 best = score

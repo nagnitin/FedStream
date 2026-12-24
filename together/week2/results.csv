@@ -45,6 +45,61 @@ Student,Experiment,Metric,Value,Unit,Source file
 1,Epoch 8,Validation RMSE,7.167413234710693,Mbps,learning.csv
 1,Epoch 9,Validation RMSE,7.072847366333008,Mbps,learning.csv
 1,Epoch 10,Validation RMSE,7.149851322174072,Mbps,learning.csv
+1,LSTM-12-0.001,Validation RMSE,8.536493214504333,Mbps,search/trials.csv
+1,LSTM-12-0.005,Validation RMSE,7.352192031707868,Mbps,search/trials.csv
+1,LSTM-24-0.001,Validation RMSE,7.955607305826132,Mbps,search/trials.csv
+1,LSTM-24-0.005,Validation RMSE,7.269438671713703,Mbps,search/trials.csv
+1,GRU-12-0.001,Validation RMSE,8.74169298850658,Mbps,search/trials.csv
+1,GRU-12-0.005,Validation RMSE,7.407514224829345,Mbps,search/trials.csv
+1,GRU-24-0.001,Validation RMSE,7.937177985455974,Mbps,search/trials.csv
+1,GRU-24-0.005,Validation RMSE,7.244787906407165,Mbps,search/trials.csv
+1,RNN-12-0.001,Validation RMSE,8.850656239320365,Mbps,search/trials.csv
+1,RNN-12-0.005,Validation RMSE,7.5567519205547775,Mbps,search/trials.csv
+1,RNN-24-0.001,Validation RMSE,7.967453006862852,Mbps,search/trials.csv
+1,RNN-24-0.005,Validation RMSE,7.397850438932866,Mbps,search/trials.csv
+1,Search LSTM,Validation RMSE,7.269438671713703,Mbps,search/mixes.csv
+1,Search GRU,Validation RMSE,7.244787906407165,Mbps,search/mixes.csv
+1,Search RNN,Validation RMSE,7.397850438932866,Mbps,search/mixes.csv
+1,Search LSTM + GRU (25/75),Validation RMSE,7.237305293515538,Mbps,search/mixes.csv
+1,Search LSTM + GRU (50/50),Validation RMSE,7.238929329810143,Mbps,search/mixes.csv
+1,Search LSTM + GRU (75/25),Validation RMSE,7.249653880125356,Mbps,search/mixes.csv
+1,Search LSTM + RNN (25/75),Validation RMSE,7.352840705996114,Mbps,search/mixes.csv
+1,Search LSTM + RNN (50/50),Validation RMSE,7.3163549269233155,Mbps,search/mixes.csv
+1,Search LSTM + RNN (75/25),Validation RMSE,7.28852111993227,Mbps,search/mixes.csv
+1,Search GRU + RNN (25/75),Validation RMSE,7.349324758241336,Mbps,search/mixes.csv
+1,Search GRU + RNN (50/50),Validation RMSE,7.3075642643191765,Mbps,search/mixes.csv
+1,Search GRU + RNN (75/25),Validation RMSE,7.272685513998578,Mbps,search/mixes.csv
+1,Search All three,Validation RMSE,7.282144655624627,Mbps,search/mixes.csv
+1,Search LSTM,Test RMSE,4.623582687211281,Mbps,search/test.csv
+1,Search LSTM,Test MAE,2.6144505562733826,Mbps,search/test.csv
+1,Search GRU,Test RMSE,4.675090478049803,Mbps,search/test.csv
+1,Search GRU,Test MAE,2.6320429311456444,Mbps,search/test.csv
+1,Search RNN,Test RMSE,4.689547840744483,Mbps,search/test.csv
+1,Search RNN,Test MAE,2.664819558107509,Mbps,search/test.csv
+1,Search LSTM + GRU (25/75),Test RMSE,4.654621527646761,Mbps,search/test.csv
+1,Search LSTM + GRU (25/75),Test MAE,2.6230084381842786,Mbps,search/test.csv
+1,Search LSTM + GRU (50/50),Test RMSE,4.639183051003829,Mbps,search/test.csv
+1,Search LSTM + GRU (50/50),Test MAE,2.61702006803472,Mbps,search/test.csv
+1,Search LSTM + GRU (75/25),Test RMSE,4.628825389889658,Mbps,search/test.csv
+1,Search LSTM + GRU (75/25),Test MAE,2.614123283004141,Mbps,search/test.csv
+1,Search LSTM + RNN (25/75),Test RMSE,4.661195653568727,Mbps,search/test.csv
+1,Search LSTM + RNN (25/75),Test MAE,2.6415917281387316,Mbps,search/test.csv
+1,Search LSTM + RNN (50/50),Test RMSE,4.640687798563391,Mbps,search/test.csv
+1,Search LSTM + RNN (50/50),Test MAE,2.6255709914832823,Mbps,search/test.csv
+1,Search LSTM + RNN (75/25),Test RMSE,4.628128550743933,Mbps,search/test.csv
+1,Search LSTM + RNN (75/25),Test MAE,2.6165524938465,Mbps,search/test.csv
+1,Search GRU + RNN (25/75),Test RMSE,4.676514627754669,Mbps,search/test.csv
+1,Search GRU + RNN (25/75),Test MAE,2.6472906533524165,Mbps,search/test.csv
+1,Search GRU + RNN (50/50),Test RMSE,4.669746720084096,Mbps,search/test.csv
+1,Search GRU + RNN (50/50),Test MAE,2.6359874785749375,Mbps,search/test.csv
+1,Search GRU + RNN (75/25),Test RMSE,4.669271364237039,Mbps,search/test.csv
+1,Search GRU + RNN (75/25),Test MAE,2.6308507738892146,Mbps,search/test.csv
+1,Search All three,Test RMSE,4.645574991853708,Mbps,search/test.csv
+1,Search All three,Test MAE,2.6225255595852013,Mbps,search/test.csv
+1,Search Last value,Test RMSE,5.049038840012019,Mbps,search/test.csv
+1,Search Last value,Test MAE,2.7483563307158785,Mbps,search/test.csv
+1,Search Mean of 10,Test RMSE,5.266995084970272,Mbps,search/test.csv
+1,Search Mean of 10,Test MAE,3.0185028482505314,Mbps,search/test.csv
 2,default,decisions,47,chunks,control.csv
 2,default,next_kbps,4300,kbps,control.csv
 2,default,mean_selected_kbps,4300.0,kbps,control.csv

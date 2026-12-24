@@ -4,9 +4,21 @@
 
 **The team trained and tested a five-second bandwidth predictor using real Irish 4G recordings.** We used the ten-second input and five-second output agreed in Week 1. The player can now accept an external forecast. We also completed the one-recording-per-phone assignment and measured the predictor’s cost on a laptop.
 
+## Week 2 model comparison
+
+We tested **12 settings across LSTM, GRU and a basic RNN**, then combined their predictions in **10 ways**. Within that six-epoch search, the 25% LSTM and 75% GRU blend won on validation data. On the test phones its RMSE was 4.655 Mbps, compared with 4.624 for the standalone search LSTM. The original ten-epoch LSTM remains a separate reference with a different training budget.
+
+**[See every setting, combination, loss curve and real forecast](../../student1/week2/search/README.md)**
+
+![Training and validation loss on real 4G recordings](../../student1/week2/search/loss.svg)
+
+![Learning rate and hidden size comparisons](../../student1/week2/search/tuning.svg)
+
+![Validation and test results for all combinations](../../student1/week2/search/comparison.svg)
+
 ## Reading the shared sheet
 
-The [results CSV](results.csv) is a single shared table in this repository. GitHub displays it directly. Download the raw file to filter it in Excel or Google Sheets. Each row includes the student number, experiment, metric, value, unit and source file. The source files live in the corresponding student’s Week 2 folder.
+Rows that start with **Search** show the new experiment. The individual configuration IDs include the network, hidden size and learning rate. Plain LSTM rows refer to the original run. The [results CSV](results.csv) is a single shared table in this repository. GitHub displays it directly. Download the raw file to filter it in Excel or Google Sheets. Each row includes the student number, experiment, metric, value, unit and source file. The source files live in the corresponding student’s Week 2 folder.
 
 | Contribution | Principal finding | Where to verify |
 | --- | --- | --- |
@@ -33,6 +45,8 @@ To repeat the experiments, use the order below. These commands replace generated
 ```bash
 python -m student3.week2.phones
 python -m student1.week2.train
+python -m student1.week2.search_models
+python -m student1.week2.plots
 python -m student2.week2.mpc
 python -m student4.week2.benchmark
 python -m together.week2.results
