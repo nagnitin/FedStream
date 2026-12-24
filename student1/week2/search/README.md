@@ -90,3 +90,14 @@ All errors above are in Mbps. RMSE gives larger misses extra weight. MAE is the 
 The bottom graph compares each prediction with the observed speed five seconds later, using the first 120 consecutive windows from phone 002. Near the right edge the link speed jumps while the prediction stays low. This example shows why a lower average error alone cannot establish fewer playback stalls.
 
 [Plotted observations and forecasts](trace.csv) · [Graph generation](../plots.py) · [Reproduction steps](../../../together/week2/README.md)
+
+## What Colab reproduced
+
+All six code cells ran on a hosted Google Colab CPU using [commit 00f13f6](https://github.com/nagnitin/FedStream/commit/00f13f6e5e9e0a4cee11306c70c8f00aff8f3e06). The notebook first checked the published files, retrained the reference and all 12 configurations, selected the same 25% LSTM and 75% GRU blend, displayed five figures and rebuilt the [176-row results sheet](../../../together/week2/results.csv).
+
+| Check across 15 forecasts including the two simple rules | Largest absolute difference between Colab and published results |
+| --- | ---: |
+| Overall RMSE | 0.0000004163 Mbps |
+| Overall MAE | 0.0000006243 Mbps |
+
+The [verifier](../check_search.py) checked all 72 search epochs for completeness, reloaded the three selected checkpoints and recomputed all 90 test rows and 120 plotted predictions. Both verification passes succeeded. The figures above use the published CPU run. Colab regenerated them from fresh training in a temporary checkout. Laptop energy readings stayed fixed throughout.
