@@ -1,5 +1,11 @@
 # Student 4 | What does one prediction or training step cost?
 
+## Extended comparison
+
+The [new benchmark](compare.py) measures all 21 forecast methods and 9 update workloads twice. The [60 raw trials](costs.csv) include timing, RSS and CodeCarbon estimates. The [full fit measurements](../../together/week2/efficiency/fit_times.csv) are separate from per-batch updates. The older 15-second reference experiment below used a different timing protocol.
+
+[View all efficiency graphs and assumptions](../../together/week2/efficiency/README.md)
+
 [Team report](../../README.md) · [Shared results sheet](../../together/week2/results.csv) · [Reproduction guide](../../together/week2/README.md)
 
 **Week 2 finding.** On the test laptop, one prediction took about **0.284 ms** and one training step took **5.050 ms**. CodeCarbon estimated CPU and memory energy of **3.94 millijoules** per prediction and **69.87 millijoules** per training step. These are estimates from repeated work on this laptop. They do not measure phone battery drain.

@@ -1,5 +1,7 @@
 # Week 2 | Which model predicts mobile bandwidth best?
 
+[See the expanded comparison of 21 forecasts and their efficiency](../../../together/week2/efficiency/README.md). The results below describe the earlier recurrent search.
+
 **Within the new six-epoch search, a forecast made from 25% LSTM and 75% GRU had the lowest validation RMSE (7.237 Mbps).** On the held-out phones, that blend scored 4.655 Mbps. The standalone search LSTM scored 4.624 Mbps there. We kept the validation choice fixed. The extra model offered no clear test advantage in this run.
 
 The earlier ten-epoch LSTM had an even lower validation RMSE of 7.031 Mbps and a test RMSE of 4.653 Mbps. It used smaller batches and more updates. We kept that run as a separate reference because the training budgets differ. Its laptop energy estimates apply only to that original model.

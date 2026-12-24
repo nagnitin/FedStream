@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="550" viewBox="0 0 1140 550">
+<title>Training and validation loss on the added neural models</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="22" y="34" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#17324d" text-anchor="start">Training and validation loss on the added neural models</text>
+<text x="22" y="61" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#456180" text-anchor="start">Blue = training MSE     Orange = validation MSE     All panels use the same scale in Mbps².</text>
+<text x="60" y="99" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#17324d" text-anchor="start">MLP   /   width 16</text>
+<text x="52" y="270.0" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="end">0</text>
+<path d="M60 266.0h288" stroke="#c8d6df"/>
+<text x="52" y="197.5" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="end">45</text>
+<path d="M60 193.5h288" stroke="#c8d6df"/>
+<text x="52" y="125.0" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="end">90</text>
+<path d="M60 121.0h288" stroke="#c8d6df"/>
+<circle cx="60.0" cy="185.7" r="3.5" fill="#254da1"/>
+<text x="60.0" y="283" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">1</text>
+<circle cx="117.6" cy="196.3" r="3.5" fill="#254da1"/>
+<text x="117.6" y="283" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">2</text>
+<circle cx="175.2" cy="200.0" r="3.5" fill="#254da1"/>
+<text x="175.2" y="283" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">3</text>
+<circle cx="232.8" cy="200.7" r="3.5" fill="#254da1"/>
+<text x="232.8" y="283" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">4</text>
+<circle cx="290.4" cy="199.8" r="3.5" fill="#254da1"/>
+<text x="290.4" y="283" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">5</text>
+<circle cx="348.0" cy="200.9" r="3.5" fill="#254da1"/>
+<text x="348.0" y="283" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">6</text>
+<polyline points="60.0,185.7 117.6,196.3 175.2,200.0 232.8,200.7 290.4,199.8 348.0,200.9" stroke="#254da1" stroke-width="2.5" fill="none"/>
+<circle cx="60.0" cy="130.6" r="3.5" fill="#c44916"/>
+<circle cx="117.6" cy="143.3" r="3.5" fill="#c44916"/>
+<circle cx="175.2" cy="157.2" r="3.5" fill="#c44916"/>
+<circle cx="232.8" cy="158.2" r="3.5" fill="#c44916"/>
+<circle cx="290.4" cy="159.4" r="3.5" fill="#c44916"/>
+<circle cx="348.0" cy="155.1" r="3.5" fill="#c44916"/>
+<polyline points="60.0,130.6 117.6,143.3 175.2,157.2 232.8,158.2 290.4,159.4 348.0,155.1" stroke="#c44916" stroke-width="2.5" fill="none"/>
+<text x="204" y="301" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">Epoch</text>
+<text x="60" y="334" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#17324d" text-anchor="start">MLP   /   width 32</text>
+<text x="52" y="505.0" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="end">0</text>
+<path d="M60 501.0h288" stroke="#c8d6df"/>
+<text x="52" y="432.5" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="end">45</text>
+<path d="M60 428.5h288" stroke="#c8d6df"/>
+<text x="52" y="360.0" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="end">90</text>
+<path d="M60 356.0h288" stroke="#c8d6df"/>
+<circle cx="60.0" cy="431.5" r="3.5" fill="#254da1"/>
+<text x="60.0" y="518" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">1</text>
+<circle cx="117.6" cy="436.1" r="3.5" fill="#254da1"/>
+<text x="117.6" y="518" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">2</text>
+<circle cx="175.2" cy="437.6" r="3.5" fill="#254da1"/>
+<text x="175.2" y="518" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">3</text>
+<circle cx="232.8" cy="437.6" r="3.5" fill="#254da1"/>
+<text x="232.8" y="518" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">4</text>
+<circle cx="290.4" cy="440.0" r="3.5" fill="#254da1"/>
+<text x="290.4" y="518" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">5</text>
+<circle cx="348.0" cy="441.6" r="3.5" fill="#254da1"/>
+<text x="348.0" y="518" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">6</text>
+<polyline points="60.0,431.5 117.6,436.1 175.2,437.6 232.8,437.6 290.4,440.0 348.0,441.6" stroke="#254da1" stroke-width="2.5" fill="none"/>
+<circle cx="60.0" cy="384.6" r="3.5" fill="#c44916"/>
+<circle cx="117.6" cy="389.5" r="3.5" fill="#c44916"/>
+<circle cx="175.2" cy="398.9" r="3.5" fill="#c44916"/>
+<circle cx="232.8" cy="400.9" r="3.5" fill="#c44916"/>
+<circle cx="290.4" cy="400.3" r="3.5" fill="#c44916"/>
+<circle cx="348.0" cy="402.4" r="3.5" fill="#c44916"/>
+<polyline points="60.0,384.6 117.6,389.5 175.2,398.9 232.8,400.9 290.4,400.3 348.0,402.4" stroke="#c44916" stroke-width="2.5" fill="none"/>
+<text x="204" y="536" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">Epoch</text>
+<text x="432" y="99" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#17324d" text-anchor="start">CNN   /   width 8</text>
+<text x="424" y="270.0" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="end">0</text>
+<path d="M432 266.0h288" stroke="#c8d6df"/>
+<text x="424" y="197.5" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="end">45</text>
+<path d="M432 193.5h288" stroke="#c8d6df"/>
+<text x="424" y="125.0" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="end">90</text>
+<path d="M432 121.0h288" stroke="#c8d6df"/>
+<circle cx="432.0" cy="194.7" r="3.5" fill="#254da1"/>
+<text x="432.0" y="283" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">1</text>
+<circle cx="489.6" cy="203.9" r="3.5" fill="#254da1"/>
+<text x="489.6" y="283" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">2</text>
+<circle cx="547.2" cy="206.6" r="3.5" fill="#254da1"/>
+<text x="547.2" y="283" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">3</text>
+<circle cx="604.8" cy="207.4" r="3.5" fill="#254da1"/>
+<text x="604.8" y="283" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">4</text>
+<circle cx="662.4" cy="209.0" r="3.5" fill="#254da1"/>
+<text x="662.4" y="283" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">5</text>
+<circle cx="720.0" cy="209.3" r="3.5" fill="#254da1"/>
+<text x="720.0" y="283" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">6</text>
+<polyline points="432.0,194.7 489.6,203.9 547.2,206.6 604.8,207.4 662.4,209.0 720.0,209.3" stroke="#254da1" stroke-width="2.5" fill="none"/>
+<circle cx="432.0" cy="142.7" r="3.5" fill="#c44916"/>
+<circle cx="489.6" cy="165.2" r="3.5" fill="#c44916"/>
+<circle cx="547.2" cy="169.8" r="3.5" fill="#c44916"/>
+<circle cx="604.8" cy="170.9" r="3.5" fill="#c44916"/>
+<circle cx="662.4" cy="176.7" r="3.5" fill="#c44916"/>
+<circle cx="720.0" cy="176.8" r="3.5" fill="#c44916"/>
+<polyline points="432.0,142.7 489.6,165.2 547.2,169.8 604.8,170.9 662.4,176.7 720.0,176.8" stroke="#c44916" stroke-width="2.5" fill="none"/>
+<text x="576" y="301" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">Epoch</text>
+<text x="432" y="334" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#17324d" text-anchor="start">CNN   /   width 16</text>
+<text x="424" y="505.0" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="end">0</text>
+<path d="M432 501.0h288" stroke="#c8d6df"/>
+<text x="424" y="432.5" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="end">45</text>
+<path d="M432 428.5h288" stroke="#c8d6df"/>
+<text x="424" y="360.0" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="end">90</text>
+<path d="M432 356.0h288" stroke="#c8d6df"/>
+<circle cx="432.0" cy="430.8" r="3.5" fill="#254da1"/>
+<text x="432.0" y="518" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">1</text>
+<circle cx="489.6" cy="436.5" r="3.5" fill="#254da1"/>
+<text x="489.6" y="518" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">2</text>
+<circle cx="547.2" cy="439.9" r="3.5" fill="#254da1"/>
+<text x="547.2" y="518" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">3</text>
+<circle cx="604.8" cy="442.3" r="3.5" fill="#254da1"/>
+<text x="604.8" y="518" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">4</text>
+<circle cx="662.4" cy="444.2" r="3.5" fill="#254da1"/>
+<text x="662.4" y="518" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">5</text>
+<circle cx="720.0" cy="444.3" r="3.5" fill="#254da1"/>
+<text x="720.0" y="518" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">6</text>
+<polyline points="432.0,430.8 489.6,436.5 547.2,439.9 604.8,442.3 662.4,444.2 720.0,444.3" stroke="#254da1" stroke-width="2.5" fill="none"/>
+<circle cx="432.0" cy="380.5" r="3.5" fill="#c44916"/>
+<circle cx="489.6" cy="396.5" r="3.5" fill="#c44916"/>
+<circle cx="547.2" cy="404.2" r="3.5" fill="#c44916"/>
+<circle cx="604.8" cy="405.1" r="3.5" fill="#c44916"/>
+<circle cx="662.4" cy="411.2" r="3.5" fill="#c44916"/>
+<circle cx="720.0" cy="411.3" r="3.5" fill="#c44916"/>
+<polyline points="432.0,380.5 489.6,396.5 547.2,404.2 604.8,405.1 662.4,411.2 720.0,411.3" stroke="#c44916" stroke-width="2.5" fill="none"/>
+<text x="576" y="536" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">Epoch</text>
+<text x="804" y="99" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#17324d" text-anchor="start">TCN   /   width 8</text>
+<text x="796" y="270.0" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="end">0</text>
+<path d="M804 266.0h288" stroke="#c8d6df"/>
+<text x="796" y="197.5" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="end">45</text>
+<path d="M804 193.5h288" stroke="#c8d6df"/>
+<text x="796" y="125.0" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="end">90</text>
+<path d="M804 121.0h288" stroke="#c8d6df"/>
+<circle cx="804.0" cy="177.2" r="3.5" fill="#254da1"/>
+<text x="804.0" y="283" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">1</text>
+<circle cx="861.6" cy="182.6" r="3.5" fill="#254da1"/>
+<text x="861.6" y="283" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">2</text>
+<circle cx="919.2" cy="190.4" r="3.5" fill="#254da1"/>
+<text x="919.2" y="283" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">3</text>
+<circle cx="976.8" cy="193.4" r="3.5" fill="#254da1"/>
+<text x="976.8" y="283" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">4</text>
+<circle cx="1034.4" cy="196.9" r="3.5" fill="#254da1"/>
+<text x="1034.4" y="283" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">5</text>
+<circle cx="1092.0" cy="200.4" r="3.5" fill="#254da1"/>
+<text x="1092.0" y="283" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">6</text>
+<polyline points="804.0,177.2 861.6,182.6 919.2,190.4 976.8,193.4 1034.4,196.9 1092.0,200.4" stroke="#254da1" stroke-width="2.5" fill="none"/>
+<circle cx="804.0" cy="122.0" r="3.5" fill="#c44916"/>
+<circle cx="861.6" cy="124.7" r="3.5" fill="#c44916"/>
+<circle cx="919.2" cy="143.2" r="3.5" fill="#c44916"/>
+<circle cx="976.8" cy="152.1" r="3.5" fill="#c44916"/>
+<circle cx="1034.4" cy="151.7" r="3.5" fill="#c44916"/>
+<circle cx="1092.0" cy="160.3" r="3.5" fill="#c44916"/>
+<polyline points="804.0,122.0 861.6,124.7 919.2,143.2 976.8,152.1 1034.4,151.7 1092.0,160.3" stroke="#c44916" stroke-width="2.5" fill="none"/>
+<text x="948" y="301" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">Epoch</text>
+<text x="804" y="334" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#17324d" text-anchor="start">TCN   /   width 16</text>
+<text x="796" y="505.0" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="end">0</text>
+<path d="M804 501.0h288" stroke="#c8d6df"/>
+<text x="796" y="432.5" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="end">45</text>
+<path d="M804 428.5h288" stroke="#c8d6df"/>
+<text x="796" y="360.0" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="end">90</text>
+<path d="M804 356.0h288" stroke="#c8d6df"/>
+<circle cx="804.0" cy="414.2" r="3.5" fill="#254da1"/>
+<text x="804.0" y="518" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">1</text>
+<circle cx="861.6" cy="428.0" r="3.5" fill="#254da1"/>
+<text x="861.6" y="518" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">2</text>
+<circle cx="919.2" cy="435.9" r="3.5" fill="#254da1"/>
+<text x="919.2" y="518" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">3</text>
+<circle cx="976.8" cy="436.3" r="3.5" fill="#254da1"/>
+<text x="976.8" y="518" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">4</text>
+<circle cx="1034.4" cy="439.5" r="3.5" fill="#254da1"/>
+<text x="1034.4" y="518" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">5</text>
+<circle cx="1092.0" cy="441.1" r="3.5" fill="#254da1"/>
+<text x="1092.0" y="518" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">6</text>
+<polyline points="804.0,414.2 861.6,428.0 919.2,435.9 976.8,436.3 1034.4,439.5 1092.0,441.1" stroke="#254da1" stroke-width="2.5" fill="none"/>
+<circle cx="804.0" cy="365.9" r="3.5" fill="#c44916"/>
+<circle cx="861.6" cy="379.0" r="3.5" fill="#c44916"/>
+<circle cx="919.2" cy="400.4" r="3.5" fill="#c44916"/>
+<circle cx="976.8" cy="405.7" r="3.5" fill="#c44916"/>
+<circle cx="1034.4" cy="405.9" r="3.5" fill="#c44916"/>
+<circle cx="1092.0" cy="409.5" r="3.5" fill="#c44916"/>
+<polyline points="804.0,365.9 861.6,379.0 919.2,400.4 976.8,405.7 1034.4,405.9 1092.0,409.5" stroke="#c44916" stroke-width="2.5" fill="none"/>
+<text x="948" y="536" font-family="Arial,sans-serif" font-size="12" font-weight="400" fill="#17324d" text-anchor="middle">Epoch</text>
+</svg>

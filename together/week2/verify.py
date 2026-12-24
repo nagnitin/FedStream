@@ -126,6 +126,9 @@ if __name__ == "__main__":
     data = check_data()
     check_model(*data)
     verify_search(*data)
+    from .audit import verify_alternatives, verify_cost
+    verify_alternatives(*data[:2])
+    verify_cost()
     check_player()
     check_energy()
     from .results import build

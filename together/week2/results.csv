@@ -175,3 +175,289 @@ Student,Experiment,Metric,Value,Unit,Source file
 4,predict pooled,CPU + RAM per call,0.0039384727647215085,J,measurements.csv
 4,train pooled,Time per call,5.049552246340237,ms,measurements.csv
 4,train pooled,CPU + RAM per call,0.06987282918518266,J,measurements.csv
+Team,Original,test_rmse,4.652544776145723,Mbps,efficiency/comparison.csv
+Team,Original,test_mae,2.7576011453526887,Mbps,efficiency/comparison.csv
+Team,Original,predict_ms,0.12254458259973332,ms,efficiency/comparison.csv
+Team,Original,predict_mJ,1.7102165704794632,mJ,efficiency/comparison.csv
+Team,Original,update_ms,2.8355225678733076,ms,efficiency/comparison.csv
+Team,Original,update_mJ,39.54068966812655,mJ,efficiency/comparison.csv
+Team,Original,fit_s,14.219755000000077,s,efficiency/comparison.csv
+Team,Original,predict_rss_MiB,319.94140625,MiB,efficiency/comparison.csv
+Team,Original,update_rss_MiB,403.12890625,MiB,efficiency/comparison.csv
+Team,Original,parameters,2717,count,efficiency/comparison.csv
+Team,Original,weight_bytes,10868,bytes,efficiency/comparison.csv
+Team,Original,resident_tensor_bytes,10868,bytes,efficiency/comparison.csv
+Team,Original,roundtrip_bytes,21736,bytes,efficiency/comparison.csv
+Team,Original,ten_client_bytes,217360,bytes,efficiency/comparison.csv
+Team,LSTM,test_rmse,4.623582687211281,Mbps,efficiency/comparison.csv
+Team,LSTM,test_mae,2.6144505562733826,Mbps,efficiency/comparison.csv
+Team,LSTM,predict_ms,0.13078950464317432,ms,efficiency/comparison.csv
+Team,LSTM,predict_mJ,1.8217746956993945,mJ,efficiency/comparison.csv
+Team,LSTM,update_ms,2.628658228511621,ms,efficiency/comparison.csv
+Team,LSTM,update_mJ,36.61343852513449,mJ,efficiency/comparison.csv
+Team,LSTM,fit_s,7.436665900000662,s,efficiency/comparison.csv
+Team,LSTM,predict_rss_MiB,323.05859375,MiB,efficiency/comparison.csv
+Team,LSTM,update_rss_MiB,403.27734375,MiB,efficiency/comparison.csv
+Team,LSTM,parameters,2717,count,efficiency/comparison.csv
+Team,LSTM,weight_bytes,10868,bytes,efficiency/comparison.csv
+Team,LSTM,resident_tensor_bytes,10868,bytes,efficiency/comparison.csv
+Team,LSTM,roundtrip_bytes,21736,bytes,efficiency/comparison.csv
+Team,LSTM,ten_client_bytes,217360,bytes,efficiency/comparison.csv
+Team,GRU,test_rmse,4.675090478049803,Mbps,efficiency/comparison.csv
+Team,GRU,test_mae,2.6320429311456444,Mbps,efficiency/comparison.csv
+Team,GRU,predict_ms,0.2395015816131541,ms,efficiency/comparison.csv
+Team,GRU,predict_mJ,3.341831499975625,mJ,efficiency/comparison.csv
+Team,GRU,update_ms,3.732153273809385,ms,efficiency/comparison.csv
+Team,GRU,update_mJ,51.91221498141578,mJ,efficiency/comparison.csv
+Team,GRU,fit_s,8.338855399999375,s,efficiency/comparison.csv
+Team,GRU,predict_rss_MiB,323.5703125,MiB,efficiency/comparison.csv
+Team,GRU,update_rss_MiB,405.3046875,MiB,efficiency/comparison.csv
+Team,GRU,parameters,2069,count,efficiency/comparison.csv
+Team,GRU,weight_bytes,8276,bytes,efficiency/comparison.csv
+Team,GRU,resident_tensor_bytes,8276,bytes,efficiency/comparison.csv
+Team,GRU,roundtrip_bytes,16552,bytes,efficiency/comparison.csv
+Team,GRU,ten_client_bytes,165520,bytes,efficiency/comparison.csv
+Team,RNN,test_rmse,4.689547840744483,Mbps,efficiency/comparison.csv
+Team,RNN,test_mae,2.664819558107509,Mbps,efficiency/comparison.csv
+Team,RNN,predict_ms,0.12973136641142707,ms,efficiency/comparison.csv
+Team,RNN,predict_mJ,1.809257848753316,mJ,efficiency/comparison.csv
+Team,RNN,update_ms,1.5008221522782852,ms,efficiency/comparison.csv
+Team,RNN,update_mJ,20.956108641556767,mJ,efficiency/comparison.csv
+Team,RNN,fit_s,2.7041498999988107,s,efficiency/comparison.csv
+Team,RNN,predict_rss_MiB,323.56640625,MiB,efficiency/comparison.csv
+Team,RNN,update_rss_MiB,405.3203125,MiB,efficiency/comparison.csv
+Team,RNN,parameters,773,count,efficiency/comparison.csv
+Team,RNN,weight_bytes,3092,bytes,efficiency/comparison.csv
+Team,RNN,resident_tensor_bytes,3092,bytes,efficiency/comparison.csv
+Team,RNN,roundtrip_bytes,6184,bytes,efficiency/comparison.csv
+Team,RNN,ten_client_bytes,61840,bytes,efficiency/comparison.csv
+Team,Ridge,test_rmse,4.63697541842368,Mbps,efficiency/comparison.csv
+Team,Ridge,test_mae,2.6603210192596474,Mbps,efficiency/comparison.csv
+Team,Ridge,predict_ms,0.01540390470967912,ms,efficiency/comparison.csv
+Team,Ridge,predict_mJ,0.21530187977996038,mJ,efficiency/comparison.csv
+Team,Ridge,update_ms,0.12187694771973542,ms,efficiency/comparison.csv
+Team,Ridge,update_mJ,1.7007942798029698,mJ,efficiency/comparison.csv
+Team,Ridge,fit_s,0.025940300000002026,s,efficiency/comparison.csv
+Team,Ridge,predict_rss_MiB,323.625,MiB,efficiency/comparison.csv
+Team,Ridge,update_rss_MiB,406.0859375,MiB,efficiency/comparison.csv
+Team,Ridge,parameters,55,count,efficiency/comparison.csv
+Team,Ridge,weight_bytes,220,bytes,efficiency/comparison.csv
+Team,Ridge,resident_tensor_bytes,220,bytes,efficiency/comparison.csv
+Team,Ridge,roundtrip_bytes,440,bytes,efficiency/comparison.csv
+Team,Ridge,ten_client_bytes,4400,bytes,efficiency/comparison.csv
+Team,ARIMA,test_rmse,4.842340948785148,Mbps,efficiency/comparison.csv
+Team,ARIMA,test_mae,2.6487883997117474,Mbps,efficiency/comparison.csv
+Team,ARIMA,predict_ms,0.02189130186449642,ms,efficiency/comparison.csv
+Team,ARIMA,predict_mJ,0.30605139147450794,mJ,efficiency/comparison.csv
+Team,ARIMA,update_ms,0.1407918065097695,ms,efficiency/comparison.csv
+Team,ARIMA,update_mJ,1.9674841575796673,mJ,efficiency/comparison.csv
+Team,ARIMA,fit_s,0.016243299998677685,s,efficiency/comparison.csv
+Team,ARIMA,predict_rss_MiB,324.00390625,MiB,efficiency/comparison.csv
+Team,ARIMA,update_rss_MiB,399.59765625,MiB,efficiency/comparison.csv
+Team,ARIMA,parameters,3,count,efficiency/comparison.csv
+Team,ARIMA,weight_bytes,12,bytes,efficiency/comparison.csv
+Team,ARIMA,resident_tensor_bytes,72,bytes,efficiency/comparison.csv
+Team,ARIMA,roundtrip_bytes,24,bytes,efficiency/comparison.csv
+Team,ARIMA,ten_client_bytes,240,bytes,efficiency/comparison.csv
+Team,MLP,test_rmse,4.763630591450824,Mbps,efficiency/comparison.csv
+Team,MLP,test_mae,2.7311868313777046,Mbps,efficiency/comparison.csv
+Team,MLP,predict_ms,0.030620268757336578,ms,efficiency/comparison.csv
+Team,MLP,predict_mJ,0.4274523310354125,mJ,efficiency/comparison.csv
+Team,MLP,update_ms,0.4085461258980468,ms,efficiency/comparison.csv
+Team,MLP,update_mJ,5.688901471593819,mJ,efficiency/comparison.csv
+Team,MLP,fit_s,0.583438900001056,s,efficiency/comparison.csv
+Team,MLP,predict_rss_MiB,323.98828125,MiB,efficiency/comparison.csv
+Team,MLP,update_rss_MiB,391.74609375,MiB,efficiency/comparison.csv
+Team,MLP,parameters,517,count,efficiency/comparison.csv
+Team,MLP,weight_bytes,2068,bytes,efficiency/comparison.csv
+Team,MLP,resident_tensor_bytes,2068,bytes,efficiency/comparison.csv
+Team,MLP,roundtrip_bytes,4136,bytes,efficiency/comparison.csv
+Team,MLP,ten_client_bytes,41360,bytes,efficiency/comparison.csv
+Team,CNN,test_rmse,4.653272414787985,Mbps,efficiency/comparison.csv
+Team,CNN,test_mae,2.7028099613294767,Mbps,efficiency/comparison.csv
+Team,CNN,predict_ms,0.04444307134735122,ms,efficiency/comparison.csv
+Team,CNN,predict_mJ,0.6210211853950869,mJ,efficiency/comparison.csv
+Team,CNN,update_ms,0.7270831686047438,ms,efficiency/comparison.csv
+Team,CNN,update_mJ,10.146156032611744,mJ,efficiency/comparison.csv
+Team,CNN,fit_s,1.0347665999997844,s,efficiency/comparison.csv
+Team,CNN,predict_rss_MiB,324.359375,MiB,efficiency/comparison.csv
+Team,CNN,update_rss_MiB,384.61328125,MiB,efficiency/comparison.csv
+Team,CNN,parameters,357,count,efficiency/comparison.csv
+Team,CNN,weight_bytes,1428,bytes,efficiency/comparison.csv
+Team,CNN,resident_tensor_bytes,1428,bytes,efficiency/comparison.csv
+Team,CNN,roundtrip_bytes,2856,bytes,efficiency/comparison.csv
+Team,CNN,ten_client_bytes,28560,bytes,efficiency/comparison.csv
+Team,TCN,test_rmse,4.7824669631158185,Mbps,efficiency/comparison.csv
+Team,TCN,test_mae,2.779059049643522,Mbps,efficiency/comparison.csv
+Team,TCN,predict_ms,0.1554992668030786,ms,efficiency/comparison.csv
+Team,TCN,predict_mJ,2.1666392432307013,mJ,efficiency/comparison.csv
+Team,TCN,update_ms,3.168055176767363,ms,efficiency/comparison.csv
+Team,TCN,update_mJ,44.149604672808586,mJ,efficiency/comparison.csv
+Team,TCN,fit_s,7.783447399999204,s,efficiency/comparison.csv
+Team,TCN,predict_rss_MiB,324.80078125,MiB,efficiency/comparison.csv
+Team,TCN,update_rss_MiB,382.41796875,MiB,efficiency/comparison.csv
+Team,TCN,parameters,1717,count,efficiency/comparison.csv
+Team,TCN,weight_bytes,6868,bytes,efficiency/comparison.csv
+Team,TCN,resident_tensor_bytes,6868,bytes,efficiency/comparison.csv
+Team,TCN,roundtrip_bytes,13736,bytes,efficiency/comparison.csv
+Team,TCN,ten_client_bytes,137360,bytes,efficiency/comparison.csv
+Team,LSTM + GRU (25/75),test_rmse,4.654621527646761,Mbps,efficiency/comparison.csv
+Team,LSTM + GRU (25/75),test_mae,2.6230084381842786,Mbps,efficiency/comparison.csv
+Team,LSTM + GRU (25/75),predict_ms,0.3948050526067657,ms,efficiency/comparison.csv
+Team,LSTM + GRU (25/75),predict_mJ,5.48609315394343,mJ,efficiency/comparison.csv
+Team,LSTM + GRU (25/75),update_ms,6.360811502321006,ms,efficiency/comparison.csv
+Team,LSTM + GRU (25/75),update_mJ,88.52565350655027,mJ,efficiency/comparison.csv
+Team,LSTM + GRU (25/75),fit_s,15.775521300000037,s,efficiency/comparison.csv
+Team,LSTM + GRU (25/75),predict_rss_MiB,325.171875,MiB,efficiency/comparison.csv
+Team,LSTM + GRU (25/75),update_rss_MiB,405.3046875,MiB,efficiency/comparison.csv
+Team,LSTM + GRU (25/75),parameters,4786,count,efficiency/comparison.csv
+Team,LSTM + GRU (25/75),weight_bytes,19144,bytes,efficiency/comparison.csv
+Team,LSTM + GRU (25/75),resident_tensor_bytes,19144,bytes,efficiency/comparison.csv
+Team,LSTM + GRU (25/75),roundtrip_bytes,38288,bytes,efficiency/comparison.csv
+Team,LSTM + GRU (25/75),ten_client_bytes,382880,bytes,efficiency/comparison.csv
+Team,LSTM + GRU (50/50),test_rmse,4.639183051003829,Mbps,efficiency/comparison.csv
+Team,LSTM + GRU (50/50),test_mae,2.61702006803472,Mbps,efficiency/comparison.csv
+Team,LSTM + GRU (50/50),predict_ms,0.4465522727271934,ms,efficiency/comparison.csv
+Team,LSTM + GRU (50/50),predict_mJ,6.18907736765976,mJ,efficiency/comparison.csv
+Team,LSTM + GRU (50/50),update_ms,6.360811502321006,ms,efficiency/comparison.csv
+Team,LSTM + GRU (50/50),update_mJ,88.52565350655027,mJ,efficiency/comparison.csv
+Team,LSTM + GRU (50/50),fit_s,15.775521300000037,s,efficiency/comparison.csv
+Team,LSTM + GRU (50/50),predict_rss_MiB,325.1875,MiB,efficiency/comparison.csv
+Team,LSTM + GRU (50/50),update_rss_MiB,405.3046875,MiB,efficiency/comparison.csv
+Team,LSTM + GRU (50/50),parameters,4786,count,efficiency/comparison.csv
+Team,LSTM + GRU (50/50),weight_bytes,19144,bytes,efficiency/comparison.csv
+Team,LSTM + GRU (50/50),resident_tensor_bytes,19144,bytes,efficiency/comparison.csv
+Team,LSTM + GRU (50/50),roundtrip_bytes,38288,bytes,efficiency/comparison.csv
+Team,LSTM + GRU (50/50),ten_client_bytes,382880,bytes,efficiency/comparison.csv
+Team,LSTM + GRU (75/25),test_rmse,4.628825389889658,Mbps,efficiency/comparison.csv
+Team,LSTM + GRU (75/25),test_mae,2.614123283004141,Mbps,efficiency/comparison.csv
+Team,LSTM + GRU (75/25),predict_ms,0.44861750266335,ms,efficiency/comparison.csv
+Team,LSTM + GRU (75/25),predict_mJ,6.244215513074265,mJ,efficiency/comparison.csv
+Team,LSTM + GRU (75/25),update_ms,6.360811502321006,ms,efficiency/comparison.csv
+Team,LSTM + GRU (75/25),update_mJ,88.52565350655027,mJ,efficiency/comparison.csv
+Team,LSTM + GRU (75/25),fit_s,15.775521300000037,s,efficiency/comparison.csv
+Team,LSTM + GRU (75/25),predict_rss_MiB,325.19140625,MiB,efficiency/comparison.csv
+Team,LSTM + GRU (75/25),update_rss_MiB,405.3046875,MiB,efficiency/comparison.csv
+Team,LSTM + GRU (75/25),parameters,4786,count,efficiency/comparison.csv
+Team,LSTM + GRU (75/25),weight_bytes,19144,bytes,efficiency/comparison.csv
+Team,LSTM + GRU (75/25),resident_tensor_bytes,19144,bytes,efficiency/comparison.csv
+Team,LSTM + GRU (75/25),roundtrip_bytes,38288,bytes,efficiency/comparison.csv
+Team,LSTM + GRU (75/25),ten_client_bytes,382880,bytes,efficiency/comparison.csv
+Team,LSTM + RNN (25/75),test_rmse,4.661195653568727,Mbps,efficiency/comparison.csv
+Team,LSTM + RNN (25/75),test_mae,2.6415917281387316,Mbps,efficiency/comparison.csv
+Team,LSTM + RNN (25/75),predict_ms,0.30601644592287425,ms,efficiency/comparison.csv
+Team,LSTM + RNN (25/75),predict_mJ,4.267359033495063,mJ,efficiency/comparison.csv
+Team,LSTM + RNN (25/75),update_ms,4.129480380789906,ms,efficiency/comparison.csv
+Team,LSTM + RNN (25/75),update_mJ,57.56954716669126,mJ,efficiency/comparison.csv
+Team,LSTM + RNN (25/75),fit_s,10.140815799999473,s,efficiency/comparison.csv
+Team,LSTM + RNN (25/75),predict_rss_MiB,325.22265625,MiB,efficiency/comparison.csv
+Team,LSTM + RNN (25/75),update_rss_MiB,405.3203125,MiB,efficiency/comparison.csv
+Team,LSTM + RNN (25/75),parameters,3490,count,efficiency/comparison.csv
+Team,LSTM + RNN (25/75),weight_bytes,13960,bytes,efficiency/comparison.csv
+Team,LSTM + RNN (25/75),resident_tensor_bytes,13960,bytes,efficiency/comparison.csv
+Team,LSTM + RNN (25/75),roundtrip_bytes,27920,bytes,efficiency/comparison.csv
+Team,LSTM + RNN (25/75),ten_client_bytes,279200,bytes,efficiency/comparison.csv
+Team,LSTM + RNN (50/50),test_rmse,4.640687798563391,Mbps,efficiency/comparison.csv
+Team,LSTM + RNN (50/50),test_mae,2.6255709914832823,Mbps,efficiency/comparison.csv
+Team,LSTM + RNN (50/50),predict_ms,0.31602140436749565,ms,efficiency/comparison.csv
+Team,LSTM + RNN (50/50),predict_mJ,4.388108136507582,mJ,efficiency/comparison.csv
+Team,LSTM + RNN (50/50),update_ms,4.129480380789906,ms,efficiency/comparison.csv
+Team,LSTM + RNN (50/50),update_mJ,57.56954716669126,mJ,efficiency/comparison.csv
+Team,LSTM + RNN (50/50),fit_s,10.140815799999473,s,efficiency/comparison.csv
+Team,LSTM + RNN (50/50),predict_rss_MiB,325.2265625,MiB,efficiency/comparison.csv
+Team,LSTM + RNN (50/50),update_rss_MiB,405.3203125,MiB,efficiency/comparison.csv
+Team,LSTM + RNN (50/50),parameters,3490,count,efficiency/comparison.csv
+Team,LSTM + RNN (50/50),weight_bytes,13960,bytes,efficiency/comparison.csv
+Team,LSTM + RNN (50/50),resident_tensor_bytes,13960,bytes,efficiency/comparison.csv
+Team,LSTM + RNN (50/50),roundtrip_bytes,27920,bytes,efficiency/comparison.csv
+Team,LSTM + RNN (50/50),ten_client_bytes,279200,bytes,efficiency/comparison.csv
+Team,LSTM + RNN (75/25),test_rmse,4.628128550743933,Mbps,efficiency/comparison.csv
+Team,LSTM + RNN (75/25),test_mae,2.6165524938465,Mbps,efficiency/comparison.csv
+Team,LSTM + RNN (75/25),predict_ms,0.3140700803213001,ms,efficiency/comparison.csv
+Team,LSTM + RNN (75/25),predict_mJ,4.382271297203059,mJ,efficiency/comparison.csv
+Team,LSTM + RNN (75/25),update_ms,4.129480380789906,ms,efficiency/comparison.csv
+Team,LSTM + RNN (75/25),update_mJ,57.56954716669126,mJ,efficiency/comparison.csv
+Team,LSTM + RNN (75/25),fit_s,10.140815799999473,s,efficiency/comparison.csv
+Team,LSTM + RNN (75/25),predict_rss_MiB,326.70703125,MiB,efficiency/comparison.csv
+Team,LSTM + RNN (75/25),update_rss_MiB,405.3203125,MiB,efficiency/comparison.csv
+Team,LSTM + RNN (75/25),parameters,3490,count,efficiency/comparison.csv
+Team,LSTM + RNN (75/25),weight_bytes,13960,bytes,efficiency/comparison.csv
+Team,LSTM + RNN (75/25),resident_tensor_bytes,13960,bytes,efficiency/comparison.csv
+Team,LSTM + RNN (75/25),roundtrip_bytes,27920,bytes,efficiency/comparison.csv
+Team,LSTM + RNN (75/25),ten_client_bytes,279200,bytes,efficiency/comparison.csv
+Team,GRU + RNN (25/75),test_rmse,4.676514627754669,Mbps,efficiency/comparison.csv
+Team,GRU + RNN (25/75),test_mae,2.6472906533524165,Mbps,efficiency/comparison.csv
+Team,GRU + RNN (25/75),predict_ms,0.3908997046019452,ms,efficiency/comparison.csv
+Team,GRU + RNN (25/75),predict_mJ,5.423026133760677,mJ,efficiency/comparison.csv
+Team,GRU + RNN (25/75),update_ms,5.232975426087671,ms,efficiency/comparison.csv
+Team,GRU + RNN (25/75),update_mJ,72.86832362297255,mJ,efficiency/comparison.csv
+Team,GRU + RNN (25/75),fit_s,11.043005299998185,s,efficiency/comparison.csv
+Team,GRU + RNN (25/75),predict_rss_MiB,326.578125,MiB,efficiency/comparison.csv
+Team,GRU + RNN (25/75),update_rss_MiB,405.3203125,MiB,efficiency/comparison.csv
+Team,GRU + RNN (25/75),parameters,2842,count,efficiency/comparison.csv
+Team,GRU + RNN (25/75),weight_bytes,11368,bytes,efficiency/comparison.csv
+Team,GRU + RNN (25/75),resident_tensor_bytes,11368,bytes,efficiency/comparison.csv
+Team,GRU + RNN (25/75),roundtrip_bytes,22736,bytes,efficiency/comparison.csv
+Team,GRU + RNN (25/75),ten_client_bytes,227360,bytes,efficiency/comparison.csv
+Team,GRU + RNN (50/50),test_rmse,4.669746720084096,Mbps,efficiency/comparison.csv
+Team,GRU + RNN (50/50),test_mae,2.6359874785749375,Mbps,efficiency/comparison.csv
+Team,GRU + RNN (50/50),predict_ms,0.38395077742028066,ms,efficiency/comparison.csv
+Team,GRU + RNN (50/50),predict_mJ,5.3492073051744224,mJ,efficiency/comparison.csv
+Team,GRU + RNN (50/50),update_ms,5.232975426087671,ms,efficiency/comparison.csv
+Team,GRU + RNN (50/50),update_mJ,72.86832362297255,mJ,efficiency/comparison.csv
+Team,GRU + RNN (50/50),fit_s,11.043005299998185,s,efficiency/comparison.csv
+Team,GRU + RNN (50/50),predict_rss_MiB,326.56640625,MiB,efficiency/comparison.csv
+Team,GRU + RNN (50/50),update_rss_MiB,405.3203125,MiB,efficiency/comparison.csv
+Team,GRU + RNN (50/50),parameters,2842,count,efficiency/comparison.csv
+Team,GRU + RNN (50/50),weight_bytes,11368,bytes,efficiency/comparison.csv
+Team,GRU + RNN (50/50),resident_tensor_bytes,11368,bytes,efficiency/comparison.csv
+Team,GRU + RNN (50/50),roundtrip_bytes,22736,bytes,efficiency/comparison.csv
+Team,GRU + RNN (50/50),ten_client_bytes,227360,bytes,efficiency/comparison.csv
+Team,GRU + RNN (75/25),test_rmse,4.669271364237039,Mbps,efficiency/comparison.csv
+Team,GRU + RNN (75/25),test_mae,2.6308507738892146,Mbps,efficiency/comparison.csv
+Team,GRU + RNN (75/25),predict_ms,0.3828993178353951,ms,efficiency/comparison.csv
+Team,GRU + RNN (75/25),predict_mJ,5.321074845450061,mJ,efficiency/comparison.csv
+Team,GRU + RNN (75/25),update_ms,5.232975426087671,ms,efficiency/comparison.csv
+Team,GRU + RNN (75/25),update_mJ,72.86832362297255,mJ,efficiency/comparison.csv
+Team,GRU + RNN (75/25),fit_s,11.043005299998185,s,efficiency/comparison.csv
+Team,GRU + RNN (75/25),predict_rss_MiB,326.87890625,MiB,efficiency/comparison.csv
+Team,GRU + RNN (75/25),update_rss_MiB,405.3203125,MiB,efficiency/comparison.csv
+Team,GRU + RNN (75/25),parameters,2842,count,efficiency/comparison.csv
+Team,GRU + RNN (75/25),weight_bytes,11368,bytes,efficiency/comparison.csv
+Team,GRU + RNN (75/25),resident_tensor_bytes,11368,bytes,efficiency/comparison.csv
+Team,GRU + RNN (75/25),roundtrip_bytes,22736,bytes,efficiency/comparison.csv
+Team,GRU + RNN (75/25),ten_client_bytes,227360,bytes,efficiency/comparison.csv
+Team,All three,test_rmse,4.645574991853708,Mbps,efficiency/comparison.csv
+Team,All three,test_mae,2.6225255595852013,Mbps,efficiency/comparison.csv
+Team,All three,predict_ms,0.5251209114583352,ms,efficiency/comparison.csv
+Team,All three,predict_mJ,7.282018019121202,mJ,efficiency/comparison.csv
+Team,All three,update_ms,7.8616336545992915,ms,efficiency/comparison.csv
+Team,All three,update_mJ,109.48176214810704,mJ,efficiency/comparison.csv
+Team,All three,fit_s,18.479671199998847,s,efficiency/comparison.csv
+Team,All three,predict_rss_MiB,326.87890625,MiB,efficiency/comparison.csv
+Team,All three,update_rss_MiB,405.3203125,MiB,efficiency/comparison.csv
+Team,All three,parameters,5559,count,efficiency/comparison.csv
+Team,All three,weight_bytes,22236,bytes,efficiency/comparison.csv
+Team,All three,resident_tensor_bytes,22236,bytes,efficiency/comparison.csv
+Team,All three,roundtrip_bytes,44472,bytes,efficiency/comparison.csv
+Team,All three,ten_client_bytes,444720,bytes,efficiency/comparison.csv
+Team,Last value,test_rmse,5.049038840012019,Mbps,efficiency/comparison.csv
+Team,Last value,test_mae,2.7483563307158785,Mbps,efficiency/comparison.csv
+Team,Last value,predict_ms,0.008095132161728047,ms,efficiency/comparison.csv
+Team,Last value,predict_mJ,0.11334447533962792,mJ,efficiency/comparison.csv
+Team,Last value,predict_rss_MiB,326.41015625,MiB,efficiency/comparison.csv
+Team,Last value,parameters,0,count,efficiency/comparison.csv
+Team,Last value,weight_bytes,0,bytes,efficiency/comparison.csv
+Team,Last value,resident_tensor_bytes,0,bytes,efficiency/comparison.csv
+Team,Last value,roundtrip_bytes,0,bytes,efficiency/comparison.csv
+Team,Last value,ten_client_bytes,0,bytes,efficiency/comparison.csv
+Team,Mean of 10,test_rmse,5.266995084970272,Mbps,efficiency/comparison.csv
+Team,Mean of 10,test_mae,3.0185028482505314,Mbps,efficiency/comparison.csv
+Team,Mean of 10,predict_ms,0.01210577742485168,ms,efficiency/comparison.csv
+Team,Mean of 10,predict_mJ,0.16913966549216555,mJ,efficiency/comparison.csv
+Team,Mean of 10,predict_rss_MiB,334.5390625,MiB,efficiency/comparison.csv
+Team,Mean of 10,parameters,0,count,efficiency/comparison.csv
+Team,Mean of 10,weight_bytes,0,bytes,efficiency/comparison.csv
+Team,Mean of 10,resident_tensor_bytes,0,bytes,efficiency/comparison.csv
+Team,Mean of 10,roundtrip_bytes,0,bytes,efficiency/comparison.csv
+Team,Mean of 10,ten_client_bytes,0,bytes,efficiency/comparison.csv

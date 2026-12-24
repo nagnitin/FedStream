@@ -1,5 +1,17 @@
 # FedStream | Weekly progress
 
+## Week 2 efficiency results
+
+**[Read the full efficiency comparison with graphs](together/week2/efficiency/README.md)** · [All 21 methods](together/week2/efficiency/comparison.csv)
+
+We added Ridge regression, ARIMA, a feed-forward network (MLP), a 1D CNN and a temporal convolutional network (TCN). The search LSTM achieved the lowest test RMSE at 4.624 Mbps. Ridge came close at 4.637 Mbps with 55 parameters instead of 2,717.
+
+On the laptop, Ridge took **0.0154 ms** per five-value forecast against **0.1308 ms** for the search LSTM. That is about **8.5 times faster** in these two trials. Estimated energy per forecast was 0.215 mJ for Ridge and 1.822 mJ for the search LSTM.
+
+![Accuracy versus prediction time](together/week2/efficiency/tradeoff.svg)
+
+The detailed report includes all trial settings, training curves, measured timings, estimated energy, memory and model transfer calculations. Testing on a real mobile device remains open.
+
 [Week 2 results sheet](together/week2/results.csv) · [Reproduce Week 2](together/week2/README.md) · [Week 1 report](#week-1-progress-report)
 
 FedStream asks whether a phone can anticipate a slowdown early enough to prevent a video from freezing, while limiting the data it shares and the battery spent on training.

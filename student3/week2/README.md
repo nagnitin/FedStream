@@ -1,5 +1,11 @@
 # Student 3 | One network recording per simulated phone
 
+## Extended comparison
+
+The new efficiency comparison uses the same 95/20/20 recording split. For one dense FP32 download and upload, the estimated payload per client is 440 bytes for Ridge and 21,736 bytes for the search LSTM. These are modeled transfers. The Week 2 training runs remain centralized.
+
+[View all efficiency graphs and assumptions](../../together/week2/efficiency/README.md)
+
 [Team report](../../README.md) · [Shared results sheet](../../together/week2/results.csv) · [Reproduction guide](../../together/week2/README.md)
 
 **Week 2 outcome.** We assigned all 135 Irish 4G recordings to 135 distinct simulated phones. A recording represents one journey or stationary session. If a recording contains gaps, the phone retains all its separate stretches. It never receives another recording’s samples.

@@ -54,6 +54,15 @@ def build():
                                         ("cpu_ram",3600000,"CPU + RAM per call","J")]:
             value = sum(float(r[key]) for r in selected) * scale / calls
             add(4, kind+" pooled", label, value, unit, "measurements.csv")
+    from student1.week2.alternatives import read
+    for r in read("comparison.csv"):
+        for key,unit in [("test_rmse","Mbps"),("test_mae","Mbps"),("predict_ms","ms"),
+                         ("predict_mJ","mJ"),("update_ms","ms"),("update_mJ","mJ"),
+                         ("fit_s","s"),("predict_rss_MiB","MiB"),("update_rss_MiB","MiB"),
+                         ("parameters","count"),("weight_bytes","bytes"),("resident_tensor_bytes","bytes"),
+                         ("roundtrip_bytes","bytes"),("ten_client_bytes","bytes")]:
+            if r[key]:
+                add("Team",r["model"],key,r[key],unit,"efficiency/comparison.csv")
     return rows
 
 

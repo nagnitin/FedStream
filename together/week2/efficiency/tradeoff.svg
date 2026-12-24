@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520">
+<title>How much accuracy does a faster forecast give up?</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="22" y="34" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#17324d" text-anchor="start">How much accuracy does a faster forecast give up?</text>
+<text x="22" y="61" font-family="Arial,sans-serif" font-size="15" font-weight="400" fill="#456180" text-anchor="start">Lower left is better. Log scale on time. Outlined points have no faster, equally accurate rival.</text>
+<path d="M105.82 90V450" stroke="#dce5ec"/>
+<text x="105.81929865583419" y="470" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#17324d" text-anchor="middle">0.002</text>
+<path d="M229.18 90V450" stroke="#dce5ec"/>
+<text x="229.1807013441658" y="470" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#17324d" text-anchor="middle">0.005</text>
+<path d="M322.50 90V450" stroke="#dce5ec"/>
+<text x="322.5" y="470" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#17324d" text-anchor="middle">0.01</text>
+<path d="M415.82 90V450" stroke="#dce5ec"/>
+<text x="415.8192986558342" y="470" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#17324d" text-anchor="middle">0.02</text>
+<path d="M539.18 90V450" stroke="#dce5ec"/>
+<text x="539.1807013441658" y="470" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#17324d" text-anchor="middle">0.05</text>
+<path d="M632.50 90V450" stroke="#dce5ec"/>
+<text x="632.5" y="470" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#17324d" text-anchor="middle">0.1</text>
+<path d="M725.82 90V450" stroke="#dce5ec"/>
+<text x="725.8192986558342" y="470" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#17324d" text-anchor="middle">0.2</text>
+<path d="M849.18 90V450" stroke="#dce5ec"/>
+<text x="849.1807013441658" y="470" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#17324d" text-anchor="middle">0.5</text>
+<path d="M90 426.50H960" stroke="#dce5ec"/>
+<text x="76" y="430.5000000000001" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#17324d" text-anchor="end">4.6</text>
+<path d="M90 379.50H960" stroke="#dce5ec"/>
+<text x="76" y="383.49999999999983" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#17324d" text-anchor="end">4.7</text>
+<path d="M90 332.50H960" stroke="#dce5ec"/>
+<text x="76" y="336.5" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#17324d" text-anchor="end">4.8</text>
+<path d="M90 285.50H960" stroke="#dce5ec"/>
+<text x="76" y="289.4999999999998" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#17324d" text-anchor="end">4.9</text>
+<path d="M90 238.50H960" stroke="#dce5ec"/>
+<text x="76" y="242.49999999999991" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#17324d" text-anchor="end">5</text>
+<path d="M90 191.50H960" stroke="#dce5ec"/>
+<text x="76" y="195.50000000000006" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#17324d" text-anchor="end">5.1</text>
+<path d="M90 144.50H960" stroke="#dce5ec"/>
+<text x="76" y="148.49999999999983" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#17324d" text-anchor="end">5.2</text>
+<path d="M90 97.50H960" stroke="#dce5ec"/>
+<text x="76" y="101.5" font-family="Arial,sans-serif" font-size="14" font-weight="400" fill="#17324d" text-anchor="end">5.3</text>
+<text x="90" y="84" font-family="Arial,sans-serif" font-size="13" font-weight="400" fill="#17324d" text-anchor="start">Test RMSE (Mbps)</text>
+<text x="520" y="502" font-family="Arial,sans-serif" font-size="16" font-weight="400" fill="#17324d" text-anchor="middle">Milliseconds per prediction</text>
+<circle cx="659.87" cy="401.80" r="5" fill="#257875"><title>Original</title></circle>
+<circle cx="668.64" cy="415.42" r="10" stroke="#18304b" fill="none"/>
+<circle cx="668.64" cy="415.42" r="5" fill="#a04112"><title>LSTM</title></circle>
+<text x="680.6375974244718" y="434.41613701069804" font-family="Arial,sans-serif" font-size="14" font-weight="600" fill="#a04112" text-anchor="start">LSTM</text>
+<circle cx="750.09" cy="391.21" r="5" fill="#257875"><title>GRU</title></circle>
+<circle cx="667.54" cy="384.41" r="5" fill="#257875"><title>RNN</title></circle>
+<circle cx="380.67" cy="409.12" r="10" stroke="#18304b" fill="none"/>
+<circle cx="380.67" cy="409.12" r="5" fill="#a04112"><title>Ridge</title></circle>
+<text x="392.6655552426968" y="399.1215533408702" font-family="Arial,sans-serif" font-size="14" font-weight="600" fill="#a04112" text-anchor="start">Ridge</text>
+<circle cx="427.98" cy="312.60" r="5" fill="#257875"><title>ARIMA</title></circle>
+<text x="439.9841927778817" y="302.5997540709802" font-family="Arial,sans-serif" font-size="14" font-weight="600" fill="#257875" text-anchor="start">ARIMA</text>
+<circle cx="473.16" cy="349.59" r="5" fill="#257875"><title>MLP</title></circle>
+<text x="485.16278945054347" y="339.59362201811246" font-family="Arial,sans-serif" font-size="14" font-weight="600" fill="#257875" text-anchor="start">MLP</text>
+<circle cx="523.32" cy="401.46" r="5" fill="#257875"><title>CNN</title></circle>
+<text x="535.3192599300021" y="391.4619650496471" font-family="Arial,sans-serif" font-size="14" font-weight="600" fill="#257875" text-anchor="start">CNN</text>
+<circle cx="691.94" cy="340.74" r="5" fill="#257875"><title>TCN</title></circle>
+<text x="703.9357871419734" y="330.7405273355652" font-family="Arial,sans-serif" font-size="14" font-weight="600" fill="#257875" text-anchor="start">TCN</text>
+<circle cx="817.38" cy="400.83" r="5" fill="#8d9eb7"><title>LSTM + GRU (25/75)</title></circle>
+<circle cx="833.96" cy="408.08" r="5" fill="#8d9eb7"><title>LSTM + GRU (50/50)</title></circle>
+<circle cx="834.58" cy="412.95" r="5" fill="#8d9eb7"><title>LSTM + GRU (75/25)</title></circle>
+<circle cx="783.08" cy="397.74" r="5" fill="#8d9eb7"><title>LSTM + RNN (25/75)</title></circle>
+<circle cx="787.41" cy="407.38" r="5" fill="#8d9eb7"><title>LSTM + RNN (50/50)</title></circle>
+<circle cx="786.58" cy="413.28" r="5" fill="#8d9eb7"><title>LSTM + RNN (75/25)</title></circle>
+<circle cx="816.04" cy="390.54" r="5" fill="#8d9eb7"><title>GRU + RNN (25/75)</title></circle>
+<circle cx="813.63" cy="393.72" r="5" fill="#8d9eb7"><title>GRU + RNN (50/50)</title></circle>
+<circle cx="813.26" cy="393.94" r="5" fill="#8d9eb7"><title>GRU + RNN (75/25)</title></circle>
+<circle cx="855.78" cy="405.08" r="5" fill="#8d9eb7"><title>All three</title></circle>
+<circle cx="294.05" cy="215.45" r="10" stroke="#18304b" fill="none"/>
+<circle cx="294.05" cy="215.45" r="5" fill="#257875"><title>Last value</title></circle>
+<text x="306.0494224760697" y="205.4517451943508" font-family="Arial,sans-serif" font-size="14" font-weight="600" fill="#257875" text-anchor="start">Last value</text>
+<circle cx="348.23" cy="113.01" r="5" fill="#257875"><title>Mean of 10</title></circle>
+<text x="360.22773227922636" y="103.01231006397194" font-family="Arial,sans-serif" font-size="14" font-weight="600" fill="#257875" text-anchor="start">Mean of 10</text>
+</svg>

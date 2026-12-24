@@ -1,5 +1,11 @@
 # Student 2 | Giving the video player a forecast
 
+## Extended comparison
+
+The updated verifier sends all five additional methods’ 28,387 test forecasts each through the Mbps-to-MB/s adapter. The three control runs below test player behavior. An actual playback comparison using each predictor is still open.
+
+[View all efficiency graphs and assumptions](../../together/week2/efficiency/README.md)
+
 [Team report](../../README.md) · [Shared results sheet](../../together/week2/results.csv) · [Reproduction guide](../../together/week2/README.md)
 
 **Week 2 result.** We changed the input to Pensieve’s model predictive control (MPC) player. It now accepts five one-second forecasts in Mbps before selecting a video quality. To isolate the effect of that input, we kept the simulated network fixed at 6 Mbps for every run and changed only the forecast.

@@ -1,5 +1,11 @@
 # Student 1 | Can recent speed predict the next five seconds?
 
+## Extended comparison
+
+We added ten settings across five more families. The [training code](alternatives.py) keeps the recording split fixed and selects each checkpoint by validation RMSE. The earlier LSTM, GRU and RNN experiments are below.
+
+[View all efficiency graphs and assumptions](../../together/week2/efficiency/README.md)
+
 [Team report](../../README.md) · [Shared results sheet](../../together/week2/results.csv) · [Reproduction guide](../../together/week2/README.md)
 
 ## Week 2 model comparison

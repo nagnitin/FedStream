@@ -1,5 +1,17 @@
 # Together | Week 2 results
 
+## Week 2 efficiency results
+
+**[Read the full efficiency comparison with graphs](efficiency/README.md)** · [All 21 methods](efficiency/comparison.csv)
+
+We added Ridge regression, ARIMA, a feed-forward network (MLP), a 1D CNN and a temporal convolutional network (TCN). The search LSTM achieved the lowest test RMSE at 4.624 Mbps. Ridge came close at 4.637 Mbps with 55 parameters instead of 2,717.
+
+On the laptop, Ridge took **0.0154 ms** per five-value forecast against **0.1308 ms** for the search LSTM. That is about **8.5 times faster** in these two trials. Estimated energy per forecast was 0.215 mJ for Ridge and 1.822 mJ for the search LSTM.
+
+![Accuracy versus prediction time](efficiency/tradeoff.svg)
+
+The detailed report includes all trial settings, training curves, measured timings, estimated energy, memory and model transfer calculations. Testing on a real mobile device remains open.
+
 [Team report](../../README.md) · [Shared results sheet](results.csv) · [Open the reproduction notebook in Colab](https://colab.research.google.com/github/nagnitin/FedStream/blob/main/together/week2/week2.ipynb)
 
 **The team trained and tested a five-second bandwidth predictor using real Irish 4G recordings.** We used the ten-second input and five-second output agreed in Week 1. The player can now accept an external forecast. We also completed the one-recording-per-phone assignment and measured the predictor’s cost on a laptop.
@@ -18,7 +30,7 @@ We tested **12 settings across LSTM, GRU and a basic RNN**, then combined their 
 
 ## Reading the shared sheet
 
-Rows that start with **Search** show the new experiment. The individual configuration IDs include the network, hidden size and learning rate. Plain LSTM rows refer to the original run. The [results CSV](results.csv) is a single shared table in this repository. GitHub displays it directly. Download the raw file to filter it in Excel or Google Sheets. Each row includes the student number, experiment, metric, value, unit and source file. The source files live in the corresponding student’s Week 2 folder.
+Rows that start with **Search** show the new experiment. The individual configuration IDs include the network, hidden size and learning rate. Plain LSTM rows refer to the original run. The [results CSV](results.csv) is a single shared table in this repository. GitHub displays it directly. Download the raw file to filter it in Excel or Google Sheets. Each row includes the student number, experiment, metric, value, unit and source file. Team rows refer to the efficiency folder here. Numbered rows refer to each student’s Week 2 folder.
 
 | Contribution | Principal finding | Where to verify |
 | --- | --- | --- |
@@ -36,6 +48,7 @@ Use a clean checkout and a separate environment from Week 1 Flower. We tested th
 ```bash
 python -m pip install -r together/week2/requirements.txt
 python -m together.week2.verify
+python -m together.week2.efficiency.independent
 ```
 
 The [verification script](verify.py) recreates the private file layout temporarily, checks every file against the archive, independently rebuilds windows and evaluates the saved weights. It checks the MPC input rules, the logged outcomes and the energy and time conversions. It also compares the saved sheet with the [sheet generator](results.py).
@@ -47,12 +60,20 @@ python -m student3.week2.phones
 python -m student1.week2.train
 python -m student1.week2.search_models
 python -m student1.week2.plots
+python -m student1.week2.alternatives
 python -m student2.week2.mpc
+# Laptop only. Skip these three commands to retain the published costs.
 python -m student4.week2.benchmark
+python -m student4.week2.compare
+python -m student4.week2.fit_times
+# All environments
+python -m together.week2.efficiency.cost
+python -m together.week2.efficiency.graphs
 python -m together.week2.results
 python -m together.week2.verify
+python -m together.week2.efficiency.independent
 ```
 
 ## Checks performed
 
-We ran the split, training and simulator controls twice. The assignment register, learning history, saved model, example predictions, errors and player results matched byte for byte across both runs on the same system. Repeated hardware measurements naturally varied. The sheet includes both trials and pooled figures. Future software versions and other processors can change results.
+The original Week 2 split, training and simulator controls were run twice. The assignment register, learning history, saved model, example predictions, errors and player results matched byte for byte across both runs on the same system. Repeated hardware measurements naturally varied. The sheet includes both trials and pooled figures. Future software versions and other processors can change results.
