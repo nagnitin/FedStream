@@ -2,7 +2,7 @@
 
 import json
 from student1.week3.checkpoint import restore, quantized
-from student2.week3.replay import MODES
+from student2.week3.replay import MODES, forecasts as replay_forecasts
 import numpy as np, pandas as pd, torch
 from student1.week2.train import dataset, predict
 from student1.week2.alternatives import load
@@ -68,7 +68,36 @@ def main():
     ids, x, y = dataset("test")
     logs = pd.concat([pd.read_csv(c / f) for f in ["full95.csv", "rounds.csv"]])
     day = pd.read_csv(d / "battery.csv")
-    assert len(day) == 95 * 48 * 2 and len(pd.read_csv(d / "idle.csv")) == 40 * 48
+    assert clients.index.is_unique and clients.trace.is_unique
+    assert clients.split.value_counts().to_dict() == {
+        "train": 95,
+        "validation": 20,
+        "test": 20,
+    }
+    assert len(set(ids)) == len(ids) == 28387
+    assert {p for p, _, _ in ids} == set(clients.query("split=='test'").index)
+    idle = pd.read_csv(d / "idle.csv")
+    assert set(idle.phone) == set(clients.index) - set(train.index)
+    assert idle.after.between(0, 100).all() and idle.charging.isin([0, 1]).all()
+    assert len(day) == 95 * 48 * 2 and len(idle) == 40 * 48
+    assert all(
+        sorted(slots) == list(range(1, 49))
+        for _, slots in idle.groupby("phone")["round"]
+    )
+    assert not day.duplicated(["policy", "phone", "round"]).any()
+    history = pd.read_csv(a / "history.csv")
+    assert len(history) == 6 and set(zip(history.model, history.seconds)) == {
+        (family, h) for family in ("LSTM", "CNN") for h in [10, 15, 20]
+    }
+    assert (
+        history.test.eq(27920).all()
+        and np.isfinite(history[["validation_rmse", "rmse", "mae"]]).all().all()
+    )
+    central = logs[logs.policy == "central95"]
+    assert (
+        central["round"].tolist() == list(range(1, 7))
+        and central.windows.eq(train.windows.sum()).all()
+    )
     for policy, n in [("pilot", 30), ("full", 30), ("random", 48), ("aware", 48)]:
         records = logs[logs.policy == policy]
         assert list(records["round"]) == list(range(1, n + 1))
@@ -194,7 +223,11 @@ def main():
                 predict(load("Ridge" if name == "ridge" else "LSTM"), x).numpy(),
                 atol=2e-5,
             )
-            forecasts[name] = dict(zip(ids, p))
+            assert p.shape == (len(ids), 5) and np.isfinite(p).all()
+            forecasts[name] = replay_forecasts(name)
+            np.testing.assert_array_equal(
+                np.stack([forecasts[name][key] for key in ids]), p
+            )
     chunks = pd.read_csv(b / "chunks.csv")
     scores = pd.read_csv(b / "stalls.csv")
     assert len(scores) == 20 * len(MODES) and len(chunks) == len(scores) * 48

@@ -2,6 +2,8 @@
 
 ## Week 3 results
 
+[Week 3 deliverables by student and verification instructions](together/week3/README.md#week-3-deliverables)
+
 ### Five paired training runs
 
 Each seed used the same 95 training, 20 validation and 20 test recordings. The clients ran sequentially in software. The values below are means ± sample standard deviations across seeds 42–46. They describe variation in training on this split.

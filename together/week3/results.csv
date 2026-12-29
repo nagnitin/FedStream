@@ -7,6 +7,10 @@ quantization,lstm_int8,rmse,4.6286430366351325
 quantization,lstm_int8,mae,2.616183049865048
 quantization,lstm_int8,bytes,6189.0
 quantization,lstm_int8,median_ms,0.188269304
+quantization_delta,int8_vs_fp32,rmse_increase_mbps,0.005060351180027567
+quantization_delta,int8_vs_fp32,mae_increase_mbps,0.0017324920851189418
+quantization_delta,int8_vs_fp32,size_reduction_pct,54.33483361617354
+quantization_delta,int8_vs_fp32,latency_ratio,1.9633244178518752
 history,"('LSTM', 10)",validation_rmse,7.174324678860715
 history,"('LSTM', 10)",rmse,4.713553449536283
 history,"('LSTM', 10)",mae,2.7005393797049884

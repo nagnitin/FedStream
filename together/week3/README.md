@@ -1,5 +1,16 @@
 # Week 3 · What happened when the player used the forecasts?
 
+## Week 3 deliverables
+
+| Student | Original and revised work | Evidence |
+|---|---|---|
+| 1 · Prediction | LSTM and CNN at 10, 15 and 20 seconds. Both Ridge and LSTM exports load in the player with 28,387 five-step predictions each. INT8 added 0.00506 Mbps test RMSE, reduced file size by 54.33% and took 1.96 times as long per prediction on this CPU. | [History](../../student1/week3/history.csv) · [Export code](../../student1/week3/predictors.py) · [Compression changes](results.csv) |
+| 2 · Streaming | All 20 test recordings have results for BB, default MPC, plain LSTM and plain Ridge plus six variants. Each row includes stall time, stall count, bitrate, switches and QoE. | [Per-session results](../../student2/week3/stalls.csv) · [Paired differences](paired.csv) |
+| 3 · Federation | The original 20-client pilot and revised 95-client Flower runs each logged 30 rounds. Each logical client used one real recording. Both pooled and federated models used the same 20 test recordings. | [Pilot and controls](../../student3/week3/rounds.csv) · [Full run](../../student3/week3/full95.csv) |
+| 4 · Scheduling | Two simulated 24-hour schedules cover 95 training clients and 40 held-out idle clients. Each arm completed 960 updates with zero dropouts. The aware arm avoided 276 low-charge updates and used more estimated energy. | [Scheduling comparison](../../student4/week3/scheduler.csv) · [Simulation](../../student4/week3/scheduler.py) |
+
+**Joint outcome.** The plain predictors increased stall time. Only the capped variants reduced total stall time relative to default MPC, with lower bitrate and QoE. The updated brief requests a first stall comparison. These exploratory results support a limited trade-off, not a general claim that prediction improves playback.
+
 ### Five paired training runs
 
 Each seed used the same 95 training, 20 validation and 20 test recordings. The clients ran sequentially in software. The values below are means ± sample standard deviations across seeds 42–46. They describe variation in training on this split.
@@ -146,5 +157,9 @@ python -m student2.week3.reference
 python -m together.week3.report
 python -m together.week3.figures
 ```
+
+### Verify the saved outputs
+
+After the run, `python -m together.week3.handoff ../week3-outputs.zip` checks and packages the 11 local outputs outside the repository. Keep the archive private because it includes recording identifiers. To verify a provided archive, extract it at the root of a fresh matching checkout, run `sha256sum -c WEEK3_SHA256SUMS` and then `python -m together.week3.verify`. The saved run can be checked offline once dependencies are installed.
 
 The Flower command runs both scheduling policies. The standalone scheduler adds the held-out idle trajectories. Forecasts, model files, chunk logs and battery trajectories are generated locally. If using an archived run, extract those outputs into the repository root before running the checks. Hardware and library differences can change timing and numeric results. Use the notebook in a fresh CPU runtime.

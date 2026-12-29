@@ -30,6 +30,19 @@ def main():
                 rows.append(dict(experiment=topic, method=method, metric=k, value=v))
 
     add("quantization", quant[["rmse", "mae", "bytes", "median_ms"]])
+    fp, q = quant.loc["lstm"], quant.loc["lstm_int8"]
+    add(
+        "quantization_delta",
+        pd.DataFrame(
+            {
+                "rmse_increase_mbps": [q.rmse - fp.rmse],
+                "mae_increase_mbps": [q.mae - fp.mae],
+                "size_reduction_pct": [100 * (1 - q.bytes / fp.bytes)],
+                "latency_ratio": [q.median_ms / fp.median_ms],
+            },
+            index=["int8_vs_fp32"],
+        ),
+    )
     add(
         "history",
         history.set_index(["model", "seconds"])[["validation_rmse", "rmse", "mae"]],
