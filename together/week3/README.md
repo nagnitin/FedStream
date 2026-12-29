@@ -160,6 +160,15 @@ python -m together.week3.figures
 
 ### Verify the saved outputs
 
-After the run, `python -m together.week3.handoff ../week3-outputs.zip` checks and packages the 11 local outputs outside the repository. Keep the archive private because it includes recording identifiers. To verify a provided archive, extract it at the root of a fresh matching checkout, run `sha256sum -c WEEK3_SHA256SUMS` and then `python -m together.week3.verify`. The saved run can be checked offline once dependencies are installed.
+The 11 saved outputs are included in this repository. Run `python -m together.week3.verify` from the repository root after installing dependencies. No retraining or network connection is required for this check.
 
-The Flower command runs both scheduling policies. The standalone scheduler adds the held-out idle trajectories. Forecasts, model files, chunk logs and battery trajectories are generated locally. If using an archived run, extract those outputs into the repository root before running the checks. Hardware and library differences can change timing and numeric results. Use the notebook in a fresh CPU runtime.
+| Student | Published outputs |
+|---|---|
+| 1 | [LSTM forecasts](../../student1/week3/forecasts/lstm/test.npz) · [Ridge forecasts](../../student1/week3/forecasts/ridge/test.npz) · [FP32 model](../../student1/week3/models/lstm.pt) · [INT8 model](../../student1/week3/models/lstm_int8.pt) |
+| 2 | [Chunk log](../../student2/week3/chunks.csv) |
+| 3 | [Full FedAvg](../../student3/week3/full.json) · [Pilot](../../student3/week3/pilot.json) · [Random](../../student3/week3/random.json) · [Battery-aware](../../student3/week3/aware.json) |
+| 4 | [Simulated battery log](../../student4/week3/battery.csv) · [Idle trajectories](../../student4/week3/idle.csv) |
+
+To export a verified copy with checksums, run `python -m together.week3.handoff ../week3-outputs.zip`. The logs use logical client identifiers for recordings.
+
+The Flower command runs both scheduling policies. The standalone scheduler adds the held-out idle trajectories. Rerunning the pipeline replaces the saved outputs locally. Hardware and library differences can change timing and numeric results. Use the notebook in a fresh CPU runtime.
