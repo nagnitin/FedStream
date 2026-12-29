@@ -34,9 +34,15 @@ Guarded estimates use each estimator's own completed-transfer errors. The cap al
 
 These are single-seed results on the fixed 95/20/20 split. The original Week 2 tables are preserved. The quantization rows are in this week's results sheet. Device measurements, five-fold evaluation and safety margins are outside this run.
 
+## Run in Colab
+
+Open the linked notebook in a fresh CPU runtime. Confirm that the first line ends with **Colab CPU setup v2**. An older open tab or saved Drive copy may still contain the previous setup. Choose Runtime → Run all. The first cell clones the current main branch, prints the revision and creates an isolated environment with uv. It runs a dependency check and the regression tests before training. It does not change the kernel's installed packages or require ensurepip.
+
+If uv is missing, the cell downloads the pinned Linux x86-64 wheel from PyPI and verifies its SHA-256 digest before extraction. The runner forwards each command's output and errors to the cell. Setup ends with **Setup passed**. The later verification and reference cells must also pass. The final cell displays the graph and results table.
+
 ## Reproduce from the repository root
 
-Use a clean Python 3.12 environment. The recorded run used PyTorch 2.16.0+cpu on x86. PyTorch dynamic quantization issues a deprecation warning in this version. The replay requires network access for digest-checked Pensieve source. Only run in a working copy where regenerated Week 3 outputs may be overwritten.
+Use a clean Python 3.12 or 3.13 environment. The recorded run used PyTorch 2.16.0+cpu on x86. PyTorch dynamic quantization issues a deprecation warning in this version. The replay requires network access for digest-checked Pensieve source. Only run in a working copy where regenerated Week 3 outputs may be overwritten.
 
 ```bash
 python -m pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
