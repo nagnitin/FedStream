@@ -10,6 +10,8 @@ The [original comparison](https://github.com/nagnitin/FedStream/blob/2f43861/stu
 
 Both policies excluded 338 offline phone-slots and completed 960 updates with zero dropouts. Across those updates, random involved 95 clients and aware involved 94. Each had zero failures under the zero-cost control. Aware avoided 276 unplugged low-charge updates but processed more windows. Its higher estimated energy does not support a battery-saving claim.
 
+![Training energy and test error with full and limited local training](../../together/week3/energy.svg)
+
 | Policy | Windows | Estimated training J | Test RMSE (Mbps) |
 |---|---:|---:|---:|
 | Random | 1,204,779 | 190.76 | 4.844 |

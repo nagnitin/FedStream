@@ -6,6 +6,8 @@
 
 All six fits used the same forecast origins. Within each continuous segment, we required 20 preceding samples and five future samples. Shorter inputs take the most recent 10 or 15 of those 20. This left 118,050 training, 34,135 validation and 27,920 test windows. These scores use a smaller set of windows than the frozen Week 2 models.
 
+![Validation and test RMSE for LSTM and CNN at 10, 15 and 20 seconds](../../together/week3/history.svg)
+
 | History | LSTM validation / test RMSE | CNN validation / test RMSE |
 |---|---:|---:|
 | 10 s | 7.174 / 4.714 | 7.355 / 4.735 |
@@ -15,6 +17,13 @@ All six fits used the same forecast origins. Within each continuous segment, we 
 The 10-second LSTM won on validation. The 15-second CNN's lower test error is descriptive. All models used log1p inputs, five Softplus outputs scaled by 10, Adam at 0.005, batch 1,024, six epochs, MSE, seed 42 and minimum validation RMSE. The LSTM has 24 units. The CNN uses 16 filters of width 3, ReLU, flattening and a linear output.
 
 ## Compression and export
+
+![LSTM storage and CPU inference time before and after quantization](../../together/week3/compression.svg)
+
+| LSTM | Bytes | Median CPU time (ms) | Test RMSE (Mbps) | Test MAE (Mbps) |
+|---|---:|---:|---:|---:|
+| FP32 | 13,553 | 0.0959 | 4.6236 | 2.6145 |
+| INT8 | 6,189 | 0.1883 | 4.6286 | 2.6162 |
 
 The frozen search LSTM and Ridge use all 28,387 original test windows. Each forecast file under `forecasts/{ridge,lstm}/test.npz` has aligned phone, segment, stamp (last observed second) and mbps (N × 5) arrays. Regenerate with the first team command. The replay reads these directly.
 

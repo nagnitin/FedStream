@@ -2,6 +2,23 @@
 
 [Team results](../../together/week3/README.md) · [Per-phone scores](stalls.csv) · [Replay](replay.py) · [Reference check](reference.py)
 
+## Playback results
+
+![Playback comparison for default MPC, capped Ridge and capped LSTM](../../together/week3/playback.svg)
+
+| Player | Stall seconds | Stalls | Mean kbps | Switches | Total QoE |
+|---|---:|---:|---:|---:|---:|
+| Buffer-based | 16.76 | 7 | 3,415 | 231 | 2,728.62 |
+| Harmonic | 152.31 | 42 | 3,629 | 118 | 2,443.94 |
+| Default MPC (guarded harmonic) | 5.62 | 5 | 3,337 | 128 | 2,769.58 |
+| Capped harmonic | 5.62 | 5 | 3,337 | 128 | 2,769.58 |
+| Plain LSTM | 163.73 | 47 | 3,686 | 142 | 2,378.33 |
+| Guarded LSTM | 7.93 | 2 | 3,384 | 143 | 2,763.65 |
+| Capped LSTM | 1.79 | 3 | 3,247 | 146 | 2,672.23 |
+| Plain Ridge | 278.55 | 92 | 3,804 | 144 | 1,996.85 |
+| Guarded Ridge | 25.25 | 7 | 3,403 | 139 | 2,710.85 |
+| Capped Ridge | 4.32 | 6 | 3,283 | 139 | 2,704.76 |
+
 Each policy plays the same 48 four-second chunks once per test phone, starting at 750 kbps. We use the longest continuous segment per phone, reserve ten readings for history and begin downloading at the eleventh. This represents one session per phone, not every minute of the data. The first download is startup. Each later chunk with positive rebuffering counts as one stall. QoE sums bitrate in Mbps minus absolute switches in Mbps and 4.3 times rebuffer seconds including startup, following Pensieve. Total startup across phones was 54.945 s in each arm.
 
 The Week 2 download helper verifies three files from [Pensieve](https://github.com/hongzimao/pensieve/tree/1120bb173958dc9bc9f2ebff1a8fe688b6f4e93c/test) by SHA-256. We run fixed_env with the pinned MPC size tables. BB uses a 5 s reservoir and 10 s cushion. The vectorized MPC evaluates up to five chunks with the original table indexing and last-maximum tie rule. The reference check compares every bitrate, buffer, stall and delay for phone_017 with the pinned Python MPC loop.

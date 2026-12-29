@@ -8,6 +8,8 @@
 
 ## Playback
 
+![Playback comparison for default MPC, capped Ridge and capped LSTM](playback.svg)
+
 Totals across 20 equal-length video sessions. Mean bitrate averages 960 chunks per method. Startup is excluded from stalls and included in QoE.
 
 | Player | Stall seconds | Stalls | Mean kbps | Switches | Total QoE |
@@ -24,6 +26,56 @@ Totals across 20 equal-length video sessions. Mean bitrate averages 960 chunks p
 | Capped Ridge | 4.32 | 6 | 3,283 | 139 | 2,704.76 |
 
 Guarded estimates use each estimator's own completed-transfer errors. The cap also limits planning to the guarded harmonic rate and latest measured transfer. The [paired comparison](paired.csv) includes all modes. The two original plain models still stall more than default. See the [prior run](https://github.com/nagnitin/FedStream/tree/2f43861/together/week3) for the original figures. Playback here uses centralized forecasts.
+
+## Forecast history and compression
+
+The 10-second LSTM had the lowest validation RMSE. All six settings share 27,920 test windows. Errors are in Mbps.
+
+![Validation and test RMSE for LSTM and CNN at 10, 15 and 20 seconds](history.svg)
+
+| History | LSTM validation / test RMSE | CNN validation / test RMSE |
+|---|---:|---:|
+| 10 s | 7.174 / 4.714 | 7.355 / 4.735 |
+| 15 s | 7.196 / 4.717 | 7.406 / 4.685 |
+| 20 s | 7.215 / 4.709 | 7.425 / 4.758 |
+
+The compression test uses the frozen Week 2 LSTM on 28,387 test windows. INT8 reduced storage by 54.3% and nearly doubled inference time on the test CPU.
+
+![LSTM storage and CPU inference time before and after quantization](compression.svg)
+
+| LSTM | Bytes | Median CPU time (ms) | Test RMSE (Mbps) | Test MAE (Mbps) |
+|---|---:|---:|---:|---:|
+| FP32 | 13,553 | 0.0959 | 4.6236 | 2.6145 |
+| INT8 | 6,189 | 0.1883 | 4.6286 | 2.6162 |
+
+## Federated learning across 95 phones
+
+Test RMSE fell from 8.929 to 4.812 Mbps. The centralized model reached 4.658 Mbps in six epochs. The two training budgets differ.
+
+![Test RMSE and MAE across 30 rounds of 95-client FedAvg with centralized controls](fedavg.svg)
+
+| Round | Validation RMSE (Mbps) | Test RMSE (Mbps) | Test MAE (Mbps) |
+|---:|---:|---:|---:|
+| 1 | 17.656 | 8.929 | 6.464 |
+| 5 | 13.567 | 6.019 | 3.740 |
+| 10 | 11.437 | 5.249 | 3.156 |
+| 15 | 10.812 | 5.077 | 2.974 |
+| 20 | 10.428 | 4.952 | 2.893 |
+| 25 | 10.020 | 4.847 | 2.814 |
+| 30 | 9.844 | 4.812 | 2.784 |
+
+## Battery-aware scheduling
+
+Both policies completed 960 updates. Battery-aware scheduling avoided all 276 low-charge updates seen under random selection. With full local training, estimated energy rose by 4.5%. Limiting each update to four batches reduced energy and increased forecast error.
+
+![Training energy and test error with full and limited local training](energy.svg)
+
+| Policy | Windows | Estimated training J | Test RMSE (Mbps) |
+|---|---:|---:|---:|
+| Random | 1,204,779 | 190.76 | 4.844 |
+| Aware | 1,261,450 | 199.36 | 4.790 |
+| Random, four batches | 826,322 | 127.23 | 5.431 |
+| Aware, four batches | 827,609 | 126.90 | 5.301 |
 
 ## Findings by student
 
@@ -56,6 +108,7 @@ python -m unittest discover -s tests
 python -m together.week3.verify
 python -m student2.week3.reference
 python -m together.week3.report
+python -m together.week3.figures
 ```
 
 The Flower command runs both scheduling policies. The standalone scheduler adds the held-out idle trajectories. Forecasts, model files, chunk logs and battery trajectories are generated locally. If using an archived run, extract those outputs into the repository root before running the checks. Hardware and library differences can change timing and numeric results. Use the notebook in a fresh CPU runtime.
