@@ -14,6 +14,8 @@ def main():
         "together.week2.efficiency.graphs",
         "together.week3.report",
         "together.week3.figures",
+        "student3.week3.summarize",
+        "together.week3.measurements",
     ):
         print(f"Running {module}", flush=True)
         subprocess.run(

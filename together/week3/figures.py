@@ -4,6 +4,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from .common import battery_slots
 
 OUT = Path(__file__).resolve().parent
 ROOT = OUT.parents[1]
@@ -41,7 +42,9 @@ def finish(fig, name):
 
 def main():
     s1, s2, s3, s4 = [ROOT / f"student{i}/week3" for i in range(1, 5)]
-    chunks = pd.read_csv(s2 / "chunks.csv")
+    chunks = pd.read_csv(
+        s2 / ("chunks.csv" if (s2 / "chunks.csv").exists() else "playback_inputs.csv")
+    )
     sessions = pd.read_csv(s2 / "stalls.csv")
     fig, axes = plt.subplots(2, 1, figsize=(12, 6), sharex=True, layout="constrained")
     for mode, label, color, style in [
@@ -107,7 +110,7 @@ def main():
     ax.legend(frameon=False, ncol=2, loc="lower center")
     finish(fig, "compression")
 
-    battery = pd.read_csv(s4 / "battery.csv")
+    battery = battery_slots(s4)
     totals = pd.read_csv(s4 / "scheduler.csv").set_index("policy")
     fig, axes = plt.subplots(1, 2, figsize=(12, 3.8), layout="constrained")
     for policy, label, color in [
@@ -115,7 +118,7 @@ def main():
         ("aware", "Battery-aware", TEAL),
     ]:
         part = battery[battery.policy == policy]
-        low = (part.before <= 40) & (part.charging == 0) & (part.status == "trained")
+        low = part.low
         energy = part.groupby("round").training_J.sum().cumsum()
         count = low.groupby(part["round"]).sum().cumsum()
         np.testing.assert_allclose(

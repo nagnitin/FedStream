@@ -45,7 +45,12 @@ class Phone(NumPyClient):
             )
         )
         limit = min(len(self.data), config.get("limit", len(self.data)))
-        train(model, self.data, config["round"] * 1000 + self.num, limit)
+        train(
+            model,
+            self.data,
+            config["round"] * 1000 + self.num + config.get("offset", 0),
+            limit,
+        )
         return (
             [v.numpy().copy() for v in model.state_dict().values()],
             limit,

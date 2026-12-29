@@ -2,9 +2,43 @@
 
 ## Week 3 results
 
-[Plotting code](together/week3/figures.py) · [Overview code](together/week3/report.py) · [Chunk logs](student2/week3/chunks.csv) · [Training rounds](student3/week3/full95.csv) · [Battery logs](student4/week3/battery.csv)
+### Five paired training runs
 
-To regenerate all 16 Matplotlib figures for Weeks 2 and 3 from the saved experiment logs, run [the plotting script](together/plot_results.py) from the repository root with NumPy, pandas and Matplotlib installed. It also rebuilds the Week 3 summary and paired CSVs.
+Each seed used the same 95 training, 20 validation and 20 test recordings. The clients ran sequentially in software. The values below are means ± sample standard deviations across seeds 42–46. They describe variation in training on this split.
+
+| Training method | Fixed endpoint | Test RMSE (Mbps) | Test MAE (Mbps) |
+|---|---:|---:|---:|
+| Flower FedAvg | 30 rounds | 4.806 ± 0.029 | 2.774 ± 0.018 |
+| Centralized | 6 epochs | 4.673 ± 0.087 | 2.690 ± 0.060 |
+
+FedAvg averaged 0.133 Mbps higher test RMSE. The methods used different training budgets. This comparison cannot isolate the effect of federation.
+
+![FedAvg convergence across five seeds](student3/week3/seeds.svg)
+
+[Run code](student3/week3/repeat.py) · [Per-step statistics](student3/week3/convergence.csv) · [Analysis code](student3/week3/summarize.py)
+
+### Measured host timings
+
+[Headless playback protocol](student2/week3/README.md) · [Per-session results](student2/week3/decode_summary.csv) · [CPU benchmark](student4/week3/README.md) · [Plot code](together/week3/measurements.py)
+
+![Measured decoder waits and host CPU seconds](together/week3/measurements.svg)
+
+We replayed fixed bitrate schedules on the four traces where default MPC stalled in simulation and one control. Each run transferred and decoded 48 real video segments over a paced local connection. The table sums five sessions per schedule. Startup is separate from subsequent queue waits.
+
+| Fixed schedule | Startup (s) | Queue waits (s) | Empty events | QoE proxy | Simulated stalls (s) | Simulated QoE |
+|---|---:|---:|---:|---:|---:|---:|
+| Default MPC | 12.53 | 46.70 | 15 | 294.32 | 5.62 | 463.21 |
+| Capped LSTM | 12.56 | 29.86 | 9 | 317.38 | 1.79 | 430.46 |
+
+The capped schedule had shorter waits on four traces. The QoE ranking reversed relative to simulation on this subset. Different segment sizes, decoding overhead and concurrent host workloads limit comparisons. These timings cannot establish live player performance. The separate CPU benchmark recorded 3,840 updates. No device energy readings were available.
+
+### Original seed-42 results and trace-driven simulations
+
+Playback stalls and QoE below come from Pensieve replay. Charge states are simulated and joules are modeled from laptop measurements. The forecasts use cleaned Irish 4G recordings. Each client represents one recording.
+
+[Plotting code](together/week3/figures.py) · [Overview code](together/week3/report.py) · [Chunk inputs](student2/week3/playback_inputs.csv) · [Training rounds](student3/week3/full95.csv) · [Simulated slots](student4/week3/slot_totals.csv)
+
+To regenerate all 18 Matplotlib figures for Weeks 2 and 3 from the saved experiment logs, run [the plotting script](together/plot_results.py) from the repository root with NumPy, pandas and Matplotlib installed. It also rebuilds the Week 3 summary and paired CSVs.
 
 ```bash
 python -m together.plot_results
@@ -16,7 +50,7 @@ On 20 test recordings, capped LSTM forecasts reduced total stall time from 5.62 
 
 [Prediction and INT8](student1/week3/README.md) · [Playback](student2/week3/README.md) · [FedAvg](student3/week3/README.md) · [Battery scheduling](student4/week3/README.md)
 
-### Playback across 20 sessions
+### Simulated playback across 20 sessions
 
 ![Cumulative stalls and mean bitrate over 48 chunks for three policies](together/week3/playback.svg)
 
@@ -49,7 +83,7 @@ The compression test uses the frozen Week 2 LSTM on 28,387 test windows. INT8 re
 | FP32 | 13,553 | 0.0959 | 4.6236 | 2.6145 |
 | INT8 | 6,189 | 0.1883 | 4.6286 | 2.6162 |
 
-### Federated learning across 95 phones
+### Federated learning across 95 simulated clients
 
 Test RMSE fell from 8.929 to 4.812 Mbps. The centralized model reached 4.658 Mbps in six epochs. The two training budgets differ.
 

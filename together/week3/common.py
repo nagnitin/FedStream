@@ -13,3 +13,17 @@ def save(path, rows):
         out.writeheader()
         out.writerow(first)
         out.writerows(rows)
+
+
+def battery_slots(folder):
+    """Use fresh event logs when present, or the published per-slot sums."""
+    import pandas as pd
+
+    raw = folder / "battery.csv"
+    if not raw.exists():
+        return pd.read_csv(folder / "slot_totals.csv")
+    df = pd.read_csv(raw)
+    df["low"] = (
+        (df.before <= 40) & (df.charging == 0) & (df.status == "trained")
+    ).astype(int)
+    return df.groupby(["policy", "round"], as_index=False)[["low", "training_J"]].sum()

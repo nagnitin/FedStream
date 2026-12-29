@@ -2,7 +2,7 @@
 
 import pandas as pd
 import matplotlib.pyplot as plt
-from .common import ROOT, save
+from .common import ROOT, save, battery_slots
 
 OUT = ROOT / "together/week3"
 
@@ -113,10 +113,10 @@ def main():
         axis.invert_yaxis()
         axis.bar_label(bars, fmt="%.2f" if key == "stall_s" else "%.0f", padding=3)
         axis.set(title=title, xlabel=unit, xlim=(0, 1.24 * stalls[key].max()))
-    bat = pd.read_csv(d / "battery.csv")
+    bat = battery_slots(d)
     for color, arm in zip(colors, ["random", "aware"]):
         sub = bat[bat.policy == arm]
-        low = (sub.before <= 40) & (sub.charging == 0) & (sub.status == "trained")
+        low = sub.low
         dist = low.groupby(sub["round"]).sum().cumsum()
         aw.plot(dist.index, dist.values, label=arm, color=color)
     aw.set(
