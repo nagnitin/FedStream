@@ -1,10 +1,47 @@
 # Student 2 · Playback on 20 held-out recordings
 
+[Matplotlib source](../../together/week3/figures.py) · [Rebuild both weeks](../../together/plot_results.py)
+
 [Team results](../../together/week3/README.md) · [Per-phone scores](stalls.csv) · [Replay](replay.py) · [Reference check](reference.py)
 
-## Playback results
+## Headless playback check
 
-![Playback comparison for default MPC, capped Ridge and capped LSTM](../../together/week3/playback.svg)
+[Fixed bitrate schedules](playback_inputs.csv) · [HTTP and decoder code](decode.py) · [Per-chunk measurements](decode_log.csv) · [Session comparison](decode_summary.csv)
+
+We selected all four test recordings where default MPC stalled in the original replay (006, 044, 088, 125) and the first test recording as a no-stall control (002). This deliberately selected stress test cannot estimate performance across the full test set.
+
+Each of ten concurrent runs downloaded 48 four-second H.264 segments over loopback HTTP. A Python server paced delivery against the original one-second throughput readings after the ten-sample history. FFmpeg decoded each complete segment to 40 YUV frames. A headless consumer read the frames at 10 fps with a queue of 14 segments. Startup ends when the first decoded segment is available. A later empty queue counts as one interruption, timed until the next decoded segment arrives.
+
+The bitrate choices were fixed from the simulator. This check measures the transfer and decode pipeline under those choices. It does not exercise an online DASH controller, a phone display or a live 4G connection. The test video, constant-rate encoding, local scheduling overhead and buffer implementation differ from Pensieve. The QoE proxy uses nominal Mbps summed over chunks, minus absolute changes in Mbps and 4.3 times startup plus subsequent wait seconds. It is a computed score, not a user rating.
+
+### Measured host timings
+
+[Headless playback protocol](../../student2/week3/README.md) · [Per-session results](../../student2/week3/decode_summary.csv) · [CPU benchmark](../../student4/week3/README.md) · [Plot code](../../together/week3/measurements.py)
+
+![Measured decoder waits and host CPU seconds](../../together/week3/measurements.svg)
+
+We replayed fixed bitrate schedules on the four traces where default MPC stalled in simulation and one control. Each run transferred and decoded 48 real video segments over a paced local connection. The table sums five sessions per schedule. Startup is separate from subsequent queue waits.
+
+| Fixed schedule | Startup (s) | Queue waits (s) | Empty events | QoE proxy | Simulated stalls (s) | Simulated QoE |
+|---|---:|---:|---:|---:|---:|---:|
+| Default MPC | 12.53 | 46.70 | 15 | 294.32 | 5.62 | 463.21 |
+| Capped LSTM | 12.56 | 29.86 | 9 | 317.38 | 1.79 | 430.46 |
+
+The capped schedule had shorter waits on four traces. The QoE ranking reversed relative to simulation on this subset. Different segment sizes, decoding overhead and concurrent host workloads limit comparisons. These timings cannot establish live player performance. The separate CPU benchmark recorded 3,840 updates. No device energy readings were available.
+
+### Reproduce the headless check
+
+Use FFmpeg with libx264 and Python with NumPy and pandas. This run used FFmpeg 7.1.6 and the local TeX Live MWE example movie, SHA-256 `6ae61bde7f8023c4cf1a2e7415f255d9548455d5d00bd1d7f785e9b8e8d6835b`. The [encoder](encode.sh) loops the silent video input and creates six 320 × 180 representations. No media files are distributed. Timings vary between runs.
+
+```bash
+bash student2/week3/encode.sh /usr/share/texlive/texmf-dist/tex/latex/mwe/example-movie.mp4 /tmp/fedstream-segments
+python -m student2.week3.decode /tmp/fedstream-segments
+python -m student2.week3.compare_decode
+```
+
+## Simulated playback results
+
+![Cumulative stalls and mean bitrate over 48 chunks for three policies](../../together/week3/playback.svg)
 
 | Player | Stall seconds | Stalls | Mean kbps | Switches | Total QoE |
 |---|---:|---:|---:|---:|---:|

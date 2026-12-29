@@ -2,15 +2,59 @@
 
 ## Week 3 results
 
+[Week 3 deliverables by student and verification instructions](together/week3/README.md#week-3-deliverables)
+
+### Five paired training runs
+
+Each seed used the same 95 training, 20 validation and 20 test recordings. The clients ran sequentially in software. The values below are means ± sample standard deviations across seeds 42–46. They describe variation in training on this split.
+
+| Training method | Fixed endpoint | Test RMSE (Mbps) | Test MAE (Mbps) |
+|---|---:|---:|---:|
+| Flower FedAvg | 30 rounds | 4.806 ± 0.029 | 2.774 ± 0.018 |
+| Centralized | 6 epochs | 4.673 ± 0.087 | 2.690 ± 0.060 |
+
+FedAvg averaged 0.133 Mbps higher test RMSE. The methods used different training budgets. This comparison cannot isolate the effect of federation.
+
+![FedAvg convergence across five seeds](student3/week3/seeds.svg)
+
+[Run code](student3/week3/repeat.py) · [Per-step statistics](student3/week3/convergence.csv) · [Analysis code](student3/week3/summarize.py)
+
+### Measured host timings
+
+[Headless playback protocol](student2/week3/README.md) · [Per-session results](student2/week3/decode_summary.csv) · [CPU benchmark](student4/week3/README.md) · [Plot code](together/week3/measurements.py)
+
+![Measured decoder waits and host CPU seconds](together/week3/measurements.svg)
+
+We replayed fixed bitrate schedules on the four traces where default MPC stalled in simulation and one control. Each run transferred and decoded 48 real video segments over a paced local connection. The table sums five sessions per schedule. Startup is separate from subsequent queue waits.
+
+| Fixed schedule | Startup (s) | Queue waits (s) | Empty events | QoE proxy | Simulated stalls (s) | Simulated QoE |
+|---|---:|---:|---:|---:|---:|---:|
+| Default MPC | 12.53 | 46.70 | 15 | 294.32 | 5.62 | 463.21 |
+| Capped LSTM | 12.56 | 29.86 | 9 | 317.38 | 1.79 | 430.46 |
+
+The capped schedule had shorter waits on four traces. The QoE ranking reversed relative to simulation on this subset. Different segment sizes, decoding overhead and concurrent host workloads limit comparisons. These timings cannot establish live player performance. The separate CPU benchmark recorded 3,840 updates. No device energy readings were available.
+
+### Original seed-42 results and trace-driven simulations
+
+Playback stalls and QoE below come from Pensieve replay. Charge states are simulated and joules are modeled from laptop measurements. The forecasts use cleaned Irish 4G recordings. Each client represents one recording.
+
+[Plotting code](together/week3/figures.py) · [Overview code](together/week3/report.py) · [Chunk inputs](student2/week3/playback_inputs.csv) · [Training rounds](student3/week3/full95.csv) · [Simulated slots](student4/week3/slot_totals.csv)
+
+To regenerate all 18 Matplotlib figures for Weeks 2 and 3 from the saved experiment logs, run [the plotting script](together/plot_results.py) from the repository root with NumPy, pandas and Matplotlib installed. It also rebuilds the Week 3 summary and paired CSVs.
+
+```bash
+python -m together.plot_results
+```
+
 [Team report and graphs](together/week3/README.md) · [Shared results](together/week3/results.csv) · [Reproduce in Colab](https://colab.research.google.com/github/nagnitin/FedStream/blob/main/together/week3/week3.ipynb)
 
 On 20 test recordings, capped LSTM forecasts reduced total stall time from 5.62 to 1.79 seconds. Two sessions improved and 18 tied. Mean bitrate and total QoE fell. With offline phones excluded, both scheduling policies completed 960 updates. Battery-aware selection avoided training unplugged phones at or below 40% but used more estimated training energy.
 
 [Prediction and INT8](student1/week3/README.md) · [Playback](student2/week3/README.md) · [FedAvg](student3/week3/README.md) · [Battery scheduling](student4/week3/README.md)
 
-### Playback across 20 sessions
+### Simulated playback across 20 sessions
 
-![Playback comparison for default MPC, capped Ridge and capped LSTM](together/week3/playback.svg)
+![Cumulative stalls and mean bitrate over 48 chunks for three policies](together/week3/playback.svg)
 
 | Player | Stall seconds | Stalls | Mean kbps | Switches | Total QoE |
 |---|---:|---:|---:|---:|---:|
@@ -34,14 +78,14 @@ The 10-second LSTM had the lowest validation RMSE. All six settings share 27,920
 
 The compression test uses the frozen Week 2 LSTM on 28,387 test windows. INT8 reduced storage by 54.3% and nearly doubled inference time on the test CPU.
 
-![LSTM storage and CPU inference time before and after quantization](together/week3/compression.svg)
+![FP32 and INT8 latency over five CPU timing trials](together/week3/compression.svg)
 
 | LSTM | Bytes | Median CPU time (ms) | Test RMSE (Mbps) | Test MAE (Mbps) |
 |---|---:|---:|---:|---:|
 | FP32 | 13,553 | 0.0959 | 4.6236 | 2.6145 |
 | INT8 | 6,189 | 0.1883 | 4.6286 | 2.6162 |
 
-### Federated learning across 95 phones
+### Federated learning across 95 simulated clients
 
 Test RMSE fell from 8.929 to 4.812 Mbps. The centralized model reached 4.658 Mbps in six epochs. The two training budgets differ.
 
@@ -61,7 +105,7 @@ Test RMSE fell from 8.929 to 4.812 Mbps. The centralized model reached 4.658 Mbp
 
 Both policies completed 960 updates. Battery-aware scheduling avoided all 276 low-charge updates seen under random selection. With full local training, estimated energy rose by 4.5%. Limiting each update to four batches reduced energy and increased forecast error.
 
-![Training energy and test error with full and limited local training](together/week3/energy.svg)
+![Estimated training energy and low-charge updates over 48 slots](together/week3/energy.svg)
 
 | Policy | Windows | Estimated training J | Test RMSE (Mbps) |
 |---|---:|---:|---:|
@@ -72,11 +116,19 @@ Both policies completed 960 updates. Battery-aware scheduling avoided all 276 lo
 
 ## Week 2 efficiency results
 
+[Training and forecast code](student1/week2/plots.py) · [Efficiency plotting code](together/week2/efficiency/graphs.py) · [Recorded predictions](student1/week2/search/trace.csv)
+
+The first plot shows how forecast error changes with the prediction horizon. The second compares 120 five-second forecasts with observed bandwidth on the first test sequence.
+
+![Error by horizon and observed versus predicted bandwidth](student1/week2/search/forecast.svg)
+
 **[Read the full efficiency comparison with graphs](together/week2/efficiency/README.md)** · [All 21 methods](together/week2/efficiency/comparison.csv)
 
 We added Ridge regression, ARIMA, a feed-forward network (MLP), a 1D CNN and a temporal convolutional network (TCN). The search LSTM achieved the lowest test RMSE at 4.624 Mbps. Ridge came close at 4.637 Mbps with 55 parameters instead of 2,717.
 
 On the laptop, Ridge took **0.0154 ms** per five-value forecast against **0.1308 ms** for the search LSTM. That is about **8.5 times faster** in these two trials. Estimated energy per forecast was 0.215 mJ for Ridge and 1.822 mJ for the search LSTM.
+
+![Training and validation loss by epoch for MLP, CNN and TCN](together/week2/efficiency/loss.svg)
 
 ![Accuracy versus prediction time](together/week2/efficiency/tradeoff.svg)
 

@@ -4,6 +4,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from .common import battery_slots
 
 OUT = Path(__file__).resolve().parent
 ROOT = OUT.parents[1]
@@ -39,69 +40,103 @@ def finish(fig, name):
     plt.close(fig)
 
 
-def bars(labels, series, colors, name):
-    fig, axes = plt.subplots(
-        1, len(series), figsize=(12, 3.1), sharey=True, layout="constrained"
-    )
-    for ax, (title, values, fmt) in zip(axes, series):
-        b = ax.barh(labels, values, color=colors, height=0.55)
-        ax.bar_label(b, labels=[format(v, fmt) for v in values], padding=5, fontsize=11)
-        ax.set_xlim(0, max(values) * 1.33)
-        ax.set_xticks([])
-        ax.set_title(title, fontsize=13, loc="left")
-        ax.spines["bottom"].set_visible(False)
-    axes[0].invert_yaxis()
-    finish(fig, name)
-
-
 def main():
     s1, s2, s3, s4 = [ROOT / f"student{i}/week3" for i in range(1, 5)]
-    play = (
-        pd.read_csv(s2 / "stalls.csv")
-        .groupby("mode")
-        .agg({"stall_s": "sum", "mean_kbps": "mean", "qoe": "sum"})
+    chunks = pd.read_csv(
+        s2 / ("chunks.csv" if (s2 / "chunks.csv").exists() else "playback_inputs.csv")
     )
-    p = play.loc[["default", "ridge_cap", "lstm_cap"]]
-    bars(
-        ["Default MPC", "Capped Ridge", "Capped LSTM"],
-        [
-            ("Total stalls (s)", p.stall_s, ".2f"),
-            ("Mean bitrate (kbps)", p.mean_kbps, ",.0f"),
-            ("Total QoE", p.qoe, ",.1f"),
-        ],
-        [NAVY, BLUE, TEAL],
-        "playback",
+    sessions = pd.read_csv(s2 / "stalls.csv")
+    fig, axes = plt.subplots(2, 1, figsize=(12, 6), sharex=True, layout="constrained")
+    for mode, label, color, style in [
+        ("default", "Default MPC", NAVY, "-"),
+        ("ridge_cap", "Capped Ridge", BLUE, "--"),
+        ("lstm_cap", "Capped LSTM", TEAL, "-."),
+    ]:
+        part = chunks[chunks["mode"] == mode]
+        by_chunk = part.groupby("chunk")
+        stalls = by_chunk.rebuf_s.sum()
+        stalls.loc[1] = 0  # Initial buffering is startup.
+        np.testing.assert_allclose(
+            stalls.sum(), sessions.loc[sessions["mode"] == mode, "stall_s"].sum()
+        )
+        axes[0].step(
+            stalls.index,
+            stalls.cumsum(),
+            where="post",
+            color=color,
+            label=label,
+            ls=style,
+            lw=2.3,
+        )
+        rates = by_chunk.kbps.mean()
+        axes[1].plot(rates.index, rates, color=color, ls=style, lw=2)
+    axes[0].set(
+        ylabel="Total stall time (s)", title="Cumulative rebuffering across 20 sessions"
     )
-    q = (
-        pd.read_csv(s1 / "quantization.csv")
-        .set_index("model")
-        .loc[["lstm", "lstm_int8"]]
+    axes[0].margins(y=0.24)
+    axes[0].legend(frameon=False, ncol=3, loc="upper left")
+    axes[1].set(
+        xlabel="Video chunk",
+        ylabel="Mean bitrate (kbps)",
+        xlim=(1, 48),
+        xticks=[1, 8, 16, 24, 32, 40, 48],
     )
-    bars(
-        ["FP32", "INT8"],
-        [
-            ("Model size (bytes)", q.bytes, ",.0f"),
-            ("Latency (ms)", q.median_ms, ".4f"),
-            ("Test RMSE (Mbps)", q.rmse, ".4f"),
-        ],
-        [BLUE, TEAL],
-        "compression",
+    for ax in axes:
+        ax.grid(alpha=0.3)
+    finish(fig, "playback")
+
+    q = pd.read_csv(s1 / "quantization.csv").set_index("model")
+    fig, ax = plt.subplots(figsize=(11, 3.5), layout="constrained")
+    for model, label, color in [("lstm", "FP32", BLUE), ("lstm_int8", "INT8", TEAL)]:
+        samples = q.loc[model, [f"ms{i}" for i in range(1, 6)]].to_numpy(dtype=float)
+        np.testing.assert_allclose(np.median(samples), q.loc[model, "median_ms"])
+        ax.plot(
+            range(1, 6),
+            samples,
+            "o-",
+            color=color,
+            label=f"{label} · median {np.median(samples):.4f} ms",
+            lw=2,
+        )
+        ax.axhline(np.median(samples), color=color, ls=":", alpha=0.65)
+    ax.set(
+        title="CPU inference time over five timing trials",
+        xlabel="Trial",
+        xticks=range(1, 6),
+        ylabel="Latency (ms)",
+        ylim=(0, None),
     )
-    day = pd.concat(
-        [
-            pd.read_csv(s4 / f).set_index("policy").loc[["random", "aware"]]
-            for f in ["scheduler.csv", "budget.csv"]
-        ]
+    ax.grid(axis="y", alpha=0.25)
+    ax.legend(frameon=False, ncol=2, loc="lower center")
+    finish(fig, "compression")
+
+    battery = battery_slots(s4)
+    totals = pd.read_csv(s4 / "scheduler.csv").set_index("policy")
+    fig, axes = plt.subplots(1, 2, figsize=(12, 3.8), layout="constrained")
+    for policy, label, color in [
+        ("random", "Random", BLUE),
+        ("aware", "Battery-aware", TEAL),
+    ]:
+        part = battery[battery.policy == policy]
+        low = part.low
+        energy = part.groupby("round").training_J.sum().cumsum()
+        count = low.groupby(part["round"]).sum().cumsum()
+        np.testing.assert_allclose(
+            [energy.iloc[-1], count.iloc[-1]],
+            totals.loc[policy, ["training_J", "low_charge_updates"]].to_numpy(
+                dtype=float
+            ),
+        )
+        for ax, values in zip(axes, [energy, count]):
+            ax.plot(values.index, values, color=color, label=label, lw=2.3)
+            ax.set(xlabel="Half-hour slot", xticks=[1, 12, 24, 36, 48])
+            ax.grid(alpha=0.25)
+    axes[0].set(title="Estimated training energy", ylabel="Cumulative energy (J)")
+    axes[1].set(
+        title="Unplugged training at or below 40% charge", ylabel="Cumulative updates"
     )
-    bars(
-        ["Random · full", "Aware · full", "Random · 4 batches", "Aware · 4 batches"],
-        [
-            ("Estimated training energy (J)", day.training_J, ".2f"),
-            ("Test RMSE (Mbps)", day.rmse, ".3f"),
-        ],
-        [BLUE, TEAL, BLUE, TEAL],
-        "energy",
-    )
+    axes[0].legend(frameon=False)
+    finish(fig, "energy")
     full = pd.read_csv(s3 / "full95.csv")
     control = pd.read_csv(s3 / "rounds.csv").query("policy=='central95'").iloc[-1]
     fig, axes = plt.subplots(1, 2, figsize=(12, 3.8), layout="constrained")
