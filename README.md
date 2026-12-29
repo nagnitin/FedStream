@@ -4,7 +4,7 @@
 
 [Team report and graphs](together/week3/README.md) · [Shared results](together/week3/results.csv) · [Reproduce in Colab](https://colab.research.google.com/github/nagnitin/FedStream/blob/main/together/week3/week3.ipynb)
 
-Across 20 replay sessions, default MPC stalled for 5.62 seconds in total. The plain LSTM and Ridge forecasts selected higher bitrates but caused more stalls. The 95-client Flower run reached 4.812 Mbps test RMSE. Battery-aware selection avoided failed invitations in one simulated day while increasing total estimated training energy.
+On 20 test recordings, capped LSTM forecasts reduced total stall time from 5.62 to 1.79 seconds. Two sessions improved and 18 tied. Mean bitrate and total QoE fell. With offline phones excluded, both scheduling policies completed 960 updates. Battery-aware selection avoided training unplugged phones at or below 40% but used more estimated training energy.
 
 [Prediction and INT8](student1/week3/README.md) · [Playback](student2/week3/README.md) · [FedAvg](student3/week3/README.md) · [Battery scheduling](student4/week3/README.md)
 

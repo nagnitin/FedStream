@@ -1,6 +1,7 @@
 """Export the frozen Week 2 checkpoints and test dynamic quantization and history."""
 
 import statistics, time
+from .checkpoint import quantized, save_int8, restore
 import torch, numpy as np
 from torch import nn
 from student1.week2.alternatives import load
@@ -27,15 +28,20 @@ def export():
             stamp=stamp,
             mbps=predict(m, x).numpy(),
         )
-    models["lstm_int8"] = torch.ao.quantization.quantize_dynamic(
-        models["lstm"], {nn.LSTM, nn.Linear}, dtype=torch.qint8
-    )
+    models["lstm_int8"] = quantized(models["lstm"])
     rows = []
     for name in ["lstm", "lstm_int8"]:
         m = models[name]
         path = OUT / "models" / (name + ".pt")
         path.parent.mkdir(exist_ok=True)
-        torch.save(m.state_dict(), path)
+        int8 = name == "lstm_int8"
+        if int8:
+            save_int8(m, path)
+        else:
+            torch.save(m.state_dict(), path)
+        restored = restore(path, int8)
+        torch.testing.assert_close(predict(restored, x), predict(m, x), rtol=0, atol=0)
+        m = restored
         rmse, mae = metrics(predict(m, x), y)
         times = []
         for i in range(6):

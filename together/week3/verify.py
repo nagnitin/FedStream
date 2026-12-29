@@ -1,12 +1,63 @@
 """Check the independently saved outputs after training and replay."""
 
 import json
+from student1.week3.checkpoint import restore, quantized
+from student2.week3.replay import MODES
 import numpy as np, pandas as pd, torch
 from student1.week2.train import dataset, predict
 from student1.week2.alternatives import load
 from student1.week2.search_models import Network, metrics
 from student3.week2.phones import load_phone
 from .common import ROOT
+
+
+def check_plan(q, mode, phone, parts, forecasts):
+    """Reconstruct causal planning inputs from byte counts, delays and archive rows."""
+    observed = []
+    base = []
+    model = []
+    buf = 0
+
+    def discount(series):
+        ratios = [
+            abs(estimate / actual - 1)
+            for estimate, actual in zip(series[:-1], observed[1:])
+        ]
+        return series[-1] / (1 + max(ratios[-5:], default=0))
+
+    for row in q.itertuples():
+        elapsed = row.delay_ms / 1000
+        assert abs(row.rebuf_s - max(0, elapsed - buf)) < 1e-8
+        buf = max(0, buf - elapsed) + 4
+        if buf > 60:
+            buf -= np.ceil((buf - 60) * 2) / 2
+        assert abs(buf - row.buffer_s) < 1e-8
+        if row.chunk == 48:
+            break
+        if mode == "BB":
+            expected = [300, 750, 1200, 1850, 2850, 4300][
+                int(np.clip((buf - 5) / 2, 0, 5))
+            ]
+            assert q.iloc[row.chunk].kbps == expected
+            continue
+        observed.append(row.size_bytes / (elapsed * 1e6))
+        base.append(1 / np.mean(1 / np.array(observed[-5:])))
+        expected = base[-1] if mode == "harmonic" else discount(base)
+        name = mode.split("_")[0]
+        if name in forecasts:
+            stamp = parts[row.segment][9 + int(row.network_s)][0].isoformat()
+            assert stamp == row.input_end
+            model.append(
+                max(
+                    0.001,
+                    forecasts[name][phone, row.segment, stamp].astype(float).mean(),
+                )
+                / 8
+            )
+            expected = model[-1] if name == mode else discount(model)
+        if mode.endswith("_cap"):
+            expected = min(expected, discount(base), observed[-1])
+        np.testing.assert_allclose(row.next_MBps, expected, rtol=1e-8, atol=1e-12)
 
 
 def main():
@@ -71,14 +122,64 @@ def main():
             day[day.policy == policy].reset_index(drop=True),
             check_dtype=False,
         )
+    for row in pd.read_csv(d / "scheduler.csv").itertuples():
+        arm = day[day.policy == row.policy]
+        completed = arm[arm.status == "trained"]
+        assert len(completed) == 960
+        assert arm.loc[arm.online == 0, "status"].eq("idle").all()
+        assert row.offline_slots == (arm.online == 0).sum()
+        assert (
+            row.low_charge_updates
+            == ((completed.before <= 40) & (completed.charging == 0)).sum()
+        )
+        assert row.clients == completed.phone.nunique()
+        assert row.windows == train.loc[completed.phone, "windows"].sum()
+        assert np.isclose(row.mean_final_pct, arm[arm["round"] == 48].after.mean())
+        control = Day(train.windows.to_dict(), row.policy, zero_cost=True)
+        for i in range(1, 49):
+            control.tick(i)
+        assert row.zero_cost_dropouts == sum(
+            t["status"] == "dropout" for t in control.history
+        )
+        assert np.isclose(
+            row.mean_net_cost_pp,
+            np.mean([b.battery_level for b, _, _ in control.states.values()])
+            - row.mean_final_pct,
+        )
+        end = logs[logs.policy == row.policy].iloc[-1]
+        np.testing.assert_allclose([row.rmse, row.mae], [end.rmse, end.mae])
     assert day.after.between(0, 100).all()
+    bounded = pd.read_csv(d / "budget_rounds.csv")
+    from student4.week3.scheduler import step_joules
+
+    for row in pd.read_csv(d / "budget.csv").itertuples():
+        sub = bounded[bounded.policy == row.policy]
+        assert list(sub["round"]) == list(range(1, 49))
+        assert row.completed == 960 and row.dropouts == 0
+        counts = []
+        for old, new in zip(
+            logs[logs.policy == row.policy].itertuples(), sub.itertuples(), strict=True
+        ):
+            sizes = train.loc[old.phones.split(), "windows"].clip(upper=1024)
+            assert sizes.sum() == new.windows
+            counts.extend(sizes)
+        assert row.windows == sum(counts)
+        assert np.isclose(
+            row.training_J, sum(np.ceil(np.array(counts) / 256)) * step_joules()
+        )
+        np.testing.assert_allclose([row.rmse, row.mae], [new.rmse, new.mae])
     for r in pd.read_csv(a / "quantization.csv").itertuples():
-        m = load("LSTM")
-        if r.model == "lstm_int8":
-            m = torch.ao.quantization.quantize_dynamic(
-                m, {torch.nn.LSTM, torch.nn.Linear}, dtype=torch.qint8
-            )
+        int8 = r.model == "lstm_int8"
         file = a / "models" / (r.model + ".pt")
+        m = restore(file, int8)
+        reference = load("LSTM")
+        if int8:
+            reference = quantized(reference)
+            assert all(
+                w.dtype == torch.qint8
+                for w in [*m.core.get_weight().values(), m.head[0].weight()]
+            )
+        torch.testing.assert_close(predict(m, x), predict(reference, x), rtol=0, atol=0)
         assert file.stat().st_size == r.bytes
         np.testing.assert_allclose(
             metrics(predict(m, x), y), [r.rmse, r.mae], rtol=1e-5
@@ -96,10 +197,11 @@ def main():
             forecasts[name] = dict(zip(ids, p))
     chunks = pd.read_csv(b / "chunks.csv")
     scores = pd.read_csv(b / "stalls.csv")
-    assert len(scores) == 80 and len(chunks) == 3840
+    assert len(scores) == 20 * len(MODES) and len(chunks) == len(scores) * 48
+    assert set(scores.phone) == set(clients.query("split=='test'").index)
     for p, group in scores.groupby("phone"):
         assert clients.loc[p, "split"] == "test"
-        assert set(group["mode"]) == {"BB", "default", "lstm", "ridge"}
+        assert set(group["mode"]) == set(MODES)
         assert group.startup_s.nunique() == 1
         parts = load_phone(p)
         for r in group.itertuples():
@@ -117,18 +219,7 @@ def main():
                     (q.kbps.sum() - delta.sum()) / 1000 - 4.3 * q.rebuf_s.sum(),
                 ],
             )
-            if r.mode in forecasts:
-                for t in q.iloc[:-1].itertuples():
-                    stamp = parts[t.segment][9 + int(t.network_s)][0].isoformat()
-                    assert stamp == t.input_end
-                    np.testing.assert_allclose(
-                        t.next_MBps,
-                        max(
-                            0.001,
-                            forecasts[r.mode][p, t.segment, stamp].astype(float).mean(),
-                        )
-                        / 8,
-                    )
+            check_plan(q, r.mode, p, parts, forecasts)
     print(
         "PASS: FedAvg checkpoints, rounds, eligibility, day logs, forecast alignment, units and playback totals"
     )

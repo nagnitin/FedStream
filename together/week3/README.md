@@ -1,10 +1,10 @@
 # Week 3 · What happened when the player used the forecasts?
 
-**Default MPC had the fewest interruptions.** Directly feeding the trained forecasts into MPC increased average bitrate and rebuffering. The planned reduction in stalls remains unproven.
+**Capped LSTM reduced total rebuffering by 3.83 seconds over 20 sessions.** Two phones improved, 18 tied. Average bitrate fell 2.72% and total QoE fell 97.35 points compared with default MPC. Treat this as an exploratory trade-off on previously inspected test data.
 
 [Results CSV](results.csv) · [Colab notebook](https://colab.research.google.com/github/nagnitin/FedStream/blob/main/together/week3/week3.ipynb) · [Week 2](../week2/README.md)
 
-![Test errors by round, playback stalls, bitrate and completed updates](week3.svg)
+![Test errors by round, playback stalls, bitrate and low-charge updates](week3.svg)
 
 ## Playback
 
@@ -13,18 +13,24 @@ Totals across 20 equal-length video sessions. Mean bitrate averages 960 chunks p
 | Player | Stall seconds | Stalls | Mean kbps | Switches | Total QoE |
 |---|---:|---:|---:|---:|---:|
 | Buffer-based | 16.76 | 7 | 3,415 | 231 | 2,728.62 |
-| Default MPC | 5.62 | 5 | 3,337 | 128 | 2,769.58 |
-| MPC + LSTM | 163.73 | 47 | 3,686 | 142 | 2,378.33 |
-| MPC + Ridge | 278.55 | 92 | 3,804 | 144 | 1,996.85 |
+| Harmonic | 152.31 | 42 | 3,629 | 118 | 2,443.94 |
+| Default MPC (guarded harmonic) | 5.62 | 5 | 3,337 | 128 | 2,769.58 |
+| Capped harmonic | 5.62 | 5 | 3,337 | 128 | 2,769.58 |
+| Plain LSTM | 163.73 | 47 | 3,686 | 142 | 2,378.33 |
+| Guarded LSTM | 7.93 | 2 | 3,384 | 143 | 2,763.65 |
+| Capped LSTM | 1.79 | 3 | 3,247 | 146 | 2,672.23 |
+| Plain Ridge | 278.55 | 92 | 3,804 | 144 | 1,996.85 |
+| Guarded Ridge | 25.25 | 7 | 3,403 | 139 | 2,710.85 |
+| Capped Ridge | 4.32 | 6 | 3,283 | 139 | 2,704.76 |
 
-Default Pensieve MPC already guards against recent overestimates. The two plain centralized forecast variants replace that guarded estimate. A fair follow-up should compare the same forecasts with and without the guard. The replay does not test federated playback yet.
+Guarded estimates use each estimator's own completed-transfer errors. The cap also limits planning to the guarded harmonic rate and latest measured transfer. The [paired comparison](paired.csv) includes all modes. The two original plain models still stall more than default. See the [prior run](https://github.com/nagnitin/FedStream/tree/2f43861/together/week3) for the original figures. Playback here uses centralized forecasts.
 
 ## Findings by student
 
-1. [Forecasting](../../student1/week3/README.md) · A 10-second LSTM had the lowest validation error across six history/model settings. Dynamic INT8 reduced stored size by 45.4% but increased latency on this CPU.
-2. [Streaming](../../student2/week3/README.md) · Four players produced 80 per-phone records and 3,840 chunk decisions. The independent pinned MPC replay matched all 48 chunks on the reference phone.
+1. [Forecasting](../../student1/week3/README.md) · A 10-second LSTM had the lowest validation error across six history/model settings. Dynamic INT8 reduced stored size by 54.3% but increased latency on this CPU.
+2. [Streaming](../../student2/week3/README.md) · Ten modes produced 200 per-phone records and 9,600 chunk records. The independent pinned MPC replay matched all 48 chunks on the reference phone.
 3. [Federation](../../student3/week3/README.md) · Full 95-phone FedAvg reached 4.812 Mbps test RMSE after 30 rounds versus 4.658 for the fresh six-epoch centralized control. A separate 20-client pilot covers the original plan.
-4. [Battery](../../student4/week3/README.md) · Across a simulated day, the scheduling rule reduced failed invitations from 60 to zero. Test RMSE changed from 4.842 to 4.790 Mbps. More completed work raised estimated training energy by 11.6%.
+4. [Battery](../../student4/week3/README.md) · Both policies now exclude offline phones. Both completed 960 updates with zero dropouts. Aware avoided 276 low-charge updates and used 4.5% more estimated training energy. A four-batch limit reduced its estimated cost from 199.36 to 126.90 J but raised test RMSE from 4.790 to 5.301 Mbps.
 
 These are single-seed results on the fixed 95/20/20 split. The original Week 2 tables are preserved. The quantization rows are in this week's results sheet. Device measurements, five-fold evaluation and safety margins are outside this run.
 
@@ -39,6 +45,8 @@ python -m student1.week3.predictors
 python -m student2.week3.replay
 python -m student3.week3.flower_lstm
 python -m student4.week3.scheduler
+python -m student4.week3.budget
+python -m unittest discover -s tests
 python -m together.week3.verify
 python -m student2.week3.reference
 python -m together.week3.report

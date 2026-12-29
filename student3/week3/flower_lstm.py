@@ -8,7 +8,7 @@ from student3.week2.phones import assignments, windows, load_phone
 from student1.week2.search_models import Network, metrics
 from student1.week2.train import dataset, predict
 
-from student4.week3.scheduler import Day
+from student4.week3.scheduler import Day, summarize
 from together.week3.common import ROOT, save
 
 OUT = ROOT / "student3/week3"
@@ -20,12 +20,12 @@ def start():
     return Network("LSTM", 24)
 
 
-def train(model, data, seed):
+def train(model, data, seed, limit=None):
     model.train()
     opt = torch.optim.Adam(model.parameters(), lr=0.005)
-    for idx in torch.randperm(
-        len(data), generator=torch.Generator().manual_seed(seed)
-    ).split(256):
+    for idx in torch.randperm(len(data), generator=torch.Generator().manual_seed(seed))[
+        :limit
+    ].split(256):
         opt.zero_grad()
         loss = (model(data[idx, :10]) - data[idx, 10:]).square().mean()
         loss.backward()
@@ -44,10 +44,11 @@ class Phone(NumPyClient):
                 zip(model.state_dict(), map(torch.from_numpy, parameters), strict=True)
             )
         )
-        train(model, self.data, config["round"] * 1000 + self.num)
+        limit = min(len(self.data), config.get("limit", len(self.data)))
+        train(model, self.data, config["round"] * 1000 + self.num, limit)
         return (
             [v.numpy().copy() for v in model.state_dict().values()],
-            len(self.data),
+            limit,
             {},
         )
 
@@ -114,10 +115,7 @@ def main(full=False):
                 dict(
                     policy=name,
                     rounds=rounds,
-                    completed=sum(a["status"] == "trained" for a in day.history),
-                    dropouts=sum(a["status"] == "dropout" for a in day.history),
-                    training_J=sum(a["training_J"] for a in day.history),
-                    training_pp=sum(a["training_J"] for a in day.history) / 554.4,
+                    **summarize(day, {p: len(c.data) for p, c in clients.items()}),
                     **score(model)
                 )
             )

@@ -47,6 +47,20 @@ def forecasts(name):
         )
 
 
+MODES = (
+    "BB",
+    "harmonic",
+    "default",
+    "ridge",
+    "lstm",
+    "ridge_guard",
+    "lstm_guard",
+    "harmonic_cap",
+    "ridge_cap",
+    "lstm_cap",
+)
+
+
 def play(env, p, segment, rows, mode, lookup, log):
     # Reserve the first ten complete samples for history. Index 1 covers (0,1].
     speeds = [0] + [v for _, v in rows[10:]]
@@ -54,6 +68,8 @@ def play(env, p, segment, rows, mode, lookup, log):
     sizes = np.array(list(sim.video_size.values()))
     q = prev = 1
     obs, errors, reb, rates = [], [], [], []
+    model_errors = []
+    previous_model = None
     for k in range(1, 49):
         delay, _, buf, stall, size, _, end, _ = sim.get_video_chunk(q)
         assert end == (k == 48)
@@ -66,6 +82,7 @@ def play(env, p, segment, rows, mode, lookup, log):
             chunk=k,
             kbps=rates[-1],
             delay_ms=delay,
+            size_bytes=size,
             buffer_s=buf,
             rebuf_s=stall,
             network_s="",
@@ -85,11 +102,21 @@ def play(env, p, segment, rows, mode, lookup, log):
         obs.append(size / delay / 1000)
         errors.append(abs(prev - obs[-1]) / obs[-1] if k > 1 else 0)
         prev = 1.0 / (sum(1.0 / float(v) for v in obs[-5:]) / len(obs[-5:]))
-        estimate = prev / (1 + max(errors[-5:]))
+        guarded = prev / (1 + max(errors[-5:]))
+        estimate = prev if mode == "harmonic" else guarded
         if lookup is not None:
             stamp = rows[9 + int(clock)][0].isoformat()
             row["input_end"] = stamp
             estimate = bandwidth(lookup[p, segment, stamp].tolist(), estimate)
+            # Score only a prediction issued before the completed transfer.
+            model_errors.append(
+                0 if previous_model is None else abs(previous_model - obs[-1]) / obs[-1]
+            )
+            previous_model = estimate
+            if mode.endswith(("_guard", "_cap")):
+                estimate /= 1 + max(model_errors[-5:])
+        if mode.endswith("_cap"):
+            estimate = min(estimate, guarded, obs[-1])
         row["next_MBps"] = estimate
         q = choose(sizes, k, buf, q, estimate)
     delta = np.abs(np.diff(rates))
@@ -108,12 +135,8 @@ def play(env, p, segment, rows, mode, lookup, log):
 
 def main():
     results, log = [], []
-    modes = {
-        "BB": None,
-        "default": None,
-        "ridge": forecasts("ridge"),
-        "lstm": forecasts("lstm"),
-    }
+    tables = {name: forecasts(name) for name in ("ridge", "lstm")}
+    modes = {mode: tables.get(mode.split("_")[0]) for mode in MODES}
     with tempfile.TemporaryDirectory() as d:
         env = engine(Path(d))
         for p, (_, group) in assignments().items():

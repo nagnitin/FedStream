@@ -35,11 +35,29 @@ def main():
         history.set_index(["model", "seconds"])[["validation_rmse", "rmse", "mae"]],
     )
     add("playback", stalls)
+    paired = pd.read_csv(b / "stalls.csv").pivot(
+        index="phone", columns="mode", values="stall_s"
+    )
+    diff = paired.subtract(paired["default"], axis=0)
+    comparisons = pd.DataFrame(
+        dict(
+            improved=(diff < -1e-9).sum(),
+            tied=(diff.abs() <= 1e-9).sum(),
+            worse=(diff > 1e-9).sum(),
+            stall_delta_s=diff.sum(),
+            bitrate_delta_pct=100
+            * (stalls.mean_kbps / stalls.loc["default", "mean_kbps"] - 1),
+            qoe_delta=stalls.qoe - stalls.loc["default", "qoe"],
+        )
+    )
+    comparisons.to_csv(OUT / "paired.csv")
+    add("vs_default", comparisons)
     add(
         "training",
         logs.groupby("policy").last()[["round", "rmse", "mae", "validation_rmse"]],
     )
     add("day", sched)
+    add("four_batch_limit", pd.read_csv(d / "budget.csv").set_index("policy"))
     save(OUT / "results.csv", rows)
     plt.rcParams.update(
         {
@@ -50,7 +68,7 @@ def main():
         }
     )
     colors = ["#24588a", "#ce632e", "#008678", "#735595"]
-    fig, axes = plt.subplots(2, 2, figsize=(11, 7), layout="constrained")
+    fig, axes = plt.subplots(2, 2, figsize=(13, 9), layout="constrained")
     ax, ay, az, aw = axes.flat
     for color, name in zip(colors, ["full", "pilot", "random", "aware"]):
         part = logs[logs.policy == name]
@@ -63,24 +81,48 @@ def main():
         (ay, "stall_s", "Interruptions after startup", "Total seconds"),
         (az, "mean_kbps", "Video quality", "Mean kbps"),
     ]:
-        bars = axis.bar(
-            ["BB", "Default MPC", "LSTM", "Ridge"], stalls[key], color=colors
+        order = [
+            "BB",
+            "harmonic",
+            "default",
+            "harmonic_cap",
+            "lstm",
+            "lstm_guard",
+            "lstm_cap",
+            "ridge",
+            "ridge_guard",
+            "ridge_cap",
+        ]
+        labels = [
+            "BB",
+            "Harmonic",
+            "Default MPC",
+            "Harmonic cap",
+            "LSTM",
+            "LSTM guard",
+            "LSTM cap",
+            "Ridge",
+            "Ridge guard",
+            "Ridge cap",
+        ]
+        bars = axis.barh(
+            labels,
+            stalls.loc[order, key],
+            color=[colors[i] for i in [3, 0, 0, 0, 1, 1, 1, 2, 2, 2]],
         )
-        axis.bar_label(bars, fmt="%.1f")
-        axis.set(title=title, ylabel=unit, ylim=(0, 1.16 * stalls[key].max()))
+        axis.invert_yaxis()
+        axis.bar_label(bars, fmt="%.2f" if key == "stall_s" else "%.0f", padding=3)
+        axis.set(title=title, xlabel=unit, xlim=(0, 1.24 * stalls[key].max()))
     bat = pd.read_csv(d / "battery.csv")
     for color, arm in zip(colors, ["random", "aware"]):
-        dist = (
-            bat[bat.policy == arm]
-            .groupby("round")
-            .status.apply(lambda x: (x == "trained").sum())
-        )
+        sub = bat[bat.policy == arm]
+        low = (sub.before <= 40) & (sub.charging == 0) & (sub.status == "trained")
+        dist = low.groupby(sub["round"]).sum().cumsum()
         aw.plot(dist.index, dist.values, label=arm, color=color)
     aw.set(
-        title="Completed client updates",
+        title="Unplugged updates at or below 40%",
         xlabel="Half-hour slot",
-        ylabel="Clients",
-        ylim=(0, 22),
+        ylabel="Cumulative count",
     )
     aw.legend(frameon=False)
     fig.savefig(OUT / "week3.svg", metadata={"Date": None})

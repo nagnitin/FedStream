@@ -1,11 +1,24 @@
-# Student 4 · Battery-aware selection
+# Student 4 · Availability, charge and training cost
 
-[Team report](../../together/week3/README.md) · [Day simulator](scheduler.py) · [Comparison](scheduler.csv)
+[Team report](../../together/week3/README.md) · [Day simulator](scheduler.py) · [Comparison](scheduler.csv) · [Compute limit](budget.py) · [Budget results](budget.csv)
 
-The Week 1 battery model advances 48 half-hour slots starting at 08:00. The 95 training phones share identical starting states and charge patterns between policies. The other 40 phones receive idle-only trajectories and never train. Seed 42 draws initial charge uniformly from 15–100%, background use of 0.8–2.2 percentage points per slot, and charging starting at slot index 24–35 for 8–14 slots at 12 points per slot. These are synthetic scenarios.
+The Week 1 model advances 48 half-hour slots from 08:00. The 95 training phones have paired starting states, charge patterns and random order (1200 + round). The other 40 phones have idle-only trajectories. Seed 42 draws initial charge uniformly from 15–100%, background use of 0.8–2.2 percentage points per slot, and a charging start at slot index 24–35 for 8–14 slots at 12 points per slot.
 
-Each slot uses the same shuffled order in both arms (seed 1200 + round). Random invites 20 without checking charge. Aware invites up to 20 charging phones or phones strictly above 40%. A powered-off phone can receive a random invitation. Failure to power an attempted update counts as a dropout, with no replacement. The 60 random failures affected 26 distinct phones. These failures largely reflect assumed background use. No training-induced battery savings can be inferred.
+## What changed
 
-The proxy for one completed epoch is the number of 256-window batches rounded up times 0.03661 J, from the two Week 2 laptop LSTM update trials. The last partial batch counts as a full one. A 4,000 mAh, 3.85 V battery stores 55,440 J. The training_pp column sums percentage points across phones. Costs exclude failed work, communication and idle use. The simulator includes background drain and charging separately.
+The [original comparison](https://github.com/nagnitin/FedStream/blob/2f43861/student4/week3/scheduler.csv) recorded 60 failed random invitations even with training drain set to zero. Both arms now check whether charge after background use and charger input is positive before inviting anyone. This assumes availability is observable. Random takes the first 20 available phones. Aware also requires charging or initial charge strictly above 40%. A dropout means an invited phone lacked enough energy to finish training. Partial work is charged up to available energy.
 
-Aware completed 960 updates versus 900 for random. It used 199.36 vs 178.71 estimated training joules across the fleet. Mean final charge was about 85.56% for both policies. These values are estimates under one schedule, without a device power measurement.
+Both policies excluded 338 offline phone-slots and completed 960 updates with zero dropouts. Across those updates, random involved 95 clients and aware involved 94. Each had zero failures under the zero-cost control. Aware avoided 276 unplugged low-charge updates but processed more windows. Its higher estimated energy does not support a battery-saving claim.
+
+| Policy | Windows | Estimated training J | Test RMSE (Mbps) |
+|---|---:|---:|---:|
+| Random | 1,204,779 | 190.76 | 4.844 |
+| Aware | 1,261,450 | 199.36 | 4.790 |
+| Random, four batches | 826,322 | 127.23 | 5.431 |
+| Aware, four batches | 827,609 | 126.90 | 5.301 |
+
+The optional [paired runs](budget_rounds.csv) keep exactly the same invitations, seeds and local shuffle, taking at most 1,024 windows per update. Flower weights by windows actually used. The energy reduction comes from doing less work. Error increased in both cases.
+
+## Accounting
+
+Each 256-window batch costs about 0.03661 J using the two Week 2 laptop update trials. A final partial batch counts as full. A synthetic 4,000 mAh, 3.85 V battery stores 55,440 J. training_pp sums training energy in percentage points across phones. mean_net_cost_pp measures the average end-of-day charge difference against a zero-training-cost run after charging and saturation. The tiny differences are model outputs. Radio traffic and direct handset power measurements are outside this simulation.

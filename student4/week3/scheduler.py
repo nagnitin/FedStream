@@ -19,10 +19,11 @@ def step_joules():
 
 
 class Day:
-    def __init__(self, sizes, policy):
+    def __init__(self, sizes, policy, *, zero_cost=False):
         rng = random.Random(42)
         self.policy = policy
-        self.cost = {p: math.ceil(n / 256) * step_joules() for p, n in sizes.items()}
+        unit = 0 if zero_cost else step_joules()
+        self.cost = {p: math.ceil(n / 256) * unit for p, n in sizes.items()}
         self.states = {}
         self.history = []
         for i, p in enumerate(sizes):
@@ -47,7 +48,12 @@ class Day:
             b.is_charging = start <= r - 1 < start + length
             eligible = self.policy == "random" or b.is_charging or b.battery_level > 40
             before = b.battery_level
-            status = b.advance_round(eligible and len(selected) < 20)
+            # A phone with no power after background use cannot accept an invitation.
+            available = (
+                before + (b.charge_per_round if b.is_charging else 0) - b.idle_drain
+            )
+            online = available > 0
+            status = b.advance_round(online and eligible and len(selected) < 20)
             if status != "idle":
                 selected.append(p)
             if status == "trained":
@@ -59,12 +65,45 @@ class Day:
                     phone=p,
                     before=before,
                     charging=int(b.is_charging),
+                    online=int(online),
                     status=status,
                     after=b.battery_level,
-                    training_J=self.cost[p] if status == "trained" else 0,
+                    training_J=(
+                        min(self.cost[p], available * 554.4) if status != "idle" else 0
+                    ),
                 )
             )
         return trained
+
+
+def summarize(day, sizes):
+    baseline = Day(sizes, day.policy, zero_cost=True)
+    for r in range(1, 49):
+        baseline.tick(r)
+    history = day.history
+    successful = [a for a in history if a["status"] == "trained"]
+    joules = sum(a["training_J"] for a in history)
+    return dict(
+        completed=len(successful),
+        dropouts=sum(a["status"] == "dropout" for a in history),
+        offline_slots=sum(1 - a["online"] for a in history),
+        zero_cost_dropouts=sum(a["status"] == "dropout" for a in baseline.history),
+        low_charge_updates=sum(
+            a["before"] <= 40 and not a["charging"] for a in successful
+        ),
+        clients=len(set(a["phone"] for a in successful)),
+        windows=sum(sizes[a["phone"]] for a in successful),
+        training_J=joules,
+        training_pp=joules / 554.4,
+        joules_per_update=joules / len(successful),
+        mean_final_pct=sum(b.battery_level for b, _, _ in day.states.values())
+        / len(sizes),
+        mean_net_cost_pp=sum(
+            baseline.states[p][0].battery_level - day.states[p][0].battery_level
+            for p in sizes
+        )
+        / len(sizes),
+    )
 
 
 def held_out_day():
