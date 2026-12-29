@@ -1,5 +1,7 @@
 # Student 3 · Flower on real recordings
 
+[Matplotlib source](../../together/week3/figures.py) · [Rebuild both weeks](../../together/plot_results.py)
+
 [Team report](../../together/week3/README.md) · [Training code](flower_lstm.py) · [95-client rounds](full95.csv) · [Pilot, controls and scheduled rounds](rounds.csv)
 
 The original 20-client pilot uses a fixed seed-42 sample of the training pool (33,879 windows). The revised run uses all 95 training phones and all 119,881 training windows in every round. Both train for 30 rounds. The scheduler comparison uses the same 95-phone pool for 48 half-hour slots with up to 20 participating per slot.

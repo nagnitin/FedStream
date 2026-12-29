@@ -3,7 +3,10 @@ import csv
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from .search_models import OUT, FAMILIES
+from pathlib import Path
+
+OUT = Path(__file__).with_name("search")
+FAMILIES = ("LSTM", "GRU", "RNN")
 
 plt.rcParams.update({"svg.fonttype":"none", "svg.hashsalt":"fedstream",
                      "font.family":"DejaVu Sans", "font.size":11,

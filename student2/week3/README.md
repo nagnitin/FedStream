@@ -1,10 +1,12 @@
 # Student 2 · Playback on 20 held-out recordings
 
+[Matplotlib source](../../together/week3/figures.py) · [Rebuild both weeks](../../together/plot_results.py)
+
 [Team results](../../together/week3/README.md) · [Per-phone scores](stalls.csv) · [Replay](replay.py) · [Reference check](reference.py)
 
 ## Playback results
 
-![Playback comparison for default MPC, capped Ridge and capped LSTM](../../together/week3/playback.svg)
+![Cumulative stalls and mean bitrate over 48 chunks for three policies](../../together/week3/playback.svg)
 
 | Player | Stall seconds | Stalls | Mean kbps | Switches | Total QoE |
 |---|---:|---:|---:|---:|---:|

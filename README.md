@@ -2,6 +2,14 @@
 
 ## Week 3 results
 
+[Plotting code](together/week3/figures.py) · [Overview code](together/week3/report.py) · [Chunk logs](student2/week3/chunks.csv) · [Training rounds](student3/week3/full95.csv) · [Battery logs](student4/week3/battery.csv)
+
+To regenerate all 16 Matplotlib figures for Weeks 2 and 3 from the saved experiment logs, run [the plotting script](together/plot_results.py) from the repository root with NumPy, pandas and Matplotlib installed. It also rebuilds the Week 3 summary and paired CSVs.
+
+```bash
+python -m together.plot_results
+```
+
 [Team report and graphs](together/week3/README.md) · [Shared results](together/week3/results.csv) · [Reproduce in Colab](https://colab.research.google.com/github/nagnitin/FedStream/blob/main/together/week3/week3.ipynb)
 
 On 20 test recordings, capped LSTM forecasts reduced total stall time from 5.62 to 1.79 seconds. Two sessions improved and 18 tied. Mean bitrate and total QoE fell. With offline phones excluded, both scheduling policies completed 960 updates. Battery-aware selection avoided training unplugged phones at or below 40% but used more estimated training energy.
@@ -10,7 +18,7 @@ On 20 test recordings, capped LSTM forecasts reduced total stall time from 5.62 
 
 ### Playback across 20 sessions
 
-![Playback comparison for default MPC, capped Ridge and capped LSTM](together/week3/playback.svg)
+![Cumulative stalls and mean bitrate over 48 chunks for three policies](together/week3/playback.svg)
 
 | Player | Stall seconds | Stalls | Mean kbps | Switches | Total QoE |
 |---|---:|---:|---:|---:|---:|
@@ -34,7 +42,7 @@ The 10-second LSTM had the lowest validation RMSE. All six settings share 27,920
 
 The compression test uses the frozen Week 2 LSTM on 28,387 test windows. INT8 reduced storage by 54.3% and nearly doubled inference time on the test CPU.
 
-![LSTM storage and CPU inference time before and after quantization](together/week3/compression.svg)
+![FP32 and INT8 latency over five CPU timing trials](together/week3/compression.svg)
 
 | LSTM | Bytes | Median CPU time (ms) | Test RMSE (Mbps) | Test MAE (Mbps) |
 |---|---:|---:|---:|---:|
@@ -61,7 +69,7 @@ Test RMSE fell from 8.929 to 4.812 Mbps. The centralized model reached 4.658 Mbp
 
 Both policies completed 960 updates. Battery-aware scheduling avoided all 276 low-charge updates seen under random selection. With full local training, estimated energy rose by 4.5%. Limiting each update to four batches reduced energy and increased forecast error.
 
-![Training energy and test error with full and limited local training](together/week3/energy.svg)
+![Estimated training energy and low-charge updates over 48 slots](together/week3/energy.svg)
 
 | Policy | Windows | Estimated training J | Test RMSE (Mbps) |
 |---|---:|---:|---:|
@@ -72,11 +80,19 @@ Both policies completed 960 updates. Battery-aware scheduling avoided all 276 lo
 
 ## Week 2 efficiency results
 
+[Training and forecast code](student1/week2/plots.py) · [Efficiency plotting code](together/week2/efficiency/graphs.py) · [Recorded predictions](student1/week2/search/trace.csv)
+
+The first plot shows how forecast error changes with the prediction horizon. The second compares 120 five-second forecasts with observed bandwidth on the first test sequence.
+
+![Error by horizon and observed versus predicted bandwidth](student1/week2/search/forecast.svg)
+
 **[Read the full efficiency comparison with graphs](together/week2/efficiency/README.md)** · [All 21 methods](together/week2/efficiency/comparison.csv)
 
 We added Ridge regression, ARIMA, a feed-forward network (MLP), a 1D CNN and a temporal convolutional network (TCN). The search LSTM achieved the lowest test RMSE at 4.624 Mbps. Ridge came close at 4.637 Mbps with 55 parameters instead of 2,717.
 
 On the laptop, Ridge took **0.0154 ms** per five-value forecast against **0.1308 ms** for the search LSTM. That is about **8.5 times faster** in these two trials. Estimated energy per forecast was 0.215 mJ for Ridge and 1.822 mJ for the search LSTM.
+
+![Training and validation loss by epoch for MLP, CNN and TCN](together/week2/efficiency/loss.svg)
 
 ![Accuracy versus prediction time](together/week2/efficiency/tradeoff.svg)
 

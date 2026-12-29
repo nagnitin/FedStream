@@ -2,11 +2,19 @@
 
 ## Week 2 efficiency results
 
+[Training and forecast code](../../student1/week2/plots.py) · [Efficiency plotting code](../../together/week2/efficiency/graphs.py) · [Recorded predictions](../../student1/week2/search/trace.csv)
+
+The first plot shows how forecast error changes with the prediction horizon. The second compares 120 five-second forecasts with observed bandwidth on the first test sequence.
+
+![Error by horizon and observed versus predicted bandwidth](../../student1/week2/search/forecast.svg)
+
 **[Read the full efficiency comparison with graphs](efficiency/README.md)** · [All 21 methods](efficiency/comparison.csv)
 
 We added Ridge regression, ARIMA, a feed-forward network (MLP), a 1D CNN and a temporal convolutional network (TCN). The search LSTM achieved the lowest test RMSE at 4.624 Mbps. Ridge came close at 4.637 Mbps with 55 parameters instead of 2,717.
 
 On the laptop, Ridge took **0.0154 ms** per five-value forecast against **0.1308 ms** for the search LSTM. That is about **8.5 times faster** in these two trials. Estimated energy per forecast was 0.215 mJ for Ridge and 1.822 mJ for the search LSTM.
+
+![Training and validation loss by epoch for MLP, CNN and TCN](../../together/week2/efficiency/loss.svg)
 
 ![Accuracy versus prediction time](efficiency/tradeoff.svg)
 

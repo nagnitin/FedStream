@@ -1,5 +1,7 @@
 # Student 1 · Forecasts and compression
 
+[Matplotlib source](../../together/week3/figures.py) · [Rebuild both weeks](../../together/plot_results.py)
+
 [Team results and run commands](../../together/week3/README.md) · [Code](predictors.py) · [Window search](history.csv) · [Latency trials](quantization.csv)
 
 ## Which history length worked best?
@@ -18,7 +20,7 @@ The 10-second LSTM won on validation. The 15-second CNN's lower test error is de
 
 ## Compression and export
 
-![LSTM storage and CPU inference time before and after quantization](../../together/week3/compression.svg)
+![FP32 and INT8 latency over five CPU timing trials](../../together/week3/compression.svg)
 
 | LSTM | Bytes | Median CPU time (ms) | Test RMSE (Mbps) | Test MAE (Mbps) |
 |---|---:|---:|---:|---:|

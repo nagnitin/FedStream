@@ -1,5 +1,7 @@
 # Week 3 · What happened when the player used the forecasts?
 
+[Matplotlib source](../../together/week3/figures.py) · [Rebuild both weeks](../../together/plot_results.py)
+
 **Capped LSTM reduced total rebuffering by 3.83 seconds over 20 sessions.** Two phones improved, 18 tied. Average bitrate fell 2.72% and total QoE fell 97.35 points compared with default MPC. Treat this as an exploratory trade-off on previously inspected test data.
 
 [Results CSV](results.csv) · [Colab notebook](https://colab.research.google.com/github/nagnitin/FedStream/blob/main/together/week3/week3.ipynb) · [Week 2](../week2/README.md)
@@ -8,7 +10,7 @@
 
 ## Playback
 
-![Playback comparison for default MPC, capped Ridge and capped LSTM](playback.svg)
+![Cumulative stalls and mean bitrate over 48 chunks for three policies](playback.svg)
 
 Totals across 20 equal-length video sessions. Mean bitrate averages 960 chunks per method. Startup is excluded from stalls and included in QoE.
 
@@ -41,7 +43,7 @@ The 10-second LSTM had the lowest validation RMSE. All six settings share 27,920
 
 The compression test uses the frozen Week 2 LSTM on 28,387 test windows. INT8 reduced storage by 54.3% and nearly doubled inference time on the test CPU.
 
-![LSTM storage and CPU inference time before and after quantization](compression.svg)
+![FP32 and INT8 latency over five CPU timing trials](compression.svg)
 
 | LSTM | Bytes | Median CPU time (ms) | Test RMSE (Mbps) | Test MAE (Mbps) |
 |---|---:|---:|---:|---:|
@@ -68,7 +70,7 @@ Test RMSE fell from 8.929 to 4.812 Mbps. The centralized model reached 4.658 Mbp
 
 Both policies completed 960 updates. Battery-aware scheduling avoided all 276 low-charge updates seen under random selection. With full local training, estimated energy rose by 4.5%. Limiting each update to four batches reduced energy and increased forecast error.
 
-![Training energy and test error with full and limited local training](energy.svg)
+![Estimated training energy and low-charge updates over 48 slots](energy.svg)
 
 | Policy | Windows | Estimated training J | Test RMSE (Mbps) |
 |---|---:|---:|---:|
