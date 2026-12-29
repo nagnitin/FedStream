@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+student1/week3/forecasts/
+student1/week3/models/
+student2/week3/chunks.csv
+student3/week3/*.json
+student4/week3/battery.csv
+student4/week3/idle.csv

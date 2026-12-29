@@ -1,0 +1,21 @@
+# Student 1 · Forecasts and compression
+
+[Team results and run commands](../../together/week3/README.md) · [Code](predictors.py) · [Window search](history.csv) · [Latency trials](quantization.csv)
+
+## Which history length worked best?
+
+All six fits used the same forecast origins. Within each continuous segment, we required 20 preceding samples and five future samples. Shorter inputs take the most recent 10 or 15 of those 20. This left 118,050 training, 34,135 validation and 27,920 test windows. These scores use a smaller set of windows than the frozen Week 2 models.
+
+| History | LSTM validation / test RMSE | CNN validation / test RMSE |
+|---|---:|---:|
+| 10 s | 7.174 / 4.714 | 7.355 / 4.735 |
+| 15 s | 7.196 / 4.717 | 7.406 / 4.685 |
+| 20 s | 7.215 / 4.709 | 7.425 / 4.758 |
+
+The 10-second LSTM won on validation. The 15-second CNN's lower test error is descriptive. All models used log1p inputs, five Softplus outputs scaled by 10, Adam at 0.005, batch 1,024, six epochs, MSE, seed 42 and minimum validation RMSE. The LSTM has 24 units. The CNN uses 16 filters of width 3, ReLU, flattening and a linear output.
+
+## Compression and export
+
+The frozen search LSTM and Ridge use all 28,387 original test windows. Each forecasts file under `forecasts/{ridge,lstm}/test.npz` has aligned phone, segment, stamp (last observed second) and mbps (N × 5) arrays. Regenerate with the first team command. The replay reads these directly.
+
+Dynamic qint8 converts both recurrent and linear weights. On this x86 CPU the serialized state dictionary shrank from 13,553 to 7,401 bytes, while RMSE rose from 4.6236 to 4.6286 Mbps. Batch-one latency rose from 0.095 to 0.177 ms. Smaller storage did not yield faster execution. Timing used one CPU thread, 500 warmups, then five blocks of 500 single-window calls and the median block mean. Other workloads could run concurrently. Accuracy used batches of 1,024. Dynamic quantization can depend on batch size. The `models` directory contains regenerated FP32 and INT8 state dictionaries.

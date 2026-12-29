@@ -1,0 +1,87 @@
+experiment,method,metric,value
+quantization,lstm,rmse,4.623582685455105
+quantization,lstm,mae,2.614450557779929
+quantization,lstm,bytes,13553.0
+quantization,lstm,median_ms,0.09531686
+quantization,lstm_int8,rmse,4.6286430366351325
+quantization,lstm_int8,mae,2.616183049865048
+quantization,lstm_int8,bytes,7401.0
+quantization,lstm_int8,median_ms,0.176733482
+history,"('LSTM', 10)",validation_rmse,7.174324678860715
+history,"('LSTM', 10)",rmse,4.713553449536283
+history,"('LSTM', 10)",mae,2.7005393797049884
+history,"('LSTM', 15)",validation_rmse,7.19620723051023
+history,"('LSTM', 15)",rmse,4.716760376125758
+history,"('LSTM', 15)",mae,2.685577037259466
+history,"('LSTM', 20)",validation_rmse,7.214930967383567
+history,"('LSTM', 20)",rmse,4.708668199228359
+history,"('LSTM', 20)",mae,2.6711182084721865
+history,"('CNN', 10)",validation_rmse,7.354595249469211
+history,"('CNN', 10)",rmse,4.735478609321317
+history,"('CNN', 10)",mae,2.7104519759389247
+history,"('CNN', 15)",validation_rmse,7.405519445153475
+history,"('CNN', 15)",rmse,4.684726211066346
+history,"('CNN', 15)",mae,2.6875850350319648
+history,"('CNN', 20)",validation_rmse,7.424808254516048
+history,"('CNN', 20)",rmse,4.758490465903616
+history,"('CNN', 20)",mae,2.7367371109061387
+playback,BB,stall_s,16.758663789261007
+playback,BB,stalls,7.0
+playback,BB,mean_kbps,3415.0
+playback,BB,switches,231.0
+playback,BB,qoe,2728.6225352827933
+playback,default,stall_s,5.61819117277309
+playback,default,stalls,5.0
+playback,default,mean_kbps,3337.34375
+playback,default,switches,128.0
+playback,default,qoe,2769.576567533691
+playback,lstm,stall_s,163.73418888657653
+playback,lstm,stalls,47.0
+playback,lstm,mean_kbps,3686.40625
+playback,lstm,switches,142.0
+playback,lstm,qoe,2378.3277773643367
+playback,ridge,stall_s,278.5545577993053
+playback,ridge,stalls,92.0
+playback,ridge,mean_kbps,3804.2708333333335
+playback,ridge,switches,144.0
+playback,ridge,qoe,1996.850191039603
+training,aware,round,48.0
+training,aware,rmse,4.790290875103412
+training,aware,mae,2.749184309584478
+training,aware,validation_rmse,9.451278538606283
+training,central20,round,6.0
+training,central20,rmse,5.086002910475578
+training,central20,mae,3.0515858785281007
+training,central20,validation_rmse,8.470163384807213
+training,central95,round,6.0
+training,central95,rmse,4.657582636471478
+training,central95,mae,2.6245703524549966
+training,central95,validation_rmse,7.160702322752169
+training,full,round,30.0
+training,full,rmse,4.812321889862885
+training,full,mae,2.784204420410584
+training,full,validation_rmse,9.843504039710046
+training,pilot,round,30.0
+training,pilot,rmse,4.717352919101048
+training,pilot,mae,2.683146659146044
+training,pilot,validation_rmse,9.392341606434735
+training,random,round,48.0
+training,random,rmse,4.842429161708359
+training,random,mae,2.769067844954668
+training,random,validation_rmse,9.637837489808629
+day,random,rounds,48.0
+day,random,completed,900.0
+day,random,dropouts,60.0
+day,random,training_J,178.71019344118145
+day,random,training_pp,0.3223488337683648
+day,random,validation_rmse,9.637837489808629
+day,random,rmse,4.842429161708359
+day,random,mae,2.769067844954668
+day,aware,rounds,48.0
+day,aware,completed,960.0
+day,aware,dropouts,0.0
+day,aware,training_J,199.3601727693573
+day,aware,training_pp,0.3595962712289994
+day,aware,validation_rmse,9.451278538606283
+day,aware,rmse,4.790290875103412
+day,aware,mae,2.749184309584478

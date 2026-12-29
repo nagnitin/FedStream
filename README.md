@@ -1,5 +1,13 @@
 # FedStream | Weekly progress
 
+## Week 3 results
+
+[Team report and graphs](together/week3/README.md) · [Shared results](together/week3/results.csv) · [Reproduce in Colab](https://colab.research.google.com/github/nagnitin/FedStream/blob/main/together/week3/week3.ipynb)
+
+Across 20 replay sessions, default MPC stalled for 5.62 seconds in total. The plain LSTM and Ridge forecasts selected higher bitrates but caused more stalls. The 95-client Flower run reached 4.812 Mbps test RMSE. Battery-aware selection avoided failed invitations in one simulated day while increasing total estimated training energy.
+
+[Prediction and INT8](student1/week3/README.md) · [Playback](student2/week3/README.md) · [FedAvg](student3/week3/README.md) · [Battery scheduling](student4/week3/README.md)
+
 ## Week 2 efficiency results
 
 **[Read the full efficiency comparison with graphs](together/week2/efficiency/README.md)** · [All 21 methods](together/week2/efficiency/comparison.csv)
