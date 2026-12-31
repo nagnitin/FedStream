@@ -1,5 +1,13 @@
 # FedStream | Weekly progress
 
+## Week 4 results
+
+[Team report, code and student deliverables](together/week4/README.md) · [Student 3 round logs and margins](student3/week4/README.md)
+
+One-round Ridge matched the pooled solve within 5.19 × 10⁻¹⁴. FedProx and FedAvg were nearly tied on 27,387 common test windows. The forecast bounds covered 54.9–61.1% of held-out values against a 90% target. Playback covers one trace. The [laptop solve](student1/week4/README.md#laptop-benchmark) took 7.43 μs at the median. Physical energy measurements remain pending.
+
+![Week 4 experimental results](together/week4/results.svg)
+
 ## Week 3 results
 
 [Week 3 deliverables by student and verification instructions](together/week3/README.md#week-3-deliverables)

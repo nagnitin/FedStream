@@ -1,0 +1,19 @@
+{
+  "model": "Dell G15 5530",
+  "processor": "Intel Core i5-13450HX",
+  "os": "Windows",
+  "python": "3.14.6",
+  "numpy": "2.5.1",
+  "threads_requested": 1,
+  "warmup": 2000,
+  "solves_per_block": 2000,
+  "us_per_solve": [
+    7.31995,
+    7.44265,
+    7.4178,
+    7.43375,
+    7.62275
+  ],
+  "median_us": 7.43375,
+  "max_abs_residual": 1.4551915228366852e-11
+}
