@@ -2,18 +2,63 @@
 
 ## Week 4 results
 
-[Team report, code and student deliverables](together/week4/README.md)
+[Team report](together/week4/README.md) · [Plotting code](together/week4/plots.py) · [Combined results graph](together/week4/results.svg)
 
-| Student | Week 4 work | Findings |
-|---|---|---|
-| [Student 1](student1/week4/README.md) | Global and personalized Ridge | Personalization reduced error on 13 of 20 validation recordings, but mean error rose slightly. |
-| [Student 2](student2/week4/README.md) | Streaming and playback | All 15 modes completed 48 chunks on one simulated session. |
-| [Student 3](student3/week4/README.md) | Federated training and forecast margins | FedProx and FedPer each completed 30 rounds. Coverage fell short of the 90% target. |
-| [Student 4](student4/week4/README.md) | Energy benchmarking | Eight workloads passed the CPU smoke test. Physical energy readings are pending. |
+[Student 1 · Prediction](#student-1--prediction) · [Student 2 · Playback](#student-2--playback) · [Student 3 · Federation](#student-3--federation) · [Student 4 · Energy](#student-4--energy)
 
-One-round Ridge matched the pooled solve within 5.19 × 10⁻¹⁴. FedProx and FedAvg were nearly tied on 27,387 common test windows. The forecast bounds covered 54.9–61.1% of held-out values against a 90% target. Playback covers one trace. The [laptop solve](student1/week4/README.md#laptop-benchmark) took 7.43 μs at the median. Physical energy measurements remain pending.
+### Student 1 · Prediction
 
-![Week 4 experimental results](together/week4/results.svg)
+[Report](student1/week4/README.md) · [Ridge code](student1/week4/fed_ridge.py) · [Validation data](student1/week4/validation.csv) · [Global forecasts](student1/week4/forecasts/fed_ridge/test.npz) · [Personalized forecasts](student1/week4/forecasts/pers_ridge/test.npz)
+
+Each of 95 simulated clients sent 968 bytes of Ridge statistics in one round, excluding transport overhead. The largest weight difference from the pooled solution was 5.19 × 10⁻¹⁴.
+
+Personalization reduced error on 13 of 20 validation recordings. Larger losses on a few recordings raised mean RMSE from **5.97572 to 5.97666 Mbps**.
+
+![Change in validation RMSE for each recording](together/week4/validation.svg)
+
+The Dell G15 5530 took **7.43 μs per solve** at the median across five blocks of 2,000 solves. The [benchmark](student1/week4/benchmark.py) excludes data loading and summary construction. [Raw timings](student1/week4/laptop.json)
+
+![Measured Ridge solve times on the Dell G15](student1/week4/laptop.svg)
+
+### Student 2 · Playback
+
+[Report](student2/week4/README.md) · [Player code](student2/week4/mpc.py) · [Blending code](student2/week4/blend.py) · [All 15 results](student2/week4/one_trace.csv)
+
+All 15 modes completed 48 chunks in a simulated replay of phone 002. RobustMPC avoided stalls. Personalized Ridge with blending and a safety margin achieved higher bitrate and QoE with one brief stall. This comparison covers a single trace.
+
+| Mode | Stall time after startup (s) | Mean bitrate (kbps) | QoE |
+|---|---:|---:|---:|
+| RobustMPC | 0.00 | 2,754 | 96.12 |
+| Personalized Ridge | 15.17 | 3,606 | 70.70 |
+| Personalized Ridge with blending and margin | 0.68 | 3,143 | 108.23 |
+
+![Stall time, bitrate and QoE across 15 playback modes](together/week4/playback.svg)
+
+### Student 3 · Federation
+
+[Report](student3/week4/README.md) · [Training code](student3/week4/baselines.py) · [FedProx rounds](student3/week4/fedprox.csv) · [FedPer rounds](student3/week4/fedper.csv) · [Test results](together/week4/baselines.csv)
+
+FedAvg and FedProx had nearly identical errors across 27,387 common test windows from 20 recordings. FedPer had higher error after the 60-sample adaptation period.
+
+| Method | RMSE (Mbps) | MAE (Mbps) |
+|---|---:|---:|
+| FedAvg | 4.77636 | 2.75402 |
+| FedProx | 4.77589 | 2.75583 |
+| FedPer | 6.57819 | 4.41313 |
+
+![Test errors across federated training rounds](together/week4/rounds.svg)
+
+Across six configurations, actual bandwidth met or exceeded the lower forecast bound **54.90–61.07%** of the time. All six missed the 90% target. [Margin code](student3/week4/fed_margin.py) · [Coverage by horizon](student3/week4/coverage.csv) · [Pooled coverage](together/week4/coverage.csv)
+
+![Lower-bound coverage by forecast horizon](together/week4/horizons.svg)
+
+### Student 4 · Energy
+
+[Measurement protocol](student4/week4/README.md) · [Benchmark and meter analysis code](student4/week4/device.py)
+
+All eight workloads passed a functional check on the hosted CPU. The Raspberry Pi protocol uses a five-minute idle baseline and three 30-second blocks per workload. The analysis subtracts idle energy and reports joules per operation.
+
+**Physical measurements are pending.** No USB meter readings are available yet, so there is no measured energy graph.
 
 ## Week 3 results
 
