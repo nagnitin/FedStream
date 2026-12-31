@@ -1,0 +1,31 @@
+{
+  "tuning": [
+    "phone_001",
+    "phone_019",
+    "phone_027",
+    "phone_054",
+    "phone_065",
+    "phone_076",
+    "phone_089",
+    "phone_100",
+    "phone_112",
+    "phone_121"
+  ],
+  "models": {
+    "fed_ridge": {
+      "k": 10,
+      "tau": 5.0,
+      "tune_rmse": 6.49397670661663
+    },
+    "pers_ridge": {
+      "k": 20,
+      "tau": 2.0,
+      "tune_rmse": 6.4935471755310745
+    },
+    "lstm": {
+      "k": 20,
+      "tau": 1.0,
+      "tune_rmse": 6.562485656566421
+    }
+  }
+}
