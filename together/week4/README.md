@@ -1,6 +1,6 @@
 # Week 4 · Federated prediction and playback
 
-**Software experiments completed. Physical energy measurements and laptop timing remain open.** The 90% safety target was missed. On the single playback check, RobustMPC had no stalls. The new modes need broader evaluation.
+**Software experiments completed. The [laptop solve](../../student1/week4/README.md#laptop-benchmark) took 7.43 μs at the median. Physical energy measurements remain pending.** The 90% safety target was missed. On the single playback check, RobustMPC had no stalls. The new modes need broader evaluation.
 
 ![Week 4 held-out error, personalization gain, coverage and trace replay](results.svg)
 

@@ -26,6 +26,26 @@ class WeekFour(unittest.TestCase):
         saved = json.loads((ROOT / "student1/week4/ridge.json").read_text())
         np.testing.assert_allclose(saved["weights"], w, rtol=0, atol=1e-8)
 
+    def test_laptop_blocks(self):
+        run = json.loads((ROOT / "student1/week4/laptop.json").read_text())
+        self.assertEqual(len(run["us_per_solve"]), 5)
+        self.assertAlmostEqual(np.median(run["us_per_solve"]), run["median_us"])
+        self.assertLess(run["max_abs_residual"], 1e-8)
+
+    def test_ridge_exports(self):
+        base = ROOT / "student1/week4"
+        fit = json.loads((base / "ridge.json").read_text())
+        w = np.array(fit["weights"])
+        rows = list(records("test"))
+        with np.load(ROOT / "student1/week3/forecasts/lstm/test.npz") as reference:
+            for name, k in [("fed_ridge", None), ("pers_ridge", fit["kappa"])]:
+                expected = np.concatenate([forecast(rec, w, k) for _, rec in rows])
+                with np.load(base / "forecasts" / name / "test.npz") as saved:
+                    for key in ("phone", "segment", "stamp"):
+                        np.testing.assert_array_equal(saved[key], reference[key])
+                    self.assertEqual(saved["mbps"].shape, (28387, 5))
+                    np.testing.assert_allclose(saved["mbps"], expected, atol=1e-8, rtol=1e-8)
+
     def test_causal(self):
         _, rec = next(records("test"))
         settings = json.loads((ROOT / "student1/week4/ridge.json").read_text())

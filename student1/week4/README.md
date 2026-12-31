@@ -16,8 +16,18 @@ On an unseen recording we fit one local correction using only windows whose five
 
 We selected κ from six powers of ten from 1 through 100,000 on ten alternating validation recordings in client ID order. The remaining ten were reserved for margin estimation. The [per-recording table](validation.csv) reports RMSE in Mbps after the prefix. The largest candidate won among local models, yet its mean tuning RMSE was 6.50757 versus 6.50589 globally. The other ten averaged 5.44574 versus 5.44555. There is no evidence of an improvement here.
 
-The local solve took a median 23.68 μs on the hosted CPU across five blocks of 2,000 solves following one warm-up block. This excludes summary construction. A laptop measurement is still due. Run the command below on the target laptop and retain the five timings and hardware details.
+The local solve took a median 23.68 μs on the hosted CPU across five blocks of 2,000 solves following one warm-up block. This excludes summary construction.
+
+## Laptop benchmark
+
+![Five timed blocks of Ridge solves on the Dell G15](laptop.svg)
+
+On a Dell G15 5530 with an Intel Core i5-13450HX, the median block average was **7.43 μs per solve**. The five block averages ranged from 7.32 to 7.62 μs. Each block repeated the same 11 × 11 system with five outputs 2,000 times after 2,000 warm-up solves. This measures the linear solve including regularization. Data loading, summary construction and playback are excluded.
+
+The input was the first training recording’s full summary, the saved global weights and κ = 100,000. Windows ran Python 3.14.6 and NumPy 2.5.1 with one BLAS thread requested. [Raw timings](laptop.json) · [Benchmark and plot code](benchmark.py)
+
+From the repository root, run `python -m student1.week4.benchmark` to time the current machine. Add `--plot` to redraw the figure from the saved laptop timings with Matplotlib.
 
 ## Rebuild the exports
 
-Run `python -m student1.week4.fed_ridge` from the project root. It writes `forecasts/fed_ridge/test.npz` and `forecasts/pers_ridge/test.npz` under this directory. Each contains 28,387 rows in the Week 3 format with phone, segment, timestamp and five predictions in Mbps. Keep the arrays local because they contain recording-level data. The code also refreshes the timing and validation files.
+Run `python -m student1.week4.fed_ridge` from the project root. It writes `forecasts/fed_ridge/test.npz` and `forecasts/pers_ridge/test.npz` under this directory. Each contains 28,387 rows in the Week 3 format with phone, segment, timestamp and five predictions in Mbps. [Global forecasts](forecasts/fed_ridge/test.npz) · [Personalized forecasts](forecasts/pers_ridge/test.npz). The code also refreshes the timing and validation files.
