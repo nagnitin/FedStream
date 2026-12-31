@@ -1,5 +1,11 @@
 # One-trace streaming check
 
+## Playback results for recording 002
+
+![Stalls, bitrate and QoE for all 15 modes](../../together/week4/playback.svg)
+
+RobustMPC had zero stalls at 2,754 kbps. Personalized Ridge with blending and a margin had 0.68 seconds of stalls at 3,143 kbps and the highest QoE on this trace. [Recorded values](one_trace.csv) · [Plotting code](../../together/week4/plots.py)
+
 [All 15 modes](one_trace.csv) · [Controller](mpc.py) · [Blend settings](blend_config.json) · [Integration test](test_replay.py)
 
 The first held-out recording, phone 002, uses its longest segment. We reserve ten seconds of history and start at 750 kbps. Each run covers 48 four-second chunks. The baseline estimates are the last transfer speed, the harmonic mean of up to five completed transfers and the harmonic mean discounted by the maximum recent relative error (RobustMPC). The last two reproduce the corresponding Week 3 baselines.

@@ -35,6 +35,18 @@ These [results](baselines.csv) use the same 27,387 windows from 20 recordings. E
 
 RobustMPC achieved zero stalls at 2,754 kbps on the same recording. Personalized Ridge with blending and a margin delivered 3,143 kbps with 0.68 seconds of stalls. The bitrate trade-off on one trace cannot establish a general improvement.
 
+## Detailed plots from the experiment logs
+
+[Plotting code](plots.py) · [Validation values](../../student1/week4/validation.csv) · [Round logs](../../student3/week4/README.md) · [Coverage by horizon](../../student3/week4/coverage.csv) · [Playback values](../../student2/week4/one_trace.csv)
+
+![Per-recording validation error changes](validation.svg)
+
+![Test errors across rounds](rounds.svg)
+
+![Observed coverage for horizons one through five](horizons.svg)
+
+![Stall time, bitrate and QoE for all 15 player configurations](playback.svg)
+
 ## Reproduce from the repository root
 
 Use the [Week 3 CPU environment](../week3/README.md#reproduce-from-the-repository-root). Keep one BLAS thread for the solve benchmark. The prediction command writes both forecast arrays locally. The playback and integration commands download the pinned Pensieve files and verify their digests. The code uses the Week 3 LSTM and FedAvg outputs from this checkout.
@@ -48,6 +60,7 @@ python -m student2.week4.mpc
 python -m unittest student2.week4.test_replay
 python -m student4.week4.device smoke
 python -m together.week4.report
+python -m together.week4.plots
 python -m unittest discover -s tests
 ```
 

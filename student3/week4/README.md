@@ -1,5 +1,15 @@
 # Federated baselines and safety margins
 
+## Test error and coverage
+
+![RMSE and MAE over 30 rounds](../../together/week4/rounds.svg)
+
+FedProx and FedAvg finished within 0.0005 Mbps of each other in RMSE. The dashed line marks the final FedAvg result on the same windows. [Endpoint values](../../together/week4/baselines.csv)
+
+![Observed coverage by forecast horizon](../../together/week4/horizons.svg)
+
+All six configurations fell below the 90% target at every horizon. The plot weights each recording by its eligible window count. [Recorded values](coverage.csv) · [Plotting code](../../together/week4/plots.py)
+
 [Training](baselines.py) · [FedProx log](fedprox.csv) · [FedPer log](fedper.csv) · [Margin code](fed_margin.py) · [Margins for playback](margins.json) · [Coverage by recording](coverage.csv)
 
 ## Training

@@ -1,5 +1,11 @@
 # One-round Ridge and local personalization
 
+## Validation results
+
+![Change in RMSE by validation recording](../../together/week4/validation.svg)
+
+Personalization reduced RMSE on 13 of 20 recordings. The losses on the remaining recordings outweighed those gains. Mean per-recording RMSE went from 5.97572 to 5.97666 Mbps. [Recorded values](validation.csv) · [Plotting code](../../together/week4/plots.py)
+
 Each of 95 training clients sends 66 unique entries of the symmetric 11 × 11 Gram matrix and 55 entries of the 11 × 5 cross-product. The final feature is a constant. We apply λ = 1 once on the server, including the intercept as specified in the new brief. The earlier Week 2 model centered its features and left the intercept unpenalized.
 
 The [run](ridge.json) used 121 FP64 numbers, **968 bytes per client**, excluding serialization and transport. The 484-byte FP32 alternative would require its own precision check. The largest absolute difference from a direct pooled solve on the 119,881 windows was 5.19 × 10⁻¹⁴.
