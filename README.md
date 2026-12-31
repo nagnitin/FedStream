@@ -2,7 +2,14 @@
 
 ## Week 4 results
 
-[Team report, code and student deliverables](together/week4/README.md) · [Student 3 round logs and margins](student3/week4/README.md)
+[Team report, code and student deliverables](together/week4/README.md)
+
+| Student | Week 4 work | Findings |
+|---|---|---|
+| [Student 1](student1/week4/README.md) | Global and personalized Ridge | Personalization reduced error on 13 of 20 validation recordings, but mean error rose slightly. |
+| [Student 2](student2/week4/README.md) | Streaming and playback | All 15 modes completed 48 chunks on one simulated session. |
+| [Student 3](student3/week4/README.md) | Federated training and forecast margins | FedProx and FedPer each completed 30 rounds. Coverage fell short of the 90% target. |
+| [Student 4](student4/week4/README.md) | Energy benchmarking | Eight workloads passed the CPU smoke test. Physical energy readings are pending. |
 
 One-round Ridge matched the pooled solve within 5.19 × 10⁻¹⁴. FedProx and FedAvg were nearly tied on 27,387 common test windows. The forecast bounds covered 54.9–61.1% of held-out values against a 90% target. Playback covers one trace. The [laptop solve](student1/week4/README.md#laptop-benchmark) took 7.43 μs at the median. Physical energy measurements remain pending.
 
