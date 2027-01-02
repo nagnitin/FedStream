@@ -1,0 +1,9 @@
+method,estimated_median_W,estimated_median_net_uJ_per_op,status
+ridge,1.968004226886554,0.14505443841809001,preliminary_units_unverified
+personalized,2.036592884802571,0.16479596452447437,preliminary_units_unverified
+lstm,1.6788280702688894,28.49185915931919,preliminary_units_unverified
+int8,1.707408404867272,34.15554457993723,preliminary_units_unverified
+train_step,1.7054031651002177,21133.843884768765,preliminary_units_unverified
+summary,1.8007808791184519,179.45152549625314,preliminary_units_unverified
+solve,2.0790068615069575,4.402068920359514,preliminary_units_unverified
+blend,1.8932715170685968,0.30560712828759085,preliminary_units_unverified
