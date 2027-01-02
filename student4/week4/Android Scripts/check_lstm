@@ -1,0 +1,144 @@
+"""Compare the project's FP32 or dynamic INT8 checkpoint with PyTorch."""
+import argparse
+from io import StringIO
+import json
+from pathlib import Path
+import re
+import struct
+import subprocess
+import sys
+import tempfile
+
+import numpy as np
+import torch
+
+from check_ridge import HERE, SDK, ADB, find_jdk, sha
+
+ROOT = HERE.parents[2]
+sys.path.insert(0, str(ROOT))
+from student1.week3.checkpoint import restore
+from together.week4.data import records
+
+ATOL, RTOL = 1e-5, 1e-5
+SOURCE = HERE / "FloatLstm.java"
+CHECKPOINT = ROOT / "student1/week3/models/lstm.pt"
+
+
+def export(payload, quantized=False):
+    checkpoint = CHECKPOINT.with_name("lstm_int8.pt") if quantized else CHECKPOINT
+    torch.set_num_threads(1)
+    ref = json.loads((HERE / "reference/python_reference.json").read_bytes())
+    inputs = HERE / "reference/inputs.json"
+    if sha(inputs) != ref["inputs_sha256"] or sha(checkpoint) != ref["sources"][checkpoint.relative_to(ROOT).as_posix()]:
+        raise ValueError("Reference input or checkpoint changed")
+    recording, rec = next(records("train"))
+    saved = json.loads(inputs.read_bytes())
+    if recording != saved["recording"]:
+        raise ValueError("Unexpected recording")
+    np.testing.assert_array_equal(saved["rows"], rec["data"])
+    x = torch.tensor(rec["data"][:, :10], dtype=torch.float32)
+    if quantized and torch.backends.quantized.engine != ref["engine"]:
+        raise ValueError("Quantization backend changed")
+    model = restore(checkpoint, quantized)
+    with torch.inference_mode():
+        # Same batch size as device.py, including state reset for each window.
+        expected = torch.cat([model(row[None, :]) for row in x]).numpy()
+    np.testing.assert_allclose(expected[:1], ref["outputs"]["int8" if quantized else "lstm"], atol=ATOL, rtol=RTOL)
+    if quantized:
+        q = torch.load(checkpoint, weights_only=True, map_location="cpu")
+        with payload.open("wb") as f:
+            f.write(struct.pack(">4sI", b"FSQ1", len(x)))
+            for raw, scale, zero in (q["weights"]["weight_ih_l0"], q["weights"]["weight_hh_l0"], q["head"]):
+                if raw.dtype != torch.int8 or not scale > 0:
+                    raise ValueError("Invalid quantized parameters")
+                f.write(struct.pack(">fi", scale, zero))
+                f.write(raw.numpy().tobytes())
+            for a in (q["biases"]["bias_ih_l0"], q["biases"]["bias_hh_l0"], q["bias"], x):
+                f.write(a.numpy().astype(">f4").tobytes())
+        return recording, expected
+    state = model.state_dict()
+    with payload.open("wb") as f:
+        f.write(struct.pack(">4sI", b"FSL1", len(x)))
+        for key in ("core.weight_ih_l0", "core.weight_hh_l0", "core.bias_ih_l0",
+                    "core.bias_hh_l0", "head.0.weight", "head.0.bias"):
+            a = state[key].numpy()
+            np.testing.assert_array_equal(a, np.asarray(saved["fp32"][key], dtype=np.float32))
+            f.write(a.astype(">f4").tobytes())
+        f.write(x.numpy().astype(">f4").tobytes())
+    return recording, expected
+
+
+def compare(text, expected):
+    actual = np.loadtxt(StringIO(text), delimiter=",", dtype=np.float32)
+    if actual.shape != expected.shape or not np.isfinite(actual).all():
+        raise ValueError("Missing or invalid predictions")
+    error = np.abs(actual.astype(float)-expected)
+    failures = int(np.count_nonzero(error > ATOL + RTOL*np.abs(expected.astype(float))))
+    return dict(max_abs_error=float(error.max()), mean_abs_error=float(error.mean()),
+                failed_values=failures, passed=failures == 0)
+
+
+def adb(*args):
+    return subprocess.check_output([ADB, "-e", *args], text=True, timeout=90).strip()
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--local-only", action="store_true")
+    parser.add_argument("--int8", action="store_true")
+    args = parser.parse_args()
+    home = find_jdk(False)
+    java = home / "bin/java.exe"
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        payload, dex = root/"model.bin", root/"lstm.jar"
+        sources = [SOURCE] + ([HERE/"Int8Lstm.java"] if args.int8 else [])
+        name = sources[-1].stem
+        method = "int8" if args.int8 else "lstm"
+        checkpoint = CHECKPOINT.with_name("lstm_int8.pt") if args.int8 else CHECKPOINT
+        recording, expected = export(payload, args.int8)
+        subprocess.run([home/"bin/javac.exe", "--release", "8", "-d", root, *sources],
+                       timeout=60, check=True)
+        subprocess.run([java, "-cp", SDK/"build-tools/36.0.0/lib/d8.jar", "com.android.tools.r8.D8",
+                        "--min-api", "26", "--lib", SDK/"platforms/android-36/android.jar",
+                        "--output", dex, *[root/"fedstream"/(s.stem+".class") for s in sources]], timeout=90, check=True)
+        host = compare(subprocess.check_output([java, "-cp", root, "fedstream."+name, payload],
+                                               text=True, timeout=60), expected)
+        print("Laptop JVM versus PyTorch:", host, flush=True)
+        if not host["passed"]:
+            raise SystemExit("Laptop validation failed")
+        if args.local_only:
+            print("DEX compiled. No phone execution.")
+            return
+        model = adb("shell", "getprop", "ro.product.model")
+        api = adb("shell", "getprop", "ro.build.version.sdk")
+        if (model, api) != ("RMX3999", "36"):
+            raise SystemExit("Expected Realme RMX3999 on API 36")
+        remote = adb("shell", "mktemp -d /data/local/tmp/fedlstm.XXXXXXXX")
+        if not re.fullmatch(r"/data/local/tmp/fedlstm\.[A-Za-z0-9]+", remote):
+            raise ValueError("Unexpected device directory")
+        try:
+            adb("push", str(dex), remote+"/lstm.jar")
+            adb("push", str(payload), remote+"/model.bin")
+            adb("shell", f"chmod 444 {remote}/lstm.jar")
+            raw = adb("shell", f"CLASSPATH={remote}/lstm.jar app_process /system/bin "
+                      f"fedstream.{name} {remote}/model.bin")
+        finally:
+            adb("shell", f"rm -f {remote}/lstm.jar {remote}/model.bin && rmdir {remote}")
+        phone = compare(raw, expected)
+        result = dict(method=method, model=model, api=int(api), implementation="Java dynamic INT8, Android ART" if args.int8 else "Java float, Android ART",
+                      recording=recording, windows=len(expected), horizons=5, values=int(expected.size),
+                      checkpoint_sha256=sha(checkpoint), payload_sha256=sha(payload), source_sha256=sha(sources[-1]),
+                      sources={s.stem:sha(s) for s in sources}, reference_engine=torch.backends.quantized.engine,
+                      torch_version=torch.__version__, atol=ATOL, rtol=RTOL, **phone)
+        print("Realme versus PyTorch:")
+        print(json.dumps(result, indent=2))
+        out = HERE.parent/"results"
+        out.mkdir(exist_ok=True)
+        (out/(method+"_verification.json")).write_text(json.dumps(result, indent=2)+"\n")
+        if not phone["passed"]:
+            raise SystemExit("Phone verification failed. Do not benchmark.")
+
+
+if __name__ == "__main__":
+    main()
